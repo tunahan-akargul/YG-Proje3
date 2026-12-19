@@ -1,0 +1,22 @@
+# Yerel geliştirme veri tabanı. Başlatma: npm run db:up
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: proje3-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: proje3
+      POSTGRES_PASSWORD: proje3 # yalnızca yerel geliştirme içindir
+      POSTGRES_DB: proje3
+    ports:
+      - '5432:5432'
+    volumes:
+      - proje3-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U proje3 -d proje3']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  proje3-db-data:

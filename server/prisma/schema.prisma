@@ -1,0 +1,14 @@
+// Prisma şeması — veri modelinin tek kaynağı.
+// Tablolar (Ogrenci, Ders, DersOnkosul, Donem, DersKaydi, DonemPlani,
+// DonemPlaniDetay, AI_Oneri ...) P3-04 (ER diyagramı) ve P3-07 (şema, migration,
+// seed) görevlerinde buraya eklenecek.
+// Belgeler: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
