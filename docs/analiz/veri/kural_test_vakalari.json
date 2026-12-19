@@ -1,0 +1,430 @@
+[
+  {
+    "id": "RT-01",
+    "aciklama": "Geçerli plan (mutlu yol), GNO≥3.00 öğrenci",
+    "ogrenci_id": "OGR-001",
+    "donem": "2027-BAHAR",
+    "plan": [
+      "BIL304",
+      "BIL302",
+      "BIL308",
+      "BIL408"
+    ],
+    "beklenen": {
+      "toplam_akts": 22,
+      "max_akts": 35,
+      "kesinlestirilebilir": true,
+      "ihlaller": []
+    }
+  },
+  {
+    "id": "RT-02",
+    "aciklama": "Zaman çakışması (BIL304 SAL 09-12 / BIL306 SAL 10-12)",
+    "ogrenci_id": "OGR-001",
+    "donem": "2027-BAHAR",
+    "plan": [
+      "BIL304",
+      "BIL306",
+      "BIL302",
+      "BIL308"
+    ],
+    "beklenen": {
+      "toplam_akts": 22,
+      "max_akts": 35,
+      "kesinlestirilebilir": false,
+      "ihlaller": [
+        {
+          "kural": "KR-04",
+          "seviye": "ENGEL",
+          "ders": "BIL304+BIL306"
+        }
+      ]
+    }
+  },
+  {
+    "id": "RT-03",
+    "aciklama": "Ön koşul ile aynı dönemde alınamaz",
+    "ogrenci_id": "OGR-001",
+    "donem": "2027-BAHAR",
+    "plan": [
+      "BIL304",
+      "BIL404",
+      "BIL302"
+    ],
+    "beklenen": {
+      "toplam_akts": 17,
+      "max_akts": 35,
+      "kesinlestirilebilir": false,
+      "ihlaller": [
+        {
+          "kural": "KR-01",
+          "seviye": "ENGEL",
+          "ders": "BIL404",
+          "eksik_onkosullar": [
+            "BIL304"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "RT-04",
+    "aciklama": "Ön koşulu başarısız (FIZ101=FF) ders",
+    "ogrenci_id": "OGR-003",
+    "donem": "2027-BAHAR",
+    "plan": [
+      "BIL102",
+      "MAT102",
+      "MAT104",
+      "FIZ102",
+      "ING102"
+    ],
+    "beklenen": {
+      "toplam_akts": 25,
+      "max_akts": 30,
+      "kesinlestirilebilir": false,
+      "ihlaller": [
+        {
+          "kural": "KR-01",
+          "seviye": "ENGEL",
+          "ders": "FIZ102",
+          "eksik_onkosullar": [
+            "FIZ101"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "RT-05",
+    "aciklama": "Sınamalı öğrenci 24 AKTS sınırını aşıyor",
+    "ogrenci_id": "OGR-002",
+    "donem": "2027-BAHAR",
+    "plan": [
+      "MAT102",
+      "MAT104",
+      "FIZ102",
+      "BIL204",
+      "ING102"
+    ],
+    "beklenen": {
+      "toplam_akts": 25,
+      "max_akts": 24,
+      "kesinlestirilebilir": false,
+      "ihlaller": [
+        {
+          "kural": "KR-02",
+          "seviye": "ENGEL"
+        }
+      ]
+    }
+  },
+  {
+    "id": "RT-06",
+    "aciklama": "Açılan başarısız dersler planda yok → uyarı",
+    "ogrenci_id": "OGR-002",
+    "donem": "2027-BAHAR",
+    "plan": [
+      "MAT104",
+      "FIZ102",
+      "BIL204"
+    ],
+    "beklenen": {
+      "toplam_akts": 16,
+      "max_akts": 24,
+      "kesinlestirilebilir": true,
+      "ihlaller": [
+        {
+          "kural": "KR-10",
+          "seviye": "UYARI",
+          "ders": "ING102"
+        },
+        {
+          "kural": "KR-10",
+          "seviye": "UYARI",
+          "ders": "MAT102"
+        }
+      ]
+    }
+  },
+  {
+    "id": "RT-07",
+    "aciklama": "Başarıyla tamamlanmış (DD) dersi tekrar planlama",
+    "ogrenci_id": "OGR-005",
+    "donem": "2027-BAHAR",
+    "plan": [
+      "BIL202",
+      "BIL204",
+      "MAT102"
+    ],
+    "beklenen": {
+      "toplam_akts": 18,
+      "max_akts": 30,
+      "kesinlestirilebilir": false,
+      "ihlaller": [
+        {
+          "kural": "KR-06",
+          "seviye": "ENGEL",
+          "ders": "MAT102"
+        }
+      ]
+    }
+  },
+  {
+    "id": "RT-08",
+    "aciklama": "Eksik ön koşul (BIL308 ← BIL204)",
+    "ogrenci_id": "OGR-005",
+    "donem": "2027-BAHAR",
+    "plan": [
+      "BIL202",
+      "BIL204",
+      "BIL308"
+    ],
+    "beklenen": {
+      "toplam_akts": 17,
+      "max_akts": 30,
+      "kesinlestirilebilir": false,
+      "ihlaller": [
+        {
+          "kural": "KR-01",
+          "seviye": "ENGEL",
+          "ders": "BIL308",
+          "eksik_onkosullar": [
+            "BIL204"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "RT-09",
+    "aciklama": "Geçerli plan, mezuniyet aşaması",
+    "ogrenci_id": "OGR-004",
+    "donem": "2027-BAHAR",
+    "plan": [
+      "BIL402",
+      "BIL406",
+      "BIL408"
+    ],
+    "beklenen": {
+      "toplam_akts": 18,
+      "max_akts": 30,
+      "kesinlestirilebilir": true,
+      "ihlaller": []
+    }
+  },
+  {
+    "id": "RT-10",
+    "aciklama": "Çakışma + alt AKTS uyarısı",
+    "ogrenci_id": "OGR-004",
+    "donem": "2027-BAHAR",
+    "plan": [
+      "BIL404",
+      "BIL408"
+    ],
+    "beklenen": {
+      "toplam_akts": 10,
+      "max_akts": 30,
+      "kesinlestirilebilir": false,
+      "ihlaller": [
+        {
+          "kural": "KR-03",
+          "seviye": "UYARI"
+        },
+        {
+          "kural": "KR-04",
+          "seviye": "ENGEL",
+          "ders": "BIL404+BIL408"
+        }
+      ]
+    }
+  },
+  {
+    "id": "RT-11",
+    "aciklama": "Dönemde açılmayan ders (MAT201 yalnız GÜZ)",
+    "ogrenci_id": "OGR-005",
+    "donem": "2027-BAHAR",
+    "plan": [
+      "BIL202",
+      "BIL204",
+      "MAT201"
+    ],
+    "beklenen": {
+      "toplam_akts": 17,
+      "max_akts": 30,
+      "kesinlestirilebilir": false,
+      "ihlaller": [
+        {
+          "kural": "KR-05",
+          "seviye": "ENGEL",
+          "ders": "MAT201"
+        }
+      ]
+    }
+  },
+  {
+    "id": "RT-12",
+    "aciklama": "Aynı ders planda iki kez",
+    "ogrenci_id": "OGR-003",
+    "donem": "2027-BAHAR",
+    "plan": [
+      "BIL102",
+      "BIL102",
+      "MAT102",
+      "MAT104"
+    ],
+    "beklenen": {
+      "toplam_akts": 17,
+      "max_akts": 30,
+      "kesinlestirilebilir": false,
+      "ihlaller": [
+        {
+          "kural": "KR-07",
+          "seviye": "ENGEL",
+          "ders": "BIL102"
+        }
+      ]
+    }
+  },
+  {
+    "id": "RT-13",
+    "aciklama": "Katalogda olmayan ders (AI halüsinasyonu senaryosu)",
+    "ogrenci_id": "OGR-001",
+    "donem": "2027-BAHAR",
+    "plan": [
+      "BIL304",
+      "BIL999"
+    ],
+    "beklenen": {
+      "toplam_akts": 6,
+      "max_akts": 35,
+      "kesinlestirilebilir": false,
+      "ihlaller": [
+        {
+          "kural": "KR-08",
+          "seviye": "ENGEL",
+          "ders": "BIL999"
+        },
+        {
+          "kural": "KR-03",
+          "seviye": "UYARI"
+        }
+      ]
+    }
+  },
+  {
+    "id": "RT-14",
+    "aciklama": "AKTS eşiği ön koşulu (BIL403 için ≥120 tamamlanmış AKTS)",
+    "ogrenci_id": "OGR-001",
+    "donem": "2027-GUZ",
+    "plan": [
+      "BIL403"
+    ],
+    "beklenen": {
+      "toplam_akts": 8,
+      "max_akts": 35,
+      "kesinlestirilebilir": false,
+      "ihlaller": [
+        {
+          "kural": "KR-09",
+          "seviye": "ENGEL",
+          "ders": "BIL403"
+        },
+        {
+          "kural": "KR-03",
+          "seviye": "UYARI"
+        }
+      ]
+    }
+  },
+  {
+    "id": "RT-15",
+    "aciklama": "Hiç notu olmayan yeni öğrenci (varsayılan 30 AKTS sınırı)",
+    "ogrenci_id": "OGR-006",
+    "donem": "2027-BAHAR",
+    "plan": [
+      "BIL102",
+      "MAT104"
+    ],
+    "beklenen": {
+      "toplam_akts": 11,
+      "max_akts": 30,
+      "kesinlestirilebilir": false,
+      "ihlaller": [
+        {
+          "kural": "KR-01",
+          "seviye": "ENGEL",
+          "ders": "BIL102",
+          "eksik_onkosullar": [
+            "BIL101"
+          ]
+        },
+        {
+          "kural": "KR-03",
+          "seviye": "UYARI"
+        }
+      ]
+    }
+  },
+  {
+    "id": "RT-16",
+    "aciklama": "Sınır değer: toplam tam 15 AKTS → uyarı yok",
+    "ogrenci_id": "OGR-003",
+    "donem": "2027-BAHAR",
+    "plan": [
+      "BIL102",
+      "MAT102",
+      "ING102"
+    ],
+    "beklenen": {
+      "toplam_akts": 15,
+      "max_akts": 30,
+      "kesinlestirilebilir": true,
+      "ihlaller": []
+    }
+  },
+  {
+    "id": "RT-17",
+    "aciklama": "Sınır değer: toplam 14 AKTS → alt sınır uyarısı",
+    "ogrenci_id": "OGR-003",
+    "donem": "2027-BAHAR",
+    "plan": [
+      "MAT102",
+      "MAT104",
+      "ING102"
+    ],
+    "beklenen": {
+      "toplam_akts": 14,
+      "max_akts": 30,
+      "kesinlestirilebilir": true,
+      "ihlaller": [
+        {
+          "kural": "KR-03",
+          "seviye": "UYARI"
+        }
+      ]
+    }
+  },
+  {
+    "id": "RT-18",
+    "aciklama": "Boş plan kesinleştirilemez",
+    "ogrenci_id": "OGR-004",
+    "donem": "2027-BAHAR",
+    "plan": [],
+    "beklenen": {
+      "toplam_akts": 0,
+      "max_akts": 30,
+      "kesinlestirilebilir": false,
+      "ihlaller": [
+        {
+          "kural": "KR-03",
+          "seviye": "UYARI"
+        },
+        {
+          "kural": "KR-11",
+          "seviye": "ENGEL"
+        }
+      ]
+    }
+  }
+]

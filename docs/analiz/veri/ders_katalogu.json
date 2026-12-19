@@ -1,0 +1,662 @@
+{
+  "aciklama": "KURGUSAL ders kataloğu. Gerçek bir kurumun müfredatı/mevzuatı DEĞİLDİR.",
+  "dersler": [
+    {
+      "kod": "BIL101",
+      "ad": "Programlamaya Giriş",
+      "akts": 6,
+      "sinif": 1,
+      "acilma_donemi": "GUZ",
+      "onkosullar": [],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "programlama"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "PZT",
+          "baslangic": "09:00",
+          "bitis": "12:00"
+        }
+      ]
+    },
+    {
+      "kod": "MAT101",
+      "ad": "Matematik I",
+      "akts": 6,
+      "sinif": 1,
+      "acilma_donemi": "GUZ",
+      "onkosullar": [],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "matematik"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "SAL",
+          "baslangic": "09:00",
+          "bitis": "12:00"
+        }
+      ]
+    },
+    {
+      "kod": "FIZ101",
+      "ad": "Fizik I",
+      "akts": 5,
+      "sinif": 1,
+      "acilma_donemi": "GUZ",
+      "onkosullar": [],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "temel-bilim"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "CAR",
+          "baslangic": "09:00",
+          "bitis": "12:00"
+        }
+      ]
+    },
+    {
+      "kod": "ING101",
+      "ad": "Akademik İngilizce I",
+      "akts": 3,
+      "sinif": 1,
+      "acilma_donemi": "GUZ",
+      "onkosullar": [],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "dil"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "PER",
+          "baslangic": "09:00",
+          "bitis": "11:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL103",
+      "ad": "Bilgisayar Mühendisliğine Giriş",
+      "akts": 4,
+      "sinif": 1,
+      "acilma_donemi": "GUZ",
+      "onkosullar": [],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "genel"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "CUM",
+          "baslangic": "09:00",
+          "bitis": "11:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL102",
+      "ad": "Nesne Yönelimli Programlama",
+      "akts": 6,
+      "sinif": 1,
+      "acilma_donemi": "BAHAR",
+      "onkosullar": [
+        "BIL101"
+      ],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "programlama"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "PZT",
+          "baslangic": "09:00",
+          "bitis": "12:00"
+        }
+      ]
+    },
+    {
+      "kod": "MAT102",
+      "ad": "Matematik II",
+      "akts": 6,
+      "sinif": 1,
+      "acilma_donemi": "BAHAR",
+      "onkosullar": [
+        "MAT101"
+      ],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "matematik"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "SAL",
+          "baslangic": "13:00",
+          "bitis": "16:00"
+        }
+      ]
+    },
+    {
+      "kod": "MAT104",
+      "ad": "Ayrık Matematik",
+      "akts": 5,
+      "sinif": 1,
+      "acilma_donemi": "BAHAR",
+      "onkosullar": [],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "matematik",
+        "algoritma"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "CAR",
+          "baslangic": "13:00",
+          "bitis": "16:00"
+        }
+      ]
+    },
+    {
+      "kod": "FIZ102",
+      "ad": "Fizik II",
+      "akts": 5,
+      "sinif": 1,
+      "acilma_donemi": "BAHAR",
+      "onkosullar": [
+        "FIZ101"
+      ],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "temel-bilim"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "PER",
+          "baslangic": "13:00",
+          "bitis": "16:00"
+        }
+      ]
+    },
+    {
+      "kod": "ING102",
+      "ad": "Akademik İngilizce II",
+      "akts": 3,
+      "sinif": 1,
+      "acilma_donemi": "BAHAR",
+      "onkosullar": [
+        "ING101"
+      ],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "dil"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "CUM",
+          "baslangic": "13:00",
+          "bitis": "15:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL201",
+      "ad": "Veri Yapıları",
+      "akts": 6,
+      "sinif": 2,
+      "acilma_donemi": "GUZ",
+      "onkosullar": [
+        "BIL102"
+      ],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "programlama",
+        "algoritma"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "PZT",
+          "baslangic": "13:00",
+          "bitis": "16:00"
+        }
+      ]
+    },
+    {
+      "kod": "MAT201",
+      "ad": "Lineer Cebir",
+      "akts": 5,
+      "sinif": 2,
+      "acilma_donemi": "GUZ",
+      "onkosullar": [
+        "MAT101"
+      ],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "matematik",
+        "yapay-zeka"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "SAL",
+          "baslangic": "13:00",
+          "bitis": "16:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL203",
+      "ad": "Mantık Devreleri",
+      "akts": 5,
+      "sinif": 2,
+      "acilma_donemi": "GUZ",
+      "onkosullar": [],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "donanim"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "CAR",
+          "baslangic": "13:00",
+          "bitis": "16:00"
+        }
+      ]
+    },
+    {
+      "kod": "IST201",
+      "ad": "Olasılık ve İstatistik",
+      "akts": 5,
+      "sinif": 2,
+      "acilma_donemi": "GUZ",
+      "onkosullar": [
+        "MAT102"
+      ],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "matematik",
+        "veri",
+        "yapay-zeka"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "PER",
+          "baslangic": "13:00",
+          "bitis": "16:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL202",
+      "ad": "Algoritma Analizi",
+      "akts": 6,
+      "sinif": 2,
+      "acilma_donemi": "BAHAR",
+      "onkosullar": [
+        "BIL201",
+        "MAT104"
+      ],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "algoritma"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "PZT",
+          "baslangic": "13:00",
+          "bitis": "16:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL204",
+      "ad": "Veritabanı Sistemleri",
+      "akts": 6,
+      "sinif": 2,
+      "acilma_donemi": "BAHAR",
+      "onkosullar": [
+        "BIL201"
+      ],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "veri",
+        "web"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "CAR",
+          "baslangic": "09:00",
+          "bitis": "12:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL206",
+      "ad": "Bilgisayar Organizasyonu",
+      "akts": 5,
+      "sinif": 2,
+      "acilma_donemi": "BAHAR",
+      "onkosullar": [
+        "BIL203"
+      ],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "donanim",
+        "sistem"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "PER",
+          "baslangic": "09:00",
+          "bitis": "12:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL301",
+      "ad": "İşletim Sistemleri",
+      "akts": 6,
+      "sinif": 3,
+      "acilma_donemi": "GUZ",
+      "onkosullar": [
+        "BIL201",
+        "BIL206"
+      ],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "sistem"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "PZT",
+          "baslangic": "09:00",
+          "bitis": "12:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL303",
+      "ad": "Yazılım Mühendisliği",
+      "akts": 5,
+      "sinif": 3,
+      "acilma_donemi": "GUZ",
+      "onkosullar": [
+        "BIL204"
+      ],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "yazilim",
+        "web"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "SAL",
+          "baslangic": "09:00",
+          "bitis": "12:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL305",
+      "ad": "Web Programlama",
+      "akts": 5,
+      "sinif": 3,
+      "acilma_donemi": "HER_IKISI",
+      "onkosullar": [
+        "BIL204"
+      ],
+      "tur": "SECMELI",
+      "etiketler": [
+        "web",
+        "programlama"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "CUM",
+          "baslangic": "13:00",
+          "bitis": "16:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL307",
+      "ad": "Yapay Zekâya Giriş",
+      "akts": 6,
+      "sinif": 3,
+      "acilma_donemi": "GUZ",
+      "onkosullar": [
+        "BIL202",
+        "IST201"
+      ],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "yapay-zeka"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "CAR",
+          "baslangic": "09:00",
+          "bitis": "12:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL302",
+      "ad": "Bilgisayar Ağları",
+      "akts": 6,
+      "sinif": 3,
+      "acilma_donemi": "BAHAR",
+      "onkosullar": [
+        "BIL301"
+      ],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "sistem",
+        "ag"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "PZT",
+          "baslangic": "13:00",
+          "bitis": "16:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL304",
+      "ad": "Makine Öğrenmesi",
+      "akts": 6,
+      "sinif": 3,
+      "acilma_donemi": "BAHAR",
+      "onkosullar": [
+        "BIL307",
+        "MAT201"
+      ],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "yapay-zeka",
+        "veri"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "SAL",
+          "baslangic": "09:00",
+          "bitis": "12:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL306",
+      "ad": "Bilgi Güvenliği",
+      "akts": 5,
+      "sinif": 3,
+      "acilma_donemi": "BAHAR",
+      "onkosullar": [
+        "BIL301"
+      ],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "guvenlik",
+        "sistem"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "SAL",
+          "baslangic": "10:00",
+          "bitis": "12:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL308",
+      "ad": "Veri Madenciliği",
+      "akts": 5,
+      "sinif": 3,
+      "acilma_donemi": "BAHAR",
+      "onkosullar": [
+        "BIL204",
+        "IST201"
+      ],
+      "tur": "SECMELI",
+      "etiketler": [
+        "veri",
+        "yapay-zeka"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "PER",
+          "baslangic": "13:00",
+          "bitis": "16:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL401",
+      "ad": "Derin Öğrenme",
+      "akts": 6,
+      "sinif": 4,
+      "acilma_donemi": "GUZ",
+      "onkosullar": [
+        "BIL304"
+      ],
+      "tur": "SECMELI",
+      "etiketler": [
+        "yapay-zeka"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "PZT",
+          "baslangic": "13:00",
+          "bitis": "16:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL403",
+      "ad": "Bitirme Projesi I",
+      "akts": 8,
+      "sinif": 4,
+      "acilma_donemi": "GUZ",
+      "onkosullar": [
+        "BIL303"
+      ],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "proje"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "PER",
+          "baslangic": "09:00",
+          "bitis": "12:00"
+        }
+      ],
+      "min_tamamlanan_akts": 120
+    },
+    {
+      "kod": "BIL402",
+      "ad": "Bitirme Projesi II",
+      "akts": 8,
+      "sinif": 4,
+      "acilma_donemi": "BAHAR",
+      "onkosullar": [
+        "BIL403"
+      ],
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "proje"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "PER",
+          "baslangic": "09:00",
+          "bitis": "12:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL404",
+      "ad": "Doğal Dil İşleme",
+      "akts": 5,
+      "sinif": 4,
+      "acilma_donemi": "HER_IKISI",
+      "onkosullar": [
+        "BIL304"
+      ],
+      "tur": "SECMELI",
+      "etiketler": [
+        "yapay-zeka"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "CAR",
+          "baslangic": "13:00",
+          "bitis": "16:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL406",
+      "ad": "Bulut Bilişim",
+      "akts": 5,
+      "sinif": 4,
+      "acilma_donemi": "BAHAR",
+      "onkosullar": [
+        "BIL302"
+      ],
+      "tur": "SECMELI",
+      "etiketler": [
+        "sistem",
+        "web"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "CUM",
+          "baslangic": "09:00",
+          "bitis": "12:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL408",
+      "ad": "İleri Web Teknolojileri",
+      "akts": 5,
+      "sinif": 4,
+      "acilma_donemi": "BAHAR",
+      "onkosullar": [
+        "BIL305"
+      ],
+      "tur": "SECMELI",
+      "etiketler": [
+        "web"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "CAR",
+          "baslangic": "13:00",
+          "bitis": "16:00"
+        }
+      ]
+    }
+  ]
+}

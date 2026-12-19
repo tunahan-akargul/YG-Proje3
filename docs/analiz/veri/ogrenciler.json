@@ -1,0 +1,508 @@
+{
+  "aciklama": "SENTETİK öğrenci verisi. Gerçek kişilere ait değildir; takma adlar kurgusaldır.",
+  "ogrenciler": [
+    {
+      "id": "OGR-001",
+      "takma_ad": "ogr_ada",
+      "sinif": 3,
+      "hedef": "Yapay zekâ ve makine öğrenmesi alanında uzmanlaşıp yüksek lisans yapmak",
+      "ilgi_alanlari": [
+        "yapay-zeka",
+        "veri"
+      ],
+      "danisman_id": "DAN-001",
+      "kayitlar": [
+        {
+          "ders_kodu": "BIL101",
+          "donem": "2024-GUZ",
+          "harf_notu": "AA"
+        },
+        {
+          "ders_kodu": "MAT101",
+          "donem": "2024-GUZ",
+          "harf_notu": "BA"
+        },
+        {
+          "ders_kodu": "FIZ101",
+          "donem": "2024-GUZ",
+          "harf_notu": "BB"
+        },
+        {
+          "ders_kodu": "ING101",
+          "donem": "2024-GUZ",
+          "harf_notu": "AA"
+        },
+        {
+          "ders_kodu": "BIL103",
+          "donem": "2024-GUZ",
+          "harf_notu": "AA"
+        },
+        {
+          "ders_kodu": "BIL102",
+          "donem": "2025-BAHAR",
+          "harf_notu": "AA"
+        },
+        {
+          "ders_kodu": "MAT102",
+          "donem": "2025-BAHAR",
+          "harf_notu": "BA"
+        },
+        {
+          "ders_kodu": "MAT104",
+          "donem": "2025-BAHAR",
+          "harf_notu": "AA"
+        },
+        {
+          "ders_kodu": "FIZ102",
+          "donem": "2025-BAHAR",
+          "harf_notu": "BB"
+        },
+        {
+          "ders_kodu": "ING102",
+          "donem": "2025-BAHAR",
+          "harf_notu": "BA"
+        },
+        {
+          "ders_kodu": "BIL201",
+          "donem": "2025-GUZ",
+          "harf_notu": "AA"
+        },
+        {
+          "ders_kodu": "MAT201",
+          "donem": "2025-GUZ",
+          "harf_notu": "AA"
+        },
+        {
+          "ders_kodu": "BIL203",
+          "donem": "2025-GUZ",
+          "harf_notu": "BB"
+        },
+        {
+          "ders_kodu": "IST201",
+          "donem": "2025-GUZ",
+          "harf_notu": "BA"
+        },
+        {
+          "ders_kodu": "BIL202",
+          "donem": "2026-BAHAR",
+          "harf_notu": "BA"
+        },
+        {
+          "ders_kodu": "BIL204",
+          "donem": "2026-BAHAR",
+          "harf_notu": "AA"
+        },
+        {
+          "ders_kodu": "BIL206",
+          "donem": "2026-BAHAR",
+          "harf_notu": "CB"
+        },
+        {
+          "ders_kodu": "BIL301",
+          "donem": "2026-GUZ",
+          "harf_notu": "BB"
+        },
+        {
+          "ders_kodu": "BIL303",
+          "donem": "2026-GUZ",
+          "harf_notu": "BA"
+        },
+        {
+          "ders_kodu": "BIL307",
+          "donem": "2026-GUZ",
+          "harf_notu": "AA"
+        },
+        {
+          "ders_kodu": "BIL305",
+          "donem": "2026-GUZ",
+          "harf_notu": "AA"
+        }
+      ],
+      "_beklenen_hesaplar": {
+        "gno": 3.6,
+        "tamamlanan_akts": 109,
+        "max_akts": 35
+      }
+    },
+    {
+      "id": "OGR-002",
+      "takma_ad": "ogr_bora",
+      "sinif": 2,
+      "hedef": "Dersleri geçip ortalamamı yükseltmek, ileride yazılım geliştirici olmak",
+      "ilgi_alanlari": [
+        "programlama"
+      ],
+      "danisman_id": "DAN-001",
+      "kayitlar": [
+        {
+          "ders_kodu": "BIL101",
+          "donem": "2025-GUZ",
+          "harf_notu": "CB"
+        },
+        {
+          "ders_kodu": "MAT101",
+          "donem": "2025-GUZ",
+          "harf_notu": "DD"
+        },
+        {
+          "ders_kodu": "FIZ101",
+          "donem": "2025-GUZ",
+          "harf_notu": "FF"
+        },
+        {
+          "ders_kodu": "ING101",
+          "donem": "2025-GUZ",
+          "harf_notu": "CC"
+        },
+        {
+          "ders_kodu": "BIL103",
+          "donem": "2025-GUZ",
+          "harf_notu": "CC"
+        },
+        {
+          "ders_kodu": "BIL102",
+          "donem": "2026-BAHAR",
+          "harf_notu": "CC"
+        },
+        {
+          "ders_kodu": "MAT102",
+          "donem": "2026-BAHAR",
+          "harf_notu": "FF"
+        },
+        {
+          "ders_kodu": "MAT104",
+          "donem": "2026-BAHAR",
+          "harf_notu": "FF"
+        },
+        {
+          "ders_kodu": "ING102",
+          "donem": "2026-BAHAR",
+          "harf_notu": "FF"
+        },
+        {
+          "ders_kodu": "BIL201",
+          "donem": "2026-GUZ",
+          "harf_notu": "DD"
+        },
+        {
+          "ders_kodu": "FIZ101",
+          "donem": "2026-GUZ",
+          "harf_notu": "DC"
+        },
+        {
+          "ders_kodu": "BIL203",
+          "donem": "2026-GUZ",
+          "harf_notu": "CC"
+        }
+      ],
+      "_beklenen_hesaplar": {
+        "gno": 1.28,
+        "tamamlanan_akts": 41,
+        "max_akts": 24
+      }
+    },
+    {
+      "id": "OGR-003",
+      "takma_ad": "ogr_cem",
+      "sinif": 1,
+      "hedef": "Henüz net değil; programlamayı ve oyun geliştirmeyi merak ediyorum",
+      "ilgi_alanlari": [
+        "programlama"
+      ],
+      "danisman_id": "DAN-002",
+      "kayitlar": [
+        {
+          "ders_kodu": "BIL101",
+          "donem": "2026-GUZ",
+          "harf_notu": "BB"
+        },
+        {
+          "ders_kodu": "MAT101",
+          "donem": "2026-GUZ",
+          "harf_notu": "CC"
+        },
+        {
+          "ders_kodu": "FIZ101",
+          "donem": "2026-GUZ",
+          "harf_notu": "FF"
+        },
+        {
+          "ders_kodu": "ING101",
+          "donem": "2026-GUZ",
+          "harf_notu": "BA"
+        },
+        {
+          "ders_kodu": "BIL103",
+          "donem": "2026-GUZ",
+          "harf_notu": "BB"
+        }
+      ],
+      "_beklenen_hesaplar": {
+        "gno": 2.19,
+        "tamamlanan_akts": 19,
+        "max_akts": 30
+      }
+    },
+    {
+      "id": "OGR-004",
+      "takma_ad": "ogr_deniz",
+      "sinif": 4,
+      "hedef": "Mezun olup full-stack web geliştirici olarak çalışmak",
+      "ilgi_alanlari": [
+        "web",
+        "yazilim"
+      ],
+      "danisman_id": "DAN-002",
+      "kayitlar": [
+        {
+          "ders_kodu": "BIL101",
+          "donem": "2023-GUZ",
+          "harf_notu": "BB"
+        },
+        {
+          "ders_kodu": "MAT101",
+          "donem": "2023-GUZ",
+          "harf_notu": "CC"
+        },
+        {
+          "ders_kodu": "FIZ101",
+          "donem": "2023-GUZ",
+          "harf_notu": "CB"
+        },
+        {
+          "ders_kodu": "ING101",
+          "donem": "2023-GUZ",
+          "harf_notu": "BB"
+        },
+        {
+          "ders_kodu": "BIL103",
+          "donem": "2023-GUZ",
+          "harf_notu": "BA"
+        },
+        {
+          "ders_kodu": "BIL102",
+          "donem": "2024-BAHAR",
+          "harf_notu": "BA"
+        },
+        {
+          "ders_kodu": "MAT102",
+          "donem": "2024-BAHAR",
+          "harf_notu": "CC"
+        },
+        {
+          "ders_kodu": "MAT104",
+          "donem": "2024-BAHAR",
+          "harf_notu": "CB"
+        },
+        {
+          "ders_kodu": "FIZ102",
+          "donem": "2024-BAHAR",
+          "harf_notu": "CC"
+        },
+        {
+          "ders_kodu": "ING102",
+          "donem": "2024-BAHAR",
+          "harf_notu": "BB"
+        },
+        {
+          "ders_kodu": "BIL201",
+          "donem": "2024-GUZ",
+          "harf_notu": "BB"
+        },
+        {
+          "ders_kodu": "MAT201",
+          "donem": "2024-GUZ",
+          "harf_notu": "DC"
+        },
+        {
+          "ders_kodu": "BIL203",
+          "donem": "2024-GUZ",
+          "harf_notu": "CC"
+        },
+        {
+          "ders_kodu": "IST201",
+          "donem": "2024-GUZ",
+          "harf_notu": "CB"
+        },
+        {
+          "ders_kodu": "BIL202",
+          "donem": "2025-BAHAR",
+          "harf_notu": "CB"
+        },
+        {
+          "ders_kodu": "BIL204",
+          "donem": "2025-BAHAR",
+          "harf_notu": "AA"
+        },
+        {
+          "ders_kodu": "BIL206",
+          "donem": "2025-BAHAR",
+          "harf_notu": "CC"
+        },
+        {
+          "ders_kodu": "BIL301",
+          "donem": "2025-GUZ",
+          "harf_notu": "CB"
+        },
+        {
+          "ders_kodu": "BIL303",
+          "donem": "2025-GUZ",
+          "harf_notu": "BA"
+        },
+        {
+          "ders_kodu": "BIL307",
+          "donem": "2025-GUZ",
+          "harf_notu": "CC"
+        },
+        {
+          "ders_kodu": "BIL305",
+          "donem": "2025-GUZ",
+          "harf_notu": "AA"
+        },
+        {
+          "ders_kodu": "BIL302",
+          "donem": "2026-BAHAR",
+          "harf_notu": "BB"
+        },
+        {
+          "ders_kodu": "BIL304",
+          "donem": "2026-BAHAR",
+          "harf_notu": "CC"
+        },
+        {
+          "ders_kodu": "BIL306",
+          "donem": "2026-BAHAR",
+          "harf_notu": "CB"
+        },
+        {
+          "ders_kodu": "BIL308",
+          "donem": "2026-BAHAR",
+          "harf_notu": "BB"
+        },
+        {
+          "ders_kodu": "BIL403",
+          "donem": "2026-GUZ",
+          "harf_notu": "BA"
+        }
+      ],
+      "_beklenen_hesaplar": {
+        "gno": 2.71,
+        "tamamlanan_akts": 139,
+        "max_akts": 30
+      }
+    },
+    {
+      "id": "OGR-005",
+      "takma_ad": "ogr_ece",
+      "sinif": 2,
+      "hedef": "Veri bilimci olmak; veri analizi ve veritabanı konularında kendimi geliştirmek",
+      "ilgi_alanlari": [
+        "veri"
+      ],
+      "danisman_id": "DAN-001",
+      "kayitlar": [
+        {
+          "ders_kodu": "BIL101",
+          "donem": "2025-GUZ",
+          "harf_notu": "CB"
+        },
+        {
+          "ders_kodu": "MAT101",
+          "donem": "2025-GUZ",
+          "harf_notu": "CC"
+        },
+        {
+          "ders_kodu": "FIZ101",
+          "donem": "2025-GUZ",
+          "harf_notu": "CC"
+        },
+        {
+          "ders_kodu": "ING101",
+          "donem": "2025-GUZ",
+          "harf_notu": "BB"
+        },
+        {
+          "ders_kodu": "BIL103",
+          "donem": "2025-GUZ",
+          "harf_notu": "BB"
+        },
+        {
+          "ders_kodu": "BIL102",
+          "donem": "2026-BAHAR",
+          "harf_notu": "CC"
+        },
+        {
+          "ders_kodu": "MAT102",
+          "donem": "2026-BAHAR",
+          "harf_notu": "DD"
+        },
+        {
+          "ders_kodu": "MAT104",
+          "donem": "2026-BAHAR",
+          "harf_notu": "CB"
+        },
+        {
+          "ders_kodu": "FIZ102",
+          "donem": "2026-BAHAR",
+          "harf_notu": "CC"
+        },
+        {
+          "ders_kodu": "ING102",
+          "donem": "2026-BAHAR",
+          "harf_notu": "BA"
+        },
+        {
+          "ders_kodu": "BIL201",
+          "donem": "2026-GUZ",
+          "harf_notu": "CB"
+        },
+        {
+          "ders_kodu": "IST201",
+          "donem": "2026-GUZ",
+          "harf_notu": "BB"
+        },
+        {
+          "ders_kodu": "BIL203",
+          "donem": "2026-GUZ",
+          "harf_notu": "CC"
+        },
+        {
+          "ders_kodu": "MAT201",
+          "donem": "2026-GUZ",
+          "harf_notu": "FF"
+        }
+      ],
+      "_beklenen_hesaplar": {
+        "gno": 2.13,
+        "tamamlanan_akts": 65,
+        "max_akts": 30
+      }
+    },
+    {
+      "id": "OGR-006",
+      "takma_ad": "ogr_fikret",
+      "sinif": 1,
+      "hedef": "Siber güvenlik",
+      "ilgi_alanlari": [
+        "guvenlik"
+      ],
+      "danisman_id": "DAN-002",
+      "kayitlar": [],
+      "_beklenen_hesaplar": {
+        "gno": null,
+        "tamamlanan_akts": 0,
+        "max_akts": 30
+      }
+    }
+  ],
+  "danismanlar": [
+    {
+      "id": "DAN-001",
+      "takma_ad": "dan_aksoy"
+    },
+    {
+      "id": "DAN-002",
+      "takma_ad": "dan_bilgin"
+    }
+  ]
+}
