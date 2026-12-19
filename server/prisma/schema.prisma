@@ -1,7 +1,8 @@
 // Prisma şeması — veri modelinin tek kaynağı.
-// Tablolar (Ogrenci, Ders, DersOnkosul, Donem, DersKaydi, DonemPlani,
-// DonemPlaniDetay, AI_Oneri ...) P3-04 (ER diyagramı) ve P3-07 (şema, migration,
-// seed) görevlerinde buraya eklenecek.
+// Kaynak: docs/tasarim/er-diyagrami.md (P3-04). Alan adları ER'deki gibi snake_case'tir
+// (@map kullanılmaz); böylece SQL, seed ve dokümantasyon aynı adları görür.
+// CHECK kısıtları Prisma ile ifade edilemez: ilk migration SQL'ine elle eklenmiştir
+// (bkz. prisma/migrations/*_ilk_sema/migration.sql, ER §4).
 // Belgeler: https://pris.ly/d/prisma-schema
 
 generator client {
@@ -11,4 +12,310 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+// ───────────── Enum'lar (ER §3) ─────────────
+
+enum Rol {
+  OGRENCI
+  DANISMAN
+  YONETICI
+}
+
+enum DonemTipi {
+  GUZ
+  BAHAR
+}
+
+enum AcilmaDonemi {
+  GUZ
+  BAHAR
+  HER_IKISI
+}
+
+enum DersTuru {
+  ZORUNLU
+  SECMELI
+}
+
+enum Gun {
+  PZT
+  SAL
+  CAR
+  PER
+  CUM
+  CMT
+  PAZ
+}
+
+enum HarfNotu {
+  AA
+  BA
+  BB
+  CB
+  CC
+  DC
+  DD
+  FD
+  FF
+}
+
+enum PlanDurumu {
+  TASLAK
+  KESINLESTIRILDI
+}
+
+enum OneriDurumu {
+  BEKLIYOR
+  KABUL
+  RET
+  DUZENLENDI
+  BOS
+  HATA
+}
+
+enum HataKodu {
+  ZAMAN_ASIMI
+  AG_HATASI
+  KOTA
+  YETKI
+  SEMA
+}
+
+enum Belirsizlik {
+  DUSUK
+  ORTA
+  YUKSEK
+}
+
+enum KuralDurumu {
+  UYGUN
+  UYARI
+  ENGEL
+}
+
+enum KullaniciKarari {
+  KABUL
+  RET
+}
+
+// ───────────── Hesap ve profiller (ER §4.1–4.3) ─────────────
+
+/// Giriş hesabı (FR-11). Düz parola saklanmaz; yalnızca bcrypt özeti (NFR-11).
+model Kullanici {
+  id               Int      @id @default(autoincrement())
+  kullanici_adi    String   @unique @db.VarChar(50)
+  parola_hash      String   @db.VarChar(255)
+  rol              Rol
+  olusturma_zamani DateTime @default(now()) @db.Timestamptz
+
+  danisman Danisman?
+  ogrenci  Ogrenci?
+}
+
+/// Akademik danışman profili (FR-10). Bir hesap en fazla bir profile bağlanır (1:0..1).
+model Danisman {
+  id           Int    @id @default(autoincrement())
+  kullanici_id Int    @unique
+  takma_ad     String @db.VarChar(50)
+
+  kullanici  Kullanici @relation(fields: [kullanici_id], references: [id], onDelete: Restrict)
+  ogrenciler Ogrenci[]
+}
+
+/// Öğrenci akademik profili (FR-01). Ad/soyad/TC/e-posta bilinçli olarak YOK (NFR-03).
+/// CHECK: sinif 1–4, hedef uzunluğu 10–500 (migration.sql).
+model Ogrenci {
+  id            Int      @id @default(autoincrement())
+  kullanici_id  Int      @unique
+  danisman_id   Int
+  takma_ad      String   @db.VarChar(50)
+  sinif         Int      @db.SmallInt
+  hedef         String   @db.VarChar(500)
+  ilgi_alanlari String[] @default([])
+
+  kullanici Kullanici @relation(fields: [kullanici_id], references: [id], onDelete: Restrict)
+  danisman  Danisman  @relation(fields: [danisman_id], references: [id], onDelete: Restrict)
+
+  ders_kayitlari DersKaydi[]
+  donem_planlari DonemPlani[]
+  ai_oneriler    AiOneri[]
+}
+
+// ───────────── Katalog (ER §4.4–4.7) ─────────────
+
+/// Ders kataloğu (FR-02). CHECK: kod biçimi, akts 1–15, sinif 1–4, min_tamamlanan_akts > 0.
+model Ders {
+  id                  Int          @id @default(autoincrement())
+  kod                 String       @unique @db.VarChar(6)
+  ad                  String       @db.VarChar(100)
+  akts                Int          @db.SmallInt
+  sinif               Int          @db.SmallInt
+  acilma_donemi       AcilmaDonemi
+  tur                 DersTuru
+  min_tamamlanan_akts Int?         @db.SmallInt
+  etiketler           String[]     @default([])
+
+  // Aynı tabloya iki yönlü referans: ad verilmezse Prisma iki ilişkiyi ayırt edemez.
+  onkosullar      DersOnkosul[]     @relation("DersOnkosulSahibi")
+  onkosul_oldugu  DersOnkosul[]     @relation("OnkosulDers")
+  ders_saatleri   DersSaati[]
+  ders_kayitlari  DersKaydi[]
+  plan_detaylari  DonemPlaniDetay[]
+  oneri_detaylari AiOneriDetay[]
+}
+
+/// Ön koşul ilişkisi (M:N, kendine referans). Döngü kontrolü uygulama katmanındadır (FR-02.5).
+/// CHECK: ders_id <> onkosul_ders_id.
+model DersOnkosul {
+  ders_id         Int
+  onkosul_ders_id Int
+
+  // Ders silinirse kendi ön koşul satırları anlamsızdır -> CASCADE.
+  ders    Ders @relation("DersOnkosulSahibi", fields: [ders_id], references: [id], onDelete: Cascade)
+  // Başka dersin ön koşulu olan ders silinemez -> RESTRICT.
+  onkosul Ders @relation("OnkosulDers", fields: [onkosul_ders_id], references: [id], onDelete: Restrict)
+
+  @@id([ders_id, onkosul_ders_id])
+}
+
+/// Dersin haftalık oturumları (KR-04). CHECK: baslangic < bitis.
+model DersSaati {
+  id        Int      @id @default(autoincrement())
+  ders_id   Int
+  gun       Gun
+  baslangic DateTime @db.Time(0)
+  bitis     DateTime @db.Time(0)
+
+  ders Ders @relation(fields: [ders_id], references: [id], onDelete: Cascade)
+}
+
+/// Akademik dönem. CHECK: kod = yil || '-' || tip. `sira` H-01 "son not" kuralının dayanağıdır.
+model Donem {
+  id   Int       @id @default(autoincrement())
+  kod  String    @unique @db.VarChar(10)
+  yil  Int       @db.SmallInt
+  tip  DonemTipi
+  sira Int       @unique @db.SmallInt
+
+  ders_kayitlari DersKaydi[]
+  donem_planlari DonemPlani[]
+  ai_oneriler    AiOneri[]
+
+  @@unique([yil, tip])
+}
+
+// ───────────── Kayıt ve planlar (ER §4.8–4.10) ─────────────
+
+/// Öğrencinin aldığı ders ve notu (FR-03). `durum` (GEÇTİ/KALDI) saklanmaz, harf notundan türetilir.
+model DersKaydi {
+  id         Int      @id @default(autoincrement())
+  ogrenci_id Int
+  ders_id    Int
+  donem_id   Int
+  harf_notu  HarfNotu
+
+  ogrenci Ogrenci @relation(fields: [ogrenci_id], references: [id], onDelete: Restrict)
+  // Kaydı olan ders silinemez (FR-02.4).
+  ders    Ders    @relation(fields: [ders_id], references: [id], onDelete: Restrict)
+  donem   Donem   @relation(fields: [donem_id], references: [id], onDelete: Restrict)
+
+  // Aynı ders aynı dönemde bir kez alınır; farklı dönemlerde tekrar alınabilir (H-01).
+  @@unique([ogrenci_id, ders_id, donem_id])
+}
+
+/// Öğrencinin dönem planı (FR-04). Öğrenci başına dönemde tek plan (FR-04.3).
+model DonemPlani {
+  id                Int        @id @default(autoincrement())
+  ogrenci_id        Int
+  donem_id          Int
+  durum             PlanDurumu @default(TASLAK)
+  kaynak_oneri_id   Int?
+  olusturma_zamani  DateTime   @default(now()) @db.Timestamptz
+  guncelleme_zamani DateTime   @updatedAt @db.Timestamptz
+
+  ogrenci      Ogrenci  @relation(fields: [ogrenci_id], references: [id], onDelete: Restrict)
+  donem        Donem    @relation(fields: [donem_id], references: [id], onDelete: Restrict)
+  // Plan bir AI önerisinden oluşturulduysa (FR-04.4). Öneri silinirse plan korunur.
+  kaynak_oneri AiOneri? @relation("PlanKaynakOneri", fields: [kaynak_oneri_id], references: [id], onDelete: SetNull)
+
+  detaylar       DonemPlaniDetay[]
+  // AI_Oneri.plan_id tarafı (ters yön): bu plana bağlı istek anı önerileri.
+  istek_oneriler AiOneri[]         @relation("OneriPlan")
+
+  @@unique([ogrenci_id, donem_id])
+}
+
+/// Plandaki dersler. UNIQUE(plan_id, ders_id): mükerrer ders (KR-07) DB düzeyinde de engellenir.
+model DonemPlaniDetay {
+  id      Int @id @default(autoincrement())
+  plan_id Int
+  ders_id Int
+
+  plan DonemPlani @relation(fields: [plan_id], references: [id], onDelete: Cascade)
+  // Planda kullanılan ders silinemez (FR-02.4).
+  ders Ders       @relation(fields: [ders_id], references: [id], onDelete: Restrict)
+
+  @@unique([plan_id, ders_id])
+}
+
+// ───────────── AI önerileri (ER §4.11–4.12) ─────────────
+
+/// AI öneri isteği ve sonucu (FR-08, NFR-10). Ham prompt/yanıt bilinçli olarak saklanmaz (FR-08.2).
+/// CHECK: (durum = 'HATA') = (hata_kodu IS NOT NULL); geri_bildirim_puani 1–5.
+model AiOneri {
+  id                  Int          @id @default(autoincrement())
+  ogrenci_id          Int
+  donem_id            Int
+  plan_id             Int?
+  durum               OneriDurumu  @default(BEKLIYOR)
+  hata_kodu           HataKodu?
+  genel_gerekce       String?      @db.VarChar(600)
+  belirsizlik         Belirsizlik?
+  belirsizlik_nedeni  String?      @db.VarChar(300)
+  uyarilar            Json         @default("[]") @db.JsonB
+  ogrenme_onerileri   Json         @default("[]") @db.JsonB
+  girdi_ozeti         Json         @db.JsonB
+  model_adi           String       @db.VarChar(100)
+  model_surumu        String       @db.VarChar(100)
+  prompt_surumu       String       @db.VarChar(20)
+  olusturma_zamani    DateTime     @default(now()) @db.Timestamptz
+  karar_zamani        DateTime?    @db.Timestamptz
+  geri_bildirim_puani Int?         @db.SmallInt
+  geri_bildirim_notu  String?      @db.VarChar(500)
+
+  ogrenci Ogrenci     @relation(fields: [ogrenci_id], references: [id], onDelete: Restrict)
+  donem   Donem       @relation(fields: [donem_id], references: [id], onDelete: Restrict)
+  // İstek anındaki plan; plan silinirse öneri korunur.
+  plan    DonemPlani? @relation("OneriPlan", fields: [plan_id], references: [id], onDelete: SetNull)
+
+  detaylar       AiOneriDetay[]
+  // DonemPlani.kaynak_oneri_id tarafı (ters yön): bu öneriden oluşan planlar.
+  olusan_planlar DonemPlani[]   @relation("PlanKaynakOneri")
+
+  // Öneri geçmişi ve günlük sınır sorguları için (NFR-08).
+  @@index([ogrenci_id, olusturma_zamani])
+  @@map("AI_Oneri")
+}
+
+/// Öneri öğesi (FR-07.2, FR-07.3). CHECK: oncelik 1–8.
+model AiOneriDetay {
+  id                  Int              @id @default(autoincrement())
+  oneri_id            Int
+  ders_id             Int?
+  onerilen_kod        String           @db.VarChar(6)
+  oncelik             Int              @db.SmallInt
+  gerekce             String           @db.VarChar(400)
+  kullanilan_girdiler Json             @db.JsonB
+  kural_durumu        KuralDurumu
+  kural_ihlalleri     Json             @default("[]") @db.JsonB
+  kullanici_karari    KullaniciKarari?
+
+  oneri AiOneri @relation(fields: [oneri_id], references: [id], onDelete: Cascade)
+  // Katalog dışı (halüsinasyon) öneride boştur; kayıtlı ders silinemez.
+  ders  Ders?   @relation(fields: [ders_id], references: [id], onDelete: Restrict)
+
+  // Ham kod anlık görüntüdür; aynı ders iki kez önerilirse ikincisi atılır (AI tasarımı D-4).
+  @@unique([oneri_id, onerilen_kod])
+  @@map("AI_OneriDetay")
 }
