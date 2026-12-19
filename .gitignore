@@ -1,0 +1,22 @@
+# Bağımlılıklar
+node_modules/
+
+# Gizli bilgiler — ASLA commit edilmez (NFR-02)
+.env
+.env.*
+!.env.example
+
+# Derleme çıktıları
+dist/
+coverage/
+*.tsbuildinfo
+.eslintcache
+
+# Prisma'nın ürettiği istemci (npm install / prisma generate ile yeniden oluşur)
+server/src/generated/
+
+# Editör / işletim sistemi
+.DS_Store
+Thumbs.db
+.idea/
+*.log
