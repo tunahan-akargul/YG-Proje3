@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ai_cikti.schema.json",
+  "title": "AI öneri çıktısı",
+  "description": "AI servisinden beklenen yanıt. Kural sonucu, model/prompt sürümü ve tavsiye etiketi SİSTEM tarafından eklenir; AI üretmez.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["oneriler", "genel_gerekce", "belirsizlik"],
+  "properties": {
+    "oneriler": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ders_kodu", "oncelik", "gerekce", "kullanilan_girdiler"],
+        "properties": {
+          "ders_kodu": { "type": "string", "pattern": "^[A-Z]{3}[0-9]{3}$" },
+          "oncelik": { "type": "integer", "minimum": 1, "maximum": 8 },
+          "gerekce": { "type": "string", "minLength": 20, "maxLength": 400 },
+          "kullanilan_girdiler": {
+            "description": "Gerekçede kullanılan girdiler: 'hedef', 'ilgi:<etiket>', 'tamamlanan:<KOD>', 'kalinan:<KOD>', 'kisit:max_akts' vb.",
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^(hedef|sinif|ilgi:[a-z\\-]+|tamamlanan:[A-Z]{3}[0-9]{3}|kalinan:[A-Z]{3}[0-9]{3}|kisit:[a-z_]+)$" }
+          }
+        }
+      }
+    },
+    "genel_gerekce": { "type": "string", "minLength": 10, "maxLength": 600 },
+    "ogrenme_onerileri": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["baslik", "aciklama"],
+        "properties": {
+          "baslik": { "type": "string", "maxLength": 80 },
+          "aciklama": { "type": "string", "maxLength": 300 },
+          "ilgili_ders": { "type": "string", "pattern": "^[A-Z]{3}[0-9]{3}$" }
+        }
+      }
+    },
+    "uyarilar": { "type": "array", "items": { "type": "string", "maxLength": 200 }, "maxItems": 5 },
+    "belirsizlik": { "enum": ["DUSUK", "ORTA", "YUKSEK"] },
+    "belirsizlik_nedeni": { "type": "string", "maxLength": 300 }
+  }
+}

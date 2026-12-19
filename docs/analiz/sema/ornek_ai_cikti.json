@@ -1,0 +1,51 @@
+{
+  "oneriler": [
+    {
+      "ders_kodu": "BIL304",
+      "oncelik": 1,
+      "gerekce": "Makine Öğrenmesi, yapay zekâ ve makine öğrenmesinde uzmanlaşma hedefinizin çekirdek dersidir; Yapay Zekâya Giriş ve Lineer Cebir temelinizin doğrudan devamıdır.",
+      "kullanilan_girdiler": [
+        "hedef",
+        "ilgi:yapay-zeka",
+        "tamamlanan:BIL307",
+        "tamamlanan:MAT201"
+      ]
+    },
+    {
+      "ders_kodu": "BIL308",
+      "oncelik": 2,
+      "gerekce": "Veri Madenciliği, veri ilgi alanınızla örtüşür ve makine öğrenmesi projelerinde gereken veri hazırlama becerisini kazandırır.",
+      "kullanilan_girdiler": [
+        "ilgi:veri",
+        "hedef",
+        "tamamlanan:IST201",
+        "tamamlanan:BIL204"
+      ]
+    },
+    {
+      "ders_kodu": "BIL302",
+      "oncelik": 3,
+      "gerekce": "Bilgisayar Ağları zorunlu bir derstir; ileride dağıtık model eğitimi ve bulut tabanlı YZ servisleri için temel oluşturur.",
+      "kullanilan_girdiler": [
+        "sinif",
+        "tamamlanan:BIL301"
+      ]
+    }
+  ],
+  "genel_gerekce": "Plan, yüksek lisans hedefiniz için makine öğrenmesi zincirini (BIL304 → BIL401/BIL404) açmaya odaklanır; toplam 17 AKTS ile sınırınızın altında kalır, isterseniz BIL408 eklenebilir.",
+  "ogrenme_onerileri": [
+    {
+      "baslik": "Kaggle başlangıç yarışması",
+      "aciklama": "BIL304 ile paralel olarak tablo verisi üzerinde basit bir sınıflandırma projesi yapın; öğrendiklerinizi uygulamaya dökmenizi sağlar.",
+      "ilgili_ders": "BIL304"
+    },
+    {
+      "baslik": "Python veri kütüphaneleri",
+      "aciklama": "Dönem başlamadan önce NumPy ve pandas temel işlemlerini tekrar edin."
+    }
+  ],
+  "uyarilar": [
+    "BIL306 Bilgi Güvenliği, BIL304 ile aynı saatte olduğundan önerilmedi."
+  ],
+  "belirsizlik": "DUSUK"
+}
