@@ -1,21 +1,10 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
+import AppLayout from '@/components/AppLayout.vue'
 </script>
 
 <template>
-  <main class="container">
+  <AppLayout>
     <RouterView />
-  </main>
+  </AppLayout>
 </template>
-
-<style>
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-}
-.container {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 1rem;
-}
-</style>
