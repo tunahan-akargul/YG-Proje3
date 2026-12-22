@@ -1,6 +1,8 @@
 import express, { type ErrorRequestHandler } from 'express'
 import { healthRouter } from './routes/health.js'
 import { planlarRouter } from './routes/planlar.js'
+import { ogrencilerRouter } from './routes/ogrenciler.js'
+import { donemlerRouter } from './routes/donemler.js'
 
 // Son savunma hattı: hiçbir hata yığın izi/HTML olarak istemciye ulaşmamalı (NFR-11).
 // Express'in 4 parametreli imzası zorunludur; `_next` kullanılmasa da silinmemeli.
@@ -25,6 +27,8 @@ export function createApp() {
 
   app.use('/api/health', healthRouter)
   app.use('/api/planlar', planlarRouter)
+  app.use('/api/ogrenciler', ogrencilerRouter)
+  app.use('/api/donemler', donemlerRouter)
 
   // Tanımsız uçlar için JSON 404
   app.use('/api', (_req, res) => {
