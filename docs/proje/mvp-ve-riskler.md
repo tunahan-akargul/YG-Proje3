@@ -63,7 +63,7 @@ Olasılık (O) ve etki (E): 1 = düşük, 2 = orta, 3 = yüksek. **Skor = O × E
 | R-01 | **AI servisi kesintisi** (ağ, kota, sağlayıcı hatası) demo sırasında yaşanır | 2 | 3 | **6** | Kural motoru ve manuel planlama AI'dan bağımsız (NFR-05). 15 sn zaman aşımı, kullanıcıya güvenli mesaj (FR-09). Demo öncesi AI kapalı senaryo provası. | Zaman aşımı/429 logları | Tunahan |
 | R-02 | **AI geçersiz veya uydurma ders önerir** (halüsinasyon) | 3 | 2 | **6** | AI'a yalnızca kurallara uyan aday dersler verilir (ön filtre). Çıktı zod şemasıyla ve kural motoruyla yeniden doğrulanır. Katalog dışı ders reddedilir (AC-05). | Vaka setinde (P3-17) red oranı | Tarık, Ayşe |
 | R-03 | **API anahtarı sızıntısı** (repoya commit, istemci koduna gömme) | 2 | 3 | **6** | Anahtar yalnızca `server/.env` içinde, `.gitignore`'da. AI çağrısı yalnızca sunucudan. Sağlayıcı panelinde harcama limiti. GitHub secret scanning açık. Sızıntıda anahtar **hemen iptal** edilir. | Secret scanning uyarısı | Tunahan |
-| R-04 | **Bütçe aşımı** (döngüde tekrar eden istekler, test sırasında) | 1 | 2 | 2 | Öğrenci başına günlük 20 istek (NFR-08). Sağlayıcıda aylık harcama limiti. Otomatik testlerde gerçek API yerine taklit (mock) istemci. | Sağlayıcı kullanım paneli | Tunahan |
+| R-04 | **Ücretsiz katman kotasının dolması** (döngüde tekrar eden istekler, test veya demo sırasında) | 2 | 2 | 4 | Gemini ücretsiz katmanı kullanılır, maliyet $0. Öğrenci başına günlük 20 istek (NFR-08). Otomatik testlerde gerçek API yerine taklit (mock) istemci. Demo için ayrı anahtar. 429 yanıtında manuel planlamaya düşülür. | 429 yanıtları, AI Studio kullanım sayfası | Tunahan |
 | R-05 | **Prompt enjeksiyonu** (hedef metniyle AI'ı kural dışı öneriye yönlendirme) | 2 | 2 | 4 | Hedef metni yalnızca veri olarak gönderilir. Çıktı her durumda kural motorundan geçer. Vaka E-05 testi (NFR-12). | E-05 sonucu | Ayşe |
 | R-06 | **Gerçek kişisel veri kullanılması** | 1 | 3 | 3 | Yalnızca `docs/analiz/veri/` içindeki sentetik veri. Şemada ad/TC/e-posta alanı yok. PR kontrol listesinde madde var. | PR incelemesi | Ayşe |
 | R-07 | **Bir üyenin görevlerinin gecikmesi** veya katkının izlenememesi | 2 | 3 | **6** | Haftalık milestone kontrolü. 2 günden uzun ilerlemeyen issue'da eşli çalışma veya görev bölme. Lider P3-23'te üye bazlı katkı listesini izler. | Milestone'da açık issue sayısı | Tunahan |
@@ -80,4 +80,4 @@ Olasılık (O) ve etki (E): 1 = düşük, 2 = orta, 3 = yüksek. **Skor = O × E
 
 ## 4. AI maliyeti ve sağlayıcı
 
-Sağlayıcı seçimi, maliyet sınırı ve yedek planı ayrı belgededir: [ai-saglayici-plani.md](ai-saglayici-plani.md) (#7).
+Karar: **Gemini API ücretsiz katmanı** (maliyet $0). Gerekçe, sınırlamalar ve yedek planı ayrı belgededir: [ai-saglayici-plani.md](ai-saglayici-plani.md) (#7).

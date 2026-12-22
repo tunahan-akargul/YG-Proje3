@@ -2,8 +2,8 @@
 
 > **Görev:** P3-05 (#7) · **Rol:** Lider (Tunahan Akargül)
 > **Girdi:** [ai-tasarimi.md](../analiz/ai-tasarimi.md) §8 (seçenekler), NFR-05, NFR-07, NFR-08, NFR-09, NFR-10
-> **Durum:** **Öneri, ekip onayı bekliyor.** Onaylanınca §6'daki karar satırı doldurulur.
-> **Sürüm:** 0.9 · 22.12.2026
+> **Durum:** **Karar verildi** (22.12.2026): Gemini API ücretsiz katmanı. Bkz. §6.
+> **Sürüm:** 1.0 · 22.12.2026
 
 ## 1. İhtiyaç
 
@@ -66,35 +66,43 @@ Not: Haiku 5.5'in yeni tokenizer'ı aynı metni eski modellere göre ~%30 daha f
 - AI yoksa veya hata verirse uygulama çökmez; kullanıcı manuel planlamaya devam eder (NFR-05, AC-06).
 - Otomatik testler gerçek API'yi çağırmaz; taklit (mock) sağlayıcı kullanılır. Böylece CI ücretsizdir ve anahtar gerektirmez.
 
-## 6. Öneri ve karar
+## 6. Karar
 
-**Öneri: A1, Claude Haiku 5.5, birincil sağlayıcı.** Gerekçe:
+**Karar: A2, Google Gemini API ücretsiz katmanı, Flash sınıfı bir model.** Kesin model ID'si P3-13'te (AI servisi) seçilir ve `server/.env` içindeki `AI_MODEL` ile belirtilir.
 
-1. Doğrulanmış ve çok düşük fiyat: tüm proje için beklenen maliyet $1'ın altında.
-2. Yapılandırılmış çıktı desteği, AI çıktısının şemaya uymaması riskini (R-11) azaltır.
-3. API verisi varsayılan olarak eğitimde kullanılmaz. Ücretsiz katmanlardaki veri kullanımı belirsizliği yok.
-4. Soyutlama sayesinde ekip isterse A2'ye (Gemini ücretsiz katman) geçiş tek dosyalık iştir.
+| Karar | Tarih | Karar veren |
+|-------|-------|-------------|
+| Gemini API ücretsiz katmanı (Flash sınıfı model) | 22.12.2026 | Tunahan Akargül (Lider) |
 
-**Bütçe sınırı:** Proje toplamı **$5**. Sağlayıcı panelinde $5 aylık harcama limiti tanımlanır. Uygulama içinde öğrenci başına günlük 20 istek sınırı (NFR-08).
+**Gerekçe:**
 
-**Alternatif (bütçe hiç yoksa):** A2, Gemini ücretsiz katmanı. Bu durumda yalnızca sentetik veri gönderildiği raporda belirtilir ve hız limitleri nedeniyle demo öncesi istekler sınırlanır.
+1. **Maliyet $0** ve ödeme yöntemi gerekmez. Bütçe riski (R-04) ortadan kalkar.
+2. JSON çıktı desteği var; çıktı yine de zod şemasıyla ve kural motoruyla doğrulanır.
+3. Sağlayıcı soyutlaması (§5) sayesinde gerekirse başka bir sağlayıcıya geçiş tek dosyalık iştir.
 
-| Karar | Tarih | Onaylayanlar |
-|-------|-------|--------------|
-| _(doldurulacak)_ | | |
+**Kabul edilen sınırlamalar ve önlemleri:**
+
+| Sınırlama | Önlem |
+|-----------|-------|
+| Ücretsiz katmanda gönderilen veri Google tarafından ürün geliştirmede kullanılabilir | AI'a **yalnızca sentetik ve asgari** veri gider: kimlik, takma ad, not ve GNO gönderilmez (NFR-09). Bu durum kullanıcı belgesinde ve raporda açıkça belirtilir. |
+| Hız/kota limitleri düşüktür (dakikalık ve günlük istek sınırı) | Öğrenci başına günlük 20 istek sınırı (NFR-08). 429 yanıtında kullanıcıya "AI kullanım sınırına ulaşıldı" mesajı ve manuel planlama (ai-tasarimi.md §6, `KOTA`). Otomatik testler gerçek API'yi çağırmaz. |
+| Ücretsiz katman koşulları ve model listesi değişebilir | Teslimden 1 hafta önce sağlayıcı sayfası yeniden kontrol edilir. Kesinti durumunda R-01 önlemleri geçerlidir. |
+| Demo sırasında kota dolabilir | Demo günü geliştirme amaçlı istek yapılmaz; demo için ayrı bir anahtar kullanılır. AI kapalı senaryosu da demoda gösterilir (AC-06). |
+
+**Değerlendirilen alternatif:** A1, Claude Haiku 5.5 (doğrulanmış fiyat, tahmini toplam < $1, verisi varsayılan olarak eğitimde kullanılmaz). Ödeme yöntemi ve ön ödemeli kredi gerektirdiği için tercih edilmedi. Ücretsiz katman yetersiz kalırsa ilk geçiş seçeneğidir.
 
 ## 7. Raporlanacak bilgiler (şartname §5)
 
 Teslim raporunda yer alacak (P3-18, P3-22):
 
 - Kullanılan sağlayıcı, model ID ve prompt sürümü (öneri kaydında `model_adi`, `model_surumu`, `prompt_surumu` tutulur, NFR-10)
-- Maliyet sınırı ve gerçekleşen toplam harcama (sağlayıcı panelinden)
+- Maliyet sınırı ($0, ücretsiz katman) ve kullanılan istek sayısı / kota durumu
 - AI değerlendirme vaka seti sonuçları (P3-17)
 - Başarısızlık durumları ve sistemin yanıtı ([ai-tasarimi.md](../analiz/ai-tasarimi.md) §6)
 
 ## 8. Anahtar yönetimi
 
-- Anahtar **yalnızca** Lider'de ve demo makinesinin `server/.env` dosyasında bulunur. Repoya, issue'ya, sohbet gruplarına yazılmaz.
+- Anahtar Google AI Studio'dan alınır. Anahtar **yalnızca** Lider'de ve demo makinesinin `server/.env` dosyasında bulunur. Repoya, issue'ya, sohbet gruplarına yazılmaz.
 - Diğer üyeler geliştirmede `AI_PROVIDER` boş (AI kapalı) veya taklit sağlayıcıyla çalışır. Gerekirse her üyeye ayrı ve düşük limitli anahtar verilir.
 - Sızıntı şüphesinde anahtar sağlayıcı panelinden hemen iptal edilir ve yenisi üretilir (R-03).
 
