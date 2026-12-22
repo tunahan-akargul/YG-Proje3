@@ -8,9 +8,11 @@ describe('AppLayout ve yönlendirmeler (#9)', () => {
   beforeEach(() => {
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({ status: 'ok', database: 'up' }),
+      vi.fn(async (url: string) => {
+        if (url === '/api/health') {
+          return { ok: true, json: async () => ({ status: 'ok', database: 'up' }) }
+        }
+        return { ok: true, json: async () => [] }
       }),
     )
   })
