@@ -1,0 +1,128 @@
+{
+  "istek_surumu": "1.0",
+  "donem": {
+    "kod": "2027-BAHAR",
+    "tip": "BAHAR"
+  },
+  "hedef": "Yapay zekâ ve makine öğrenmesi alanında uzmanlaşıp yüksek lisans yapmak",
+  "ilgi_alanlari": [
+    "yapay-zeka",
+    "veri"
+  ],
+  "sinif": 3,
+  "tamamlanan_dersler": [
+    "BIL101",
+    "BIL102",
+    "BIL103",
+    "BIL201",
+    "BIL202",
+    "BIL203",
+    "BIL204",
+    "BIL206",
+    "BIL301",
+    "BIL303",
+    "BIL305",
+    "BIL307",
+    "FIZ101",
+    "FIZ102",
+    "ING101",
+    "ING102",
+    "IST201",
+    "MAT101",
+    "MAT102",
+    "MAT104",
+    "MAT201"
+  ],
+  "kalinan_dersler": [],
+  "aday_dersler": [
+    {
+      "kod": "BIL302",
+      "ad": "Bilgisayar Ağları",
+      "akts": 6,
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "sistem",
+        "ag"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "PZT",
+          "baslangic": "13:00",
+          "bitis": "16:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL304",
+      "ad": "Makine Öğrenmesi",
+      "akts": 6,
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "yapay-zeka",
+        "veri"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "SAL",
+          "baslangic": "09:00",
+          "bitis": "12:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL306",
+      "ad": "Bilgi Güvenliği",
+      "akts": 5,
+      "tur": "ZORUNLU",
+      "etiketler": [
+        "guvenlik",
+        "sistem"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "SAL",
+          "baslangic": "10:00",
+          "bitis": "12:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL308",
+      "ad": "Veri Madenciliği",
+      "akts": 5,
+      "tur": "SECMELI",
+      "etiketler": [
+        "veri",
+        "yapay-zeka"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "PER",
+          "baslangic": "13:00",
+          "bitis": "16:00"
+        }
+      ]
+    },
+    {
+      "kod": "BIL408",
+      "ad": "İleri Web Teknolojileri",
+      "akts": 5,
+      "tur": "SECMELI",
+      "etiketler": [
+        "web"
+      ],
+      "ders_saatleri": [
+        {
+          "gun": "CAR",
+          "baslangic": "13:00",
+          "bitis": "16:00"
+        }
+      ]
+    }
+  ],
+  "kisitlar": {
+    "min_akts": 15,
+    "max_akts": 35,
+    "mevcut_plan": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "aktsUstSinirYuksek": 35,
+  "aktsUstSinirNormal": 30,
+  "aktsUstSinirSinamali": 24,
+  "esikYuksekGno": 3.0,
+  "esikSinamaliGno": 2.0,
+  "aktsUstSinirGnoTanimsiz": 30,
+  "aktsAltSinir": 15,
+  "katsayilar": {
+    "AA": 4.0,
+    "BA": 3.5,
+    "BB": 3.0,
+    "CB": 2.5,
+    "CC": 2.0,
+    "DC": 1.5,
+    "DD": 1.0,
+    "FD": 0.5,
+    "FF": 0.0
+  },
+  "gecerNotlar": ["AA", "BA", "BB", "CB", "CC", "DC", "DD"]
+}

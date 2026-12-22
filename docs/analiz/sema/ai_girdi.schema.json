@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ai_girdi.schema.json",
+  "title": "AI öneri isteği girdisi (asgari veri)",
+  "description": "Sunucunun AI servisine gönderdiği veri. Öğrenci kimliği, takma ad, harf notu ve GNO BULUNMAZ (NFR-09).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["istek_surumu", "donem", "hedef", "sinif", "tamamlanan_dersler", "kalinan_dersler", "aday_dersler", "kisitlar"],
+  "properties": {
+    "istek_surumu": { "const": "1.0" },
+    "donem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kod", "tip"],
+      "properties": {
+        "kod": { "type": "string", "pattern": "^[0-9]{4}-(GUZ|BAHAR)$" },
+        "tip": { "enum": ["GUZ", "BAHAR"] }
+      }
+    },
+    "hedef": { "type": "string", "minLength": 10, "maxLength": 500, "description": "Maskelenmiş serbest metin hedef" },
+    "ilgi_alanlari": { "type": "array", "items": { "type": "string" }, "maxItems": 10 },
+    "sinif": { "type": "integer", "minimum": 1, "maximum": 4 },
+    "tamamlanan_dersler": { "type": "array", "items": { "$ref": "#/$defs/ders_kodu" }, "uniqueItems": true },
+    "kalinan_dersler": { "type": "array", "items": { "$ref": "#/$defs/ders_kodu" }, "uniqueItems": true },
+    "aday_dersler": {
+      "description": "Kural motorunun ön filtresinden geçmiş, bu dönem alınabilecek dersler (izinli katalog).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kod", "ad", "akts", "tur", "etiketler"],
+        "properties": {
+          "kod": { "$ref": "#/$defs/ders_kodu" },
+          "ad": { "type": "string" },
+          "akts": { "type": "integer", "minimum": 1, "maximum": 15 },
+          "tur": { "enum": ["ZORUNLU", "SECMELI"] },
+          "etiketler": { "type": "array", "items": { "type": "string" } },
+          "ders_saatleri": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["gun", "baslangic", "bitis"],
+              "properties": {
+                "gun": { "enum": ["PZT", "SAL", "CAR", "PER", "CUM", "CMT", "PAZ"] },
+                "baslangic": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" },
+                "bitis": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "kisitlar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min_akts", "max_akts"],
+      "properties": {
+        "min_akts": { "type": "integer", "minimum": 0 },
+        "max_akts": { "type": "integer", "minimum": 1 },
+        "mevcut_plan": { "type": "array", "items": { "$ref": "#/$defs/ders_kodu" }, "uniqueItems": true }
+      }
+    }
+  },
+  "$defs": {
+    "ders_kodu": { "type": "string", "pattern": "^[A-Z]{3}[0-9]{3}$" }
+  }
+}
