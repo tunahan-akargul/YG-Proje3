@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kontrol:
+    name: Tip denetimi, migration ve testler
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: proje3
+          POSTGRES_PASSWORD: proje3
+          POSTGRES_DB: proje3
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U proje3 -d proje3"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    env:
+      # Yalnızca CI içindeki geçici veri tabanı; gerçek bir sır değildir.
+      DATABASE_URL: postgresql://proje3:proje3@localhost:5432/proje3?schema=public
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Bağımlılıkları kur
+        run: npm ci
+
+      - name: Tip denetimi
+        run: npm run type-check
+
+      - name: Migration'ları uygula
+        run: npx prisma migrate deploy
+        working-directory: server
+
+      - name: Testler
+        run: npm test
+
+      - name: Derleme
+        run: npm run build
