@@ -3,6 +3,14 @@ import bcrypt from 'bcryptjs'
 import { z } from 'zod'
 import { prisma } from '../db.js'
 import { gecersizGovde, idOku, prismaKodu, sunucuHatasi } from '../lib/http.js'
+import {
+  gecerMi,
+  hesaplaGno,
+  sonNotlar,
+  tamamlananAkts,
+  ustAktsSiniri,
+} from '../rules/hesaplamalar.js'
+import type { Donem, KatalogDersi, OgrenciKaydi } from '../rules/tipler.js'
 
 export const ogrencilerRouter = Router()
 
@@ -54,6 +62,204 @@ ogrencilerRouter.get('/', async (_req, res) => {
       orderBy: { id: 'asc' },
     })
     res.json(ogrenciler)
+  } catch (err) {
+    sunucuHatasi(res, err)
+  }
+})
+
+// GET /api/ogrenciler/:id/gecmis — akademik geçmiş, özet (GNO/AKTS/sınır) ve planlanan dersler (FR-03)
+ogrencilerRouter.get('/:id/gecmis', async (req, res) => {
+  const id = idOku(req.params.id)
+  if (id === null) {
+    res.status(400).json({ error: 'Geçersiz öğrenci id.' })
+    return
+  }
+  try {
+    const ogrenci = await prisma.ogrenci.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        takma_ad: true,
+        sinif: true,
+        hedef: true,
+        ilgi_alanlari: true,
+        ders_kayitlari: {
+          select: {
+            id: true,
+            harf_notu: true,
+            ders: { select: { kod: true, ad: true, akts: true, sinif: true, tur: true } },
+            donem: { select: { id: true, kod: true, yil: true, tip: true, sira: true } },
+          },
+        },
+        donem_planlari: {
+          select: {
+            id: true,
+            durum: true,
+            guncelleme_zamani: true,
+            donem: { select: { id: true, kod: true, yil: true, tip: true, sira: true } },
+            detaylar: {
+              select: {
+                ders: { select: { kod: true, ad: true, akts: true, tur: true } },
+              },
+            },
+          },
+        },
+      },
+    })
+    if (!ogrenci) {
+      res.status(404).json({ error: 'Öğrenci bulunamadı.' })
+      return
+    }
+
+    const donemMap = new Map<string, Donem>()
+    const katalogMap = new Map<string, KatalogDersi>()
+    const kayitlar: OgrenciKaydi[] = []
+
+    for (const k of ogrenci.ders_kayitlari) {
+      if (!donemMap.has(k.donem.kod)) {
+        donemMap.set(k.donem.kod, {
+          kod: k.donem.kod,
+          tip: k.donem.tip,
+          sira: k.donem.sira,
+        })
+      }
+      if (!katalogMap.has(k.ders.kod)) {
+        katalogMap.set(k.ders.kod, {
+          kod: k.ders.kod,
+          ad: k.ders.ad,
+          akts: k.ders.akts,
+          acilma_donemi: 'HER_IKISI',
+          onkosullar: [],
+          ders_saatleri: [],
+        })
+      }
+      kayitlar.push({
+        ders_kodu: k.ders.kod,
+        donem_kodu: k.donem.kod,
+        harf_notu: k.harf_notu,
+      })
+    }
+
+    const donemListesi = [...donemMap.values()].sort((a, b) => a.sira - b.sira)
+    const katalogListesi = [...katalogMap.values()]
+    const sonNotHaritasi = sonNotlar(kayitlar, donemListesi)
+    const gno = hesaplaGno(sonNotHaritasi, katalogListesi)
+    const tamamlanan = tamamlananAkts(sonNotHaritasi, katalogListesi)
+    const maxAkts = ustAktsSiniri(gno)
+
+    // Her dersin en son alındığı dönemin sırası (FR-03.2: son not geçerlidir)
+    const sonSira = new Map<string, number>()
+    for (const k of ogrenci.ders_kayitlari) {
+      const mevcut = sonSira.get(k.ders.kod)
+      if (mevcut === undefined || k.donem.sira > mevcut) {
+        sonSira.set(k.ders.kod, k.donem.sira)
+      }
+    }
+
+    const donemGruplari = new Map<
+      string,
+      {
+        donem_kodu: string
+        yil: number
+        tip: string
+        sira: number
+        toplam_akts: number
+        dersler: Array<{
+          ders_kodu: string
+          ders_adi: string
+          akts: number
+          tur: string
+          harf_notu: string
+          durum: 'GECTI' | 'KALDI'
+          son_not_mu: boolean
+          gecerli_not: string
+          gecerli_durum: 'GECTI' | 'KALDI'
+        }>
+      }
+    >()
+
+    const siraliKayitlar = [...ogrenci.ders_kayitlari].sort(
+      (a, b) => a.donem.sira - b.donem.sira || a.ders.kod.localeCompare(b.ders.kod),
+    )
+
+    for (const k of siraliKayitlar) {
+      let grup = donemGruplari.get(k.donem.kod)
+      if (!grup) {
+        grup = {
+          donem_kodu: k.donem.kod,
+          yil: k.donem.yil,
+          tip: k.donem.tip,
+          sira: k.donem.sira,
+          toplam_akts: 0,
+          dersler: [],
+        }
+        donemGruplari.set(k.donem.kod, grup)
+      }
+      const gecerliNot = sonNotHaritasi.get(k.ders.kod) ?? k.harf_notu
+      grup.toplam_akts += k.ders.akts
+      grup.dersler.push({
+        ders_kodu: k.ders.kod,
+        ders_adi: k.ders.ad,
+        akts: k.ders.akts,
+        tur: k.ders.tur,
+        harf_notu: k.harf_notu,
+        durum: gecerMi(k.harf_notu) ? 'GECTI' : 'KALDI',
+        son_not_mu: sonSira.get(k.ders.kod) === k.donem.sira,
+        gecerli_not: gecerliNot,
+        gecerli_durum: gecerMi(gecerliNot) ? 'GECTI' : 'KALDI',
+      })
+    }
+
+    let gecilenSayisi = 0
+    let kalinanSayisi = 0
+    for (const harf of sonNotHaritasi.values()) {
+      if (gecerMi(harf)) gecilenSayisi++
+      else kalinanSayisi++
+    }
+
+    const planlananDonemler = [...ogrenci.donem_planlari]
+      .sort((a, b) => b.donem.sira - a.donem.sira)
+      .map((p) => {
+        const dersler = [...p.detaylar]
+          .map((d) => ({
+            kod: d.ders.kod,
+            ad: d.ders.ad,
+            akts: d.ders.akts,
+            tur: d.ders.tur,
+          }))
+          .sort((a, b) => a.kod.localeCompare(b.kod))
+        return {
+          plan_id: p.id,
+          donem_kodu: p.donem.kod,
+          durum: p.durum,
+          guncelleme_zamani: p.guncelleme_zamani,
+          toplam_akts: dersler.reduce((t, d) => t + d.akts, 0),
+          dersler,
+        }
+      })
+
+    const planlananAkts = planlananDonemler.reduce((t, p) => t + p.toplam_akts, 0)
+
+    res.json({
+      ogrenci: {
+        id: ogrenci.id,
+        takma_ad: ogrenci.takma_ad,
+        sinif: ogrenci.sinif,
+        hedef: ogrenci.hedef,
+        ilgi_alanlari: ogrenci.ilgi_alanlari,
+      },
+      ozet: {
+        gno,
+        tamamlanan_akts: tamamlanan,
+        max_akts: maxAkts,
+        planlanan_akts: planlananAkts,
+        toplam_ders_sayisi: sonNotHaritasi.size,
+        gecilen_ders_sayisi: gecilenSayisi,
+        kalinan_ders_sayisi: kalinanSayisi,
+      },
+      donemler: [...donemGruplari.values()].sort((a, b) => a.sira - b.sira),
+      planlanan_donemler: planlananDonemler,
+    })
   } catch (err) {
     sunucuHatasi(res, err)
   }
