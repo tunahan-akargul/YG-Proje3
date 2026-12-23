@@ -3,6 +3,8 @@ import { healthRouter } from './routes/health.js'
 import { planlarRouter } from './routes/planlar.js'
 import { ogrencilerRouter } from './routes/ogrenciler.js'
 import { donemlerRouter } from './routes/donemler.js'
+import { derslerRouter } from './routes/dersler.js'
+import { kayitlarRouter } from './routes/kayitlar.js'
 
 // Son savunma hattı: hiçbir hata yığın izi/HTML olarak istemciye ulaşmamalı (NFR-11).
 // Express'in 4 parametreli imzası zorunludur; `_next` kullanılmasa da silinmemeli.
@@ -29,6 +31,8 @@ export function createApp() {
   app.use('/api/planlar', planlarRouter)
   app.use('/api/ogrenciler', ogrencilerRouter)
   app.use('/api/donemler', donemlerRouter)
+  app.use('/api/dersler', derslerRouter)
+  app.use('/api/ogrenciler/:ogrenciId/kayitlar', kayitlarRouter)
 
   // Tanımsız uçlar için JSON 404
   app.use('/api', (_req, res) => {
