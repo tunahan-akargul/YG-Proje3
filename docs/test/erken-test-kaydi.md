@@ -67,9 +67,9 @@ Seed sonucu: 9 dönem, 31 ders, 2 danışman, 6 öğrenci, 78 ders kaydı (Postg
 
 | Kural | Vaka | Sonuç |
 |---|---|---|
-| KR-01 Ön koşul | RT-03, RT-04, RT-08 | PASS |
+| KR-01 Ön koşul | RT-03, RT-04, RT-08, RT-15 | PASS |
 | KR-02 Üst AKTS | RT-05 | PASS |
-| KR-03 Alt AKTS (uyarı) | RT-10, RT-15, RT-17, RT-18 (sınır: RT-16 uyarı yok) | PASS |
+| KR-03 Alt AKTS (uyarı) | RT-10, RT-13, RT-14, RT-15, RT-17, RT-18 (sınır: RT-16 uyarı yok) | PASS |
 | KR-04 Çakışma | RT-02, RT-10 | PASS |
 | KR-05 Açılma dönemi | RT-11 | PASS |
 | KR-06 Geçilmiş ders tekrarı | RT-07 | PASS |
