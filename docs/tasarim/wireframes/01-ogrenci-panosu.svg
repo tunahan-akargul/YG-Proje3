@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 720" width="1320" height="720" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+  <rect width="1320" height="720" fill="#f8fafc"/>
+  <text x="32" y="38" font-size="22" font-weight="700" fill="#0f172a">01 · Öğrenci Panosu (/) — Masaüstü (1440px) &amp; Mobil (360px)</text>
+  <text x="32" y="60" font-size="13" fill="#475569">İlgili Gereksinimler: FR-01, FR-03.3, NFR-01 · Sentetik veri: ogr_ada</text>
+
+  <!-- DESKTOP FRAME -->
+  <rect x="32" y="84" width="880" height="600" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="32" y="84" width="880" height="36" rx="12" fill="#e2e8f0"/>
+  <circle cx="54" cy="102" r="5" fill="#94a3b8"/>
+  <circle cx="72" cy="102" r="5" fill="#94a3b8"/>
+  <circle cx="90" cy="102" r="5" fill="#94a3b8"/>
+  <text x="120" y="106" font-size="12" fill="#334155">Masaüstü (1440px) — /</text>
+
+  <!-- Sidebar -->
+  <rect x="32" y="120" width="190" height="564" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="48" y="152" font-size="14" font-weight="700" fill="#0f172a">Akademik Planlayıcı</text>
+  <rect x="44" y="172" width="166" height="36" rx="6" fill="#1e293b"/>
+  <text x="58" y="195" font-size="13" font-weight="600" fill="#ffffff">● Pano</text>
+  <rect x="44" y="216" width="166" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="58" y="238" font-size="13" fill="#334155">Akademik Geçmiş</text>
+  <rect x="44" y="258" width="166" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="58" y="280" font-size="13" fill="#334155">Dönem Planı</text>
+  <rect x="44" y="300" width="166" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="58" y="322" font-size="13" fill="#334155">AI Öneriler</text>
+  <rect x="44" y="342" width="166" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="58" y="364" font-size="13" fill="#334155">Danışman</text>
+  <rect x="44" y="616" width="166" height="48" rx="6" fill="#e2e8f0"/>
+  <text x="56" y="636" font-size="11" font-weight="600" fill="#334155">ogr_ada · 3. Sınıf</text>
+  <text x="56" y="654" font-size="11" fill="#64748b">Rol: Öğrenci</text>
+
+  <!-- Main Desktop Area -->
+  <text x="246" y="158" font-size="20" font-weight="700" fill="#0f172a">Öğrenci Panosu</text>
+  <text x="246" y="178" font-size="12" fill="#64748b">Hoş geldiniz, ogr_ada · Hedef: Yapay zekâ ve makine öğrenmesi alanında uzmanlaşmak</text>
+
+  <!-- KPI Cards -->
+  <rect x="246" y="198" width="202" height="92" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="262" y="222" font-size="12" fill="#64748b">Genel Not Ortalaması</text>
+  <text x="262" y="256" font-size="28" font-weight="700" fill="#0f172a">3.60</text>
+  <text x="262" y="276" font-size="11" fill="#16a34a">Yüksek başarı dilimi</text>
+
+  <rect x="466" y="198" width="202" height="92" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="482" y="222" font-size="12" fill="#64748b">Tamamlanan AKTS</text>
+  <text x="482" y="256" font-size="28" font-weight="700" fill="#0f172a">109</text>
+  <text x="482" y="276" font-size="11" fill="#475569">21 ders başarıyla geçildi</text>
+
+  <rect x="686" y="198" width="202" height="92" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="702" y="222" font-size="12" fill="#64748b">Dönem AKTS Üst Sınırı</text>
+  <text x="702" y="256" font-size="28" font-weight="700" fill="#0f172a">35 AKTS</text>
+  <text x="702" y="276" font-size="11" fill="#475569">GNO >= 3.00 kuralı (H-04)</text>
+
+  <!-- Active Plan Summary -->
+  <rect x="246" y="310" width="422" height="170" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="262" y="338" font-size="15" font-weight="700" fill="#0f172a">Aktif Dönem Planı · 2027-BAHAR</text>
+  <rect x="572" y="320" width="80" height="24" rx="12" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="588" y="336" font-size="11" font-weight="600" fill="#92400e">TASLAK</text>
+  <text x="262" y="366" font-size="12" fill="#475569">Seçili ders: 4 ders · Toplam 22 / 35 AKTS · 0 ENGEL</text>
+  <rect x="262" y="382" width="388" height="12" rx="6" fill="#e2e8f0"/>
+  <rect x="262" y="382" width="240" height="12" rx="6" fill="#2563eb"/>
+  <rect x="262" y="424" width="160" height="36" rx="6" fill="#1e293b"/>
+  <text x="284" y="447" font-size="12" font-weight="600" fill="#ffffff">Planı Düzenle →</text>
+  <rect x="434" y="424" width="150" height="36" rx="6" fill="#ffffff" stroke="#334155"/>
+  <text x="456" y="447" font-size="12" font-weight="600" fill="#1e293b">AI Tavsiyesi Al</text>
+
+  <!-- Quick Links / System Health -->
+  <rect x="686" y="310" width="202" height="170" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="702" y="338" font-size="15" font-weight="700" fill="#0f172a">Sistem Durumu</text>
+  <text x="702" y="368" font-size="12" fill="#16a34a">● API: Çalışıyor</text>
+  <text x="702" y="392" font-size="12" fill="#16a34a">● Veri tabanı: Bağlı</text>
+  <text x="702" y="416" font-size="12" fill="#475569">● Kural Motoru: Aktif</text>
+  <text x="702" y="446" font-size="11" fill="#64748b">AI çevrimdışı olsa bile</text>
+  <text x="702" y="462" font-size="11" fill="#64748b">manuel planlama çalışır.</text>
+
+  <!-- Profile / Interests -->
+  <rect x="246" y="498" width="642" height="162" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="262" y="526" font-size="15" font-weight="700" fill="#0f172a">Akademik Profil ve İlgi Alanları</text>
+  <text x="262" y="552" font-size="12" fill="#334155">Hedef: Yapay zekâ ve makine öğrenmesi alanında uzmanlaşıp yüksek lisans yapmak</text>
+  <rect x="262" y="570" width="96" height="26" rx="13" fill="#dbeafe"/>
+  <text x="278" y="587" font-size="11" font-weight="600" fill="#1e40af">#yapay-zeka</text>
+  <rect x="368" y="570" width="64" height="26" rx="13" fill="#dbeafe"/>
+  <text x="384" y="587" font-size="11" font-weight="600" fill="#1e40af">#veri</text>
+  <text x="262" y="632" font-size="11" fill="#64748b">Not: Gerçek ad, TC veya e-posta gibi kişisel veriler saklanmaz (NFR-03).</text>
+
+  <!-- MOBILE FRAME -->
+  <rect x="952" y="84" width="336" height="600" rx="24" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="952" y="84" width="336" height="44" rx="24" fill="#e2e8f0"/>
+  <text x="976" y="111" font-size="12" font-weight="600" fill="#334155">Mobil (360px) — /</text>
+
+  <!-- Mobile Topbar -->
+  <rect x="964" y="136" width="312" height="46" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="978" y="164" font-size="14" font-weight="700" fill="#0f172a">Akademik Planlayıcı</text>
+  <rect x="1224" y="142" width="44" height="34" rx="6" fill="#1e293b"/>
+  <text x="1238" y="164" font-size="16" fill="#ffffff">☰</text>
+
+  <!-- Mobile Cards -->
+  <text x="972" y="210" font-size="17" font-weight="700" fill="#0f172a">Öğrenci Panosu</text>
+  <rect x="972" y="224" width="296" height="68" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="986" y="246" font-size="11" fill="#64748b">GNO / Tamamlanan AKTS / Sınır</text>
+  <text x="986" y="274" font-size="18" font-weight="700" fill="#0f172a">3.60 · 109 AKTS · Max 35</text>
+
+  <rect x="972" y="306" width="296" height="148" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="986" y="330" font-size="13" font-weight="700" fill="#0f172a">Aktif Plan · 2027-BAHAR</text>
+  <text x="986" y="352" font-size="11" fill="#475569">4 ders · 22 / 35 AKTS · TASLAK</text>
+  <rect x="986" y="366" width="268" height="10" rx="5" fill="#e2e8f0"/>
+  <rect x="986" y="366" width="170" height="10" rx="5" fill="#2563eb"/>
+  <rect x="986" y="394" width="268" height="44" rx="6" fill="#1e293b"/>
+  <text x="1062" y="421" font-size="12" font-weight="600" fill="#ffffff">Dönem Planını Aç</text>
+
+  <rect x="972" y="468" width="296" height="96" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="986" y="492" font-size="13" font-weight="700" fill="#0f172a">Hızlı Erişim</text>
+  <rect x="986" y="506" width="128" height="44" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="1000" y="532" font-size="11" font-weight="600" fill="#1e293b">Akademik Geçmiş</text>
+  <rect x="1126" y="506" width="128" height="44" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="1156" y="532" font-size="11" font-weight="600" fill="#1e293b">AI Öneriler</text>
+
+  <text x="972" y="600" font-size="11" fill="#64748b">Dokunma hedefleri >= 44px · Yatay kaydırma yok</text>
+</svg>
