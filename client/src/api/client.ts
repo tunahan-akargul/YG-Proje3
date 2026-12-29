@@ -190,3 +190,47 @@ export interface DonemPlaniDto {
   ders_kodlari: string[]
   kontrol: KontrolSonucu
 }
+
+export type OneriKuralDurumu = 'UYGUN' | 'UYARI' | 'ENGEL'
+export type OneriDurumuDto = 'BEKLIYOR' | 'KABUL' | 'RET' | 'DUZENLENDI' | 'BOS' | 'HATA'
+export type BelirsizlikDto = 'DUSUK' | 'ORTA' | 'YUKSEK'
+
+export interface AiOneriDetayDto {
+  id?: number
+  onerilen_kod: string
+  ders_adi?: string
+  akts?: number
+  oncelik: number
+  gerekce: string
+  kullanilan_girdiler: string[]
+  kural_durumu: OneriKuralDurumu
+  kural_ihlalleri: KuralIhlali[]
+  kullanici_karari?: 'KABUL' | 'RET' | null
+}
+
+export interface OgrenmeOnerisiDto {
+  baslik: string
+  aciklama: string
+  ilgili_ders?: string
+}
+
+export interface AiOneriDto {
+  id: number
+  ogrenci_id: number
+  donem_kodu: string
+  durum: OneriDurumuDto
+  hata_kodu?: string | null
+  genel_gerekce: string | null
+  belirsizlik: BelirsizlikDto | null
+  belirsizlik_nedeni?: string | null
+  uyarilar: string[]
+  ogrenme_onerileri: OgrenmeOnerisiDto[]
+  model_adi: string
+  model_surumu: string
+  prompt_surumu: string
+  olusturma_zamani: string
+  karar_zamani?: string | null
+  tavsiye_etiketi?: string
+  tumunu_kabul_edilebilir?: boolean
+  detaylar: AiOneriDetayDto[]
+}

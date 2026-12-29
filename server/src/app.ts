@@ -14,6 +14,7 @@ import {
   rolGerekli,
   yazmaYoneticiye,
 } from './auth/yetki.js'
+import { danismanlarRouter } from './routes/danismanlar.js'
 
 // Son savunma hattı: hiçbir hata yığın izi/HTML olarak istemciye ulaşmamalı (NFR-11).
 // Express'in 4 parametreli imzası zorunludur; `_next` kullanılmasa da silinmemeli.
@@ -55,6 +56,7 @@ export function createApp() {
   app.use('/api/dersler', derslerRouter)
   app.use('/api/oneriler', onerilerRouter)
   app.use('/api/ogrenciler/:ogrenciId/kayitlar', kayitlarRouter)
+  app.use('/api/danismanlar', danismanlarRouter)
 
   // Tanımsız uçlar için JSON 404
   app.use('/api', (_req, res) => {
