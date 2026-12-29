@@ -5,6 +5,7 @@ import { ogrencilerRouter } from './routes/ogrenciler.js'
 import { donemlerRouter } from './routes/donemler.js'
 import { derslerRouter } from './routes/dersler.js'
 import { kayitlarRouter } from './routes/kayitlar.js'
+import { onerilerRouter } from './routes/oneriler.js'
 
 // Son savunma hattı: hiçbir hata yığın izi/HTML olarak istemciye ulaşmamalı (NFR-11).
 // Express'in 4 parametreli imzası zorunludur; `_next` kullanılmasa da silinmemeli.
@@ -32,6 +33,7 @@ export function createApp() {
   app.use('/api/ogrenciler', ogrencilerRouter)
   app.use('/api/donemler', donemlerRouter)
   app.use('/api/dersler', derslerRouter)
+  app.use('/api/oneriler', onerilerRouter)
   app.use('/api/ogrenciler/:ogrenciId/kayitlar', kayitlarRouter)
 
   // Tanımsız uçlar için JSON 404
