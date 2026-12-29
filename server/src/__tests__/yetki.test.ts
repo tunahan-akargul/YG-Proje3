@@ -25,6 +25,7 @@ const atamalar: Record<number, number> = { 11: 21, 12: 22 }
 
 const ogrenciFindMany = vi.fn()
 const ogrenciUpdate = vi.fn()
+const danismanFindMany = vi.fn()
 vi.mock('../db.js', () => ({
   prisma: {
     kullanici: {
@@ -39,6 +40,10 @@ vi.mock('../db.js', () => ({
       ),
       findMany: ogrenciFindMany,
       update: ogrenciUpdate,
+    },
+    danisman: {
+      findMany: danismanFindMany,
+      findUnique: vi.fn(async ({ where }: any) => ({ id: where.id, takma_ad: 'dan_bir' })),
     },
     ders: { findMany: vi.fn(async () => []) },
     dersKaydi: { findMany: vi.fn(async () => []) },
@@ -72,6 +77,7 @@ const plan = (ogrenci_id: number) => ({ ogrenci_id, donem_kodu: '2027-BAHAR', de
 
 beforeEach(() => {
   ogrenciFindMany.mockReset().mockResolvedValue([])
+  danismanFindMany.mockReset().mockResolvedValue([])
   ogrenciUpdate.mockReset().mockResolvedValue({ id: 11 })
   vi.stubEnv('AI_PROVIDER', '')
 })
@@ -191,7 +197,13 @@ describe('danışman yalnızca atanmış öğrencilerini okur (AC-11, AC-12)', (
   it('başka danışmanın uçlarına erişemez', async () => {
     const ajan = await oturum('dan_bir')
     expect((await ajan.get('/api/danismanlar/22/ogrenciler')).status).toBe(403)
-    expect((await ajan.get('/api/danismanlar/21/ogrenciler')).status).not.toBe(403)
+    expect((await ajan.get('/api/danismanlar/21/ogrenciler')).status).toBe(200)
+  })
+
+  it('danışman listesinde yalnızca kendisi sorgulanır, yönetici hepsini görür', async () => {
+    expect((await (await oturum('dan_bir')).get('/api/danismanlar')).status).toBe(200)
+    expect((await (await oturum('yonetici')).get('/api/danismanlar')).status).toBe(200)
+    expect(danismanFindMany.mock.calls.map(([s]) => s.where)).toEqual([{ id: 21 }, {}])
   })
 })
 
