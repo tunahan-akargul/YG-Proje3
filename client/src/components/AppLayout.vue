@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
+import { computed, ref, watch } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
+import { cikisYap, kullanici, rolUygunMu } from '@/stores/oturum'
 
 interface NavItem {
   to: string
@@ -8,7 +9,7 @@ interface NavItem {
   shortDesc: string
 }
 
-const navItems: NavItem[] = [
+const tumSayfalar: NavItem[] = [
   { to: '/', label: 'Pano', shortDesc: 'Genel özet' },
   { to: '/akademik-gecmis', label: 'Akademik Geçmiş', shortDesc: 'Dersler ve AKTS' },
   { to: '/donem-plani', label: 'Dönem Planı', shortDesc: 'Ders seçimi ve kurallar' },
@@ -17,6 +18,26 @@ const navItems: NavItem[] = [
 ]
 
 const route = useRoute()
+const router = useRouter()
+
+// Menü, rota tanımındaki rollerle süzülür; roller tek yerde (router/index.ts) tutulur.
+const navItems = computed(() =>
+  tumSayfalar.filter((s) => rolUygunMu(router.resolve(s.to).meta.roller)),
+)
+
+const ROL_ADI = { OGRENCI: 'Öğrenci', DANISMAN: 'Danışman', YONETICI: 'Yönetici' }
+const cikisHatasi = ref(false)
+
+async function cikis() {
+  cikisHatasi.value = false
+  try {
+    await cikisYap()
+    await router.push('/giris')
+  } catch {
+    cikisHatasi.value = true
+  }
+}
+
 const mobileMenuOpen = ref(false)
 
 function toggleMenu() {
@@ -93,6 +114,16 @@ watch(
       </nav>
 
       <div class="sidebar-footer">
+        <div v-if="kullanici" class="user-box">
+          <div>
+            <div class="user-name">{{ kullanici.kullanici_adi }}</div>
+            <div class="nav-desc">{{ ROL_ADI[kullanici.rol] }}</div>
+          </div>
+          <button type="button" class="logout" @click="cikis">Çıkış yap</button>
+        </div>
+        <p v-if="cikisHatasi" class="logout-error" role="alert">
+          Çıkış yapılamadı, tekrar deneyin.
+        </p>
         <p class="disclaimer-note">
           AI önerileri yalnızca <strong>tavsiye</strong> niteliğindedir; ön koşul ve AKTS kuralları
           deterministik kural motoruyla denetlenir.
@@ -255,6 +286,38 @@ watch(
   margin-top: 1rem;
   padding-top: 0.85rem;
   border-top: 1px solid var(--border-subtle);
+}
+
+.user-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.user-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.logout {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.logout-error {
+  margin: 0 0 0.85rem;
+  font-size: 0.82rem;
+  color: var(--danger-text);
 }
 
 .disclaimer-note {

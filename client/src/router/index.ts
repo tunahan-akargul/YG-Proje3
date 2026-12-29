@@ -1,21 +1,51 @@
-import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+import { createRouter, createWebHistory, type Router, type RouteRecordRaw } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
 import AkademikGecmisView from '@/views/AkademikGecmisView.vue'
 import DonemPlaniView from '@/views/DonemPlaniView.vue'
 import AiOnerilerView from '@/views/AiOnerilerView.vue'
 import DanismanView from '@/views/DanismanView.vue'
+import GirisView from '@/views/GirisView.vue'
+import { kullanici, oturumuYukle, rolUygunMu, type Rol } from '@/stores/oturum'
+
+declare module 'vue-router' {
+  interface RouteMeta {
+    /** Sayfayı görebilecek roller; boşsa giriş yapan herkes. */
+    roller?: Rol[]
+    /** Oturum istemeyen ve menüsüz gösterilen sayfa. */
+    herkeseAcik?: boolean
+  }
+}
+
+const ogrenci = { roller: ['OGRENCI' as const] }
 
 export const routes: RouteRecordRaw[] = [
+  { path: '/giris', name: 'giris', component: GirisView, meta: { herkeseAcik: true } },
   { path: '/', name: 'pano', component: HomeView },
-  { path: '/akademik-gecmis', name: 'akademik-gecmis', component: AkademikGecmisView },
-  { path: '/donem-plani', name: 'donem-plani', component: DonemPlaniView },
-  { path: '/ai-oneriler', name: 'ai-oneriler', component: AiOnerilerView },
-  { path: '/danisman', name: 'danisman', component: DanismanView },
+  {
+    path: '/akademik-gecmis',
+    name: 'akademik-gecmis',
+    component: AkademikGecmisView,
+    meta: ogrenci,
+  },
+  { path: '/donem-plani', name: 'donem-plani', component: DonemPlaniView, meta: ogrenci },
+  { path: '/ai-oneriler', name: 'ai-oneriler', component: AiOnerilerView, meta: ogrenci },
+  { path: '/danisman', name: 'danisman', component: DanismanView, meta: { roller: ['DANISMAN'] } },
 ]
+
+// Yalnızca kullanım kolaylığı içindir; asıl erişim denetimi sunucudadır (FR-11).
+export function korumaEkle(router: Router): void {
+  router.beforeEach(async (to) => {
+    await oturumuYukle()
+    if (to.meta.herkeseAcik) return kullanici.value ? { name: 'pano' } : true
+    if (!kullanici.value) return { name: 'giris', query: { sonra: to.fullPath } }
+    return rolUygunMu(to.meta.roller) ? true : { name: 'pano' }
+  })
+}
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
 })
+korumaEkle(router)
 
 export default router

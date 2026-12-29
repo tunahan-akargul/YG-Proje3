@@ -3,9 +3,17 @@ import { mount, flushPromises } from '@vue/test-utils'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import App from '../App.vue'
 import { routes } from '../router'
+import { kullanici } from '../stores/oturum'
 
 describe('AppLayout ve yönlendirmeler (#9)', () => {
   beforeEach(() => {
+    kullanici.value = {
+      id: 1,
+      kullanici_adi: 'test_yonetici',
+      rol: 'YONETICI',
+      ogrenci_id: null,
+      danisman_id: null,
+    }
     vi.stubGlobal(
       'fetch',
       vi.fn(async (url: string) => {

@@ -5,12 +5,11 @@ import { AI_HATALARI, AiHatasi } from '../ai/hatalar.js'
 import { hakKullan, tekIstekle } from '../ai/istekSiniri.js'
 import { oneriUret } from '../ai/oneriServisi.js'
 import { saglayiciSec } from '../ai/saglayici.js'
+import { ogrenciYetkisi } from '../auth/yetki.js'
 import { gecersizGovde, sunucuHatasi } from '../lib/http.js'
 import { donemEslestir, katalogEslestir, kayitEslestir } from '../rules/index.js'
 
 export const onerilerRouter = Router()
-
-// NOT: Oturum ve yetki kontrolü FR-11 (#38) ile eklenecek; o zamana kadar uç korumasızdır.
 
 const TAVSIYE_ETIKETI = 'AI tavsiyesidir — resmî akademik danışmanlık kararı yerine geçmez.'
 
@@ -72,6 +71,7 @@ onerilerRouter.post('/', async (req, res) => {
   const { ogrenci_id, donem_kodu } = govde.data
 
   try {
+    if (!(await ogrenciYetkisi(res, ogrenci_id, 'yaz'))) return
     const saglayici = saglayiciSec()
     if (!saglayici) throw new AiHatasi('AI_KAPALI')
 

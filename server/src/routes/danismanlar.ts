@@ -1,4 +1,5 @@
 import { Router } from 'express'
+import { kullanici } from '../auth/yetki.js'
 import { prisma } from '../db.js'
 import { idOku, sunucuHatasi } from '../lib/http.js'
 import {
@@ -142,9 +143,17 @@ function durumHesapla(ogrenci: IzlenenOgrenci, dersler: DbDers[], dbDonemler: Db
   }
 }
 
+// Danışman yalnızca kendisini görür; ekran listedeki ilk kaydı seçtiği için kendi öğrencileri açılır.
 danismanlarRouter.get('/', async (_req, res) => {
+  const k = kullanici(res)
   try {
-    res.json(await prisma.danisman.findMany({ select: danismanAlanlari, orderBy: { id: 'asc' } }))
+    res.json(
+      await prisma.danisman.findMany({
+        where: k.rol === 'YONETICI' ? {} : { id: k.danisman_id ?? -1 },
+        select: danismanAlanlari,
+        orderBy: { id: 'asc' },
+      }),
+    )
   } catch (err) {
     sunucuHatasi(res, err)
   }
