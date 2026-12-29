@@ -1,15 +1,11 @@
 // Öğrenci başına günlük istek sınırı ve tek eş zamanlı istek kuralı (NFR-08, FR-09.4).
-// Sayaç bellekte tutulur: sunucu yeniden başlarsa sıfırlanır. AI istekleri AI_Oneri tablosuna
-// kaydedilmeye başlayınca (#34) günlük sayı oradan okunmalıdır.
+import { prisma } from '../db.js'
 import { AiHatasi } from './hatalar.js'
 
 export const GUNLUK_ISTEK_SINIRI = 20
 
+// Kayıt AI yanıtından sonra oluştuğu için devam eden istek veri tabanından görülemez (ER-S4).
 const suren = new Set<number>()
-let gun = ''
-let sayac = new Map<number, number>()
-
-const bugun = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' })
 
 /** `is` çalışırken aynı öğrencinin ikinci isteğini reddeder. */
 export async function tekIstekle<T>(ogrenci_id: number, is: () => Promise<T>): Promise<T> {
@@ -22,19 +18,16 @@ export async function tekIstekle<T>(ogrenci_id: number, is: () => Promise<T>): P
   }
 }
 
-/** AI çağrısından hemen önce bir hak düşer; hak kalmadıysa AI çağrılmaz. */
-export function hakKullan(ogrenci_id: number): void {
-  if (gun !== bugun()) {
-    gun = bugun()
-    sayac = new Map()
-  }
-  const kullanilan = sayac.get(ogrenci_id) ?? 0
-  if (kullanilan >= GUNLUK_ISTEK_SINIRI) throw new AiHatasi('GUNLUK_SINIR')
-  sayac.set(ogrenci_id, kullanilan + 1)
+/** Türkiye saatiyle bugünün başlangıcı (yıl boyu UTC+3). */
+export function gunBasi(simdi = new Date()): Date {
+  const gun = simdi.toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' })
+  return new Date(`${gun}T00:00:00+03:00`)
 }
 
-/** Yalnızca testler için. */
-export function sinirlariSifirla(): void {
-  suren.clear()
-  sayac.clear()
+/** Bugünkü kayıtlı istekler (HATA dahil, ER-S4) sınıra ulaştıysa AI çağrılmadan durdurur. */
+export async function gunlukSiniriDenetle(ogrenci_id: number): Promise<void> {
+  const sayi = await prisma.aiOneri.count({
+    where: { ogrenci_id, olusturma_zamani: { gte: gunBasi() } },
+  })
+  if (sayi >= GUNLUK_ISTEK_SINIRI) throw new AiHatasi('GUNLUK_SINIR')
 }

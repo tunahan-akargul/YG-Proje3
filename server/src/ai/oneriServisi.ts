@@ -1,5 +1,5 @@
-import { aiYanitiniDogrula, type DogrulanmisOneri } from './dogrulama.js'
-import { aiGirdisiOlustur, type GirdiKaynagi } from './girdi.js'
+import { aiYanitiniDogrula, type DogrulamaBaglami, type DogrulanmisOneri } from './dogrulama.js'
+import type { AiGirdisi } from './girdi.js'
 import { AiHatasi } from './hatalar.js'
 import { ciktiSemasi, kullaniciMesaji, PROMPT_SURUMU, SISTEM_MESAJI } from './prompt.js'
 import type { AiSaglayici } from './saglayici.js'
@@ -14,33 +14,34 @@ export interface UretilenOneri extends DogrulanmisOneri {
 }
 
 /**
- * Asgari girdiyi hazırlar, AI'ı çağırır ve yanıtı şema + kural motoruyla doğrular.
+ * Alınabilecek ders kalmadığında gösterilecek boş sonuç. AI'a sorulacak bir şey olmadığı için
+ * istek yapılmaz, kota harcanmaz ve kayıt oluşturulmaz.
+ */
+export function adaysizSonuc(model: string, baglam: DogrulamaBaglami): UretilenOneri {
+  const sonuc = aiYanitiniDogrula(
+    JSON.stringify({
+      oneriler: [],
+      genel_gerekce: 'Bu dönem kurallara göre eklenebilecek ders bulunmuyor.',
+      belirsizlik: 'DUSUK',
+    }),
+    baglam,
+  )
+  if (!sonuc.gecerli) throw new AiHatasi('SEMA')
+  return { ...sonuc.oneri, model_adi: model, model_surumu: model, prompt_surumu: PROMPT_SURUMU }
+}
+
+/**
+ * AI'ı çağırır ve yanıtı şema + kural motoruyla doğrular.
  * Başarısızlıkta AiHatasi fırlatır; doğrulanmamış AI metni hiçbir yoldan dışarı çıkmaz.
  */
 export async function oneriUret(
   saglayici: AiSaglayici,
-  kaynak: GirdiKaynagi,
-  hakDus: () => void,
+  girdi: AiGirdisi,
+  baglam: DogrulamaBaglami,
 ): Promise<UretilenOneri> {
-  const girdi = aiGirdisiOlustur(kaynak)
   const adayKodlari = girdi.aday_dersler.map((d) => d.kod)
   const kimlik = { model_adi: saglayici.model_adi, prompt_surumu: PROMPT_SURUMU }
 
-  if (adayKodlari.length === 0) {
-    // Alınabilecek ders yoksa AI'a sorulacak bir şey de yoktur; kota harcanmaz.
-    const bos = aiYanitiniDogrula(
-      JSON.stringify({
-        oneriler: [],
-        genel_gerekce: 'Bu dönem kurallara göre eklenebilecek ders bulunmuyor.',
-        belirsizlik: 'DUSUK',
-      }),
-      kaynak.baglam,
-    )
-    if (!bos.gecerli) throw new AiHatasi('SEMA')
-    return { ...bos.oneri, ...kimlik, model_surumu: saglayici.model_adi }
-  }
-
-  hakDus()
   // Süre iki denemenin toplamı içindir: kullanıcı en fazla 15 sn bekler.
   const sinyal = AbortSignal.timeout(ZAMAN_ASIMI_MS)
   const baslangic = Date.now()
@@ -52,7 +53,7 @@ export async function oneriUret(
       cikti_semasi: ciktiSemasi(adayKodlari),
       sinyal,
     })
-    const sonuc = aiYanitiniDogrula(yanit.metin, kaynak.baglam)
+    const sonuc = aiYanitiniDogrula(yanit.metin, baglam)
     // Günlükte hedef metni, istek gövdesi ve yanıt yer almaz (ai-tasarimi.md §9).
     console.info(
       `[ai] deneme=${deneme} sure_ms=${Date.now() - baslangic} token=${yanit.token ?? '-'} sonuc=${sonuc.gecerli ? 'GECERLI' : 'SEMA'}`,

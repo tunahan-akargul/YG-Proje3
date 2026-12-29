@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
+import OneriGecmisi from '@/components/OneriGecmisi.vue'
 import {
   ApiError,
   apiGet,
@@ -22,6 +23,8 @@ const seciliDonemKodu = ref<string>('')
 
 const aktifOneri = ref<AiOneriDto | null>(null)
 const seciliKodlar = ref<string[]>([])
+const gecmis = ref<AiOneriDto[]>([])
+const gecmisHatasi = ref(false)
 const demoModu = ref(false)
 const veriBilgisiAcik = ref(false)
 
@@ -80,6 +83,39 @@ function hataMesajiniCevir(err: unknown): string {
   return 'AI servisine ulaşılamadı. Planınızı Dönem Planı ekranından manuel olarak oluşturabilirsiniz.'
 }
 
+async function gecmisiYukle() {
+  const ogrenciId = seciliOgrenciId.value
+  if (ogrenciId === null) return
+  try {
+    const kayitlar = await apiGet<AiOneriDto[]>(`/ogrenciler/${ogrenciId}/oneriler`)
+    // Yanıt gelene kadar başka öğrenci seçildiyse eski yanıt yok sayılır.
+    if (seciliOgrenciId.value !== ogrenciId) return
+    gecmis.value = kayitlar
+    gecmisHatasi.value = false
+  } catch {
+    if (seciliOgrenciId.value === ogrenciId) gecmisHatasi.value = true
+  }
+}
+
+function gecmistenAc(oneri: AiOneriDto) {
+  hataMesaji.value = null
+  bilgiMesaji.value = null
+  demoModu.value = false
+  // Kabul edilen dersler plana önerinin kendi döneminde eklenmelidir.
+  seciliDonemKodu.value = oneri.donem_kodu
+  aktifOneri.value = oneri
+  seciliKodlar.value =
+    oneri.durum === 'BEKLIYOR'
+      ? oneri.detaylar.filter((d) => d.kural_durumu !== 'ENGEL').map((d) => d.onerilen_kod)
+      : oneri.detaylar.filter((d) => d.kullanici_karari === 'KABUL').map((d) => d.onerilen_kod)
+}
+
+watch(seciliOgrenciId, () => {
+  gecmis.value = []
+  aktifOneri.value = null
+  void gecmisiYukle()
+})
+
 async function yeniOneriAl() {
   if (seciliOgrenciId.value === null || !seciliDonemKodu.value) return
   yukleniyor.value = true
@@ -103,6 +139,8 @@ async function yeniOneriAl() {
   } catch (err) {
     hataMesaji.value = hataMesajiniCevir(err)
   } finally {
+    // Başarısız istek de geçmişte görünür (FR-08.3).
+    void gecmisiYukle()
     yukleniyor.value = false
   }
 }
@@ -199,12 +237,13 @@ function ornekOneriYukle() {
 }
 
 async function planaDersleriEkle(eklenecekKodlar: string[], kaynakOneriId: number | null) {
-  if (seciliOgrenciId.value === null || !seciliDonemKodu.value || eklenecekKodlar.length === 0) {
+  const donemKodu = aktifOneri.value?.donem_kodu
+  if (seciliOgrenciId.value === null || !donemKodu || eklenecekKodlar.length === 0) {
     return
   }
   const q = new URLSearchParams({
     ogrenci_id: String(seciliOgrenciId.value),
-    donem_kodu: seciliDonemKodu.value,
+    donem_kodu: donemKodu,
   })
   const mevcutYanit = await apiGet<{ plan: DonemPlaniDto | null }>(`/planlar?${q.toString()}`)
   const mevcutKodlar = mevcutYanit.plan?.ders_kodlari ?? []
@@ -212,7 +251,7 @@ async function planaDersleriEkle(eklenecekKodlar: string[], kaynakOneriId: numbe
 
   await apiSend<DonemPlaniDto>('/planlar', 'PUT', {
     ogrenci_id: seciliOgrenciId.value,
-    donem_kodu: seciliDonemKodu.value,
+    donem_kodu: donemKodu,
     ders_kodlari: birlesikKodlar,
     durum: 'TASLAK',
     kaynak_oneri_id: kaynakOneriId,
@@ -285,6 +324,7 @@ async function kararUygula(karar: 'KABUL' | 'DUZENLENDI' | 'RET') {
   } catch (err) {
     hataMesaji.value = hataMesajiniCevir(err)
   } finally {
+    if (!demoModu.value) void gecmisiYukle()
     kararKaydediliyor.value = false
   }
 }
@@ -562,6 +602,8 @@ onMounted(async () => {
         </ul>
       </section>
     </template>
+
+    <OneriGecmisi :oneriler="gecmis" :hata="gecmisHatasi" @ac="gecmistenAc" />
   </section>
 </template>
 

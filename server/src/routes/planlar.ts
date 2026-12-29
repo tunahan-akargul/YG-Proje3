@@ -233,6 +233,18 @@ planlarRouter.put('/', async (req, res) => {
       return
     }
 
+    // Plan yalnızca aynı öğrencinin aynı döneme ait önerisine bağlanabilir (FR-04.4, ER §5).
+    if (typeof kaynak_oneri_id === 'number') {
+      const oneri = await prisma.aiOneri.findUnique({
+        where: { id: kaynak_oneri_id },
+        select: { ogrenci_id: true, donem_id: true },
+      })
+      if (oneri?.ogrenci_id !== ogrenci_id || oneri.donem_id !== donem.id) {
+        res.status(400).json({ error: 'Kaynak öneri bu öğrenciye ve döneme ait değil.' })
+        return
+      }
+    }
+
     const kayitliPlan = await prisma.$transaction(async (tx) => {
       const plan = await tx.donemPlani.upsert({
         where: { ogrenci_id_donem_id: { ogrenci_id, donem_id: donem.id } },

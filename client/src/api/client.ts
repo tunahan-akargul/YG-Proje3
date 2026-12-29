@@ -215,7 +215,8 @@ export interface OgrenmeOnerisiDto {
 }
 
 export interface AiOneriDto {
-  id: number
+  /** Alınabilecek ders olmadığı için AI'a sorulmayan sonuç kaydedilmez ve id almaz. */
+  id: number | null
   ogrenci_id: number
   donem_kodu: string
   durum: OneriDurumuDto
