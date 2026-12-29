@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { apiGet, type HealthResponse } from '@/api/client'
+import { rolUygunMu } from '@/stores/oturum'
 
 const health = ref<HealthResponse | null>(null)
 const error = ref<string | null>(null)
@@ -27,13 +28,13 @@ onMounted(async () => {
     </div>
 
     <div class="quick-grid">
-      <RouterLink to="/akademik-gecmis" class="card quick-card">
+      <RouterLink v-if="rolUygunMu(['OGRENCI'])" to="/akademik-gecmis" class="card quick-card">
         <h2>Akademik Geçmiş</h2>
         <p>Tamamlanan, kalınan ve planlanan dersleri toplam AKTS ve GNO ile görüntüleyin.</p>
         <span class="quick-link">Ekrana git →</span>
       </RouterLink>
 
-      <RouterLink to="/donem-plani" class="card quick-card">
+      <RouterLink v-if="rolUygunMu(['OGRENCI'])" to="/donem-plani" class="card quick-card">
         <h2>Dönem Planı</h2>
         <p>
           Dönem seçin, ders ekleyin/çıkarın, deterministik kural uyarılarını görün ve kaydedin.
@@ -41,7 +42,7 @@ onMounted(async () => {
         <span class="quick-link">Planı düzenle →</span>
       </RouterLink>
 
-      <RouterLink to="/ai-oneriler" class="card quick-card">
+      <RouterLink v-if="rolUygunMu(['OGRENCI'])" to="/ai-oneriler" class="card quick-card">
         <h2>AI Öneriler</h2>
         <p>
           Hedeflerinize göre gerekçeli ders tavsiyeleri alın; kabul edin, düzenleyin veya reddedin.
@@ -49,7 +50,7 @@ onMounted(async () => {
         <span class="quick-link">Önerilere git →</span>
       </RouterLink>
 
-      <RouterLink to="/danisman" class="card quick-card">
+      <RouterLink v-if="rolUygunMu(['DANISMAN'])" to="/danisman" class="card quick-card">
         <h2>Danışman Görünümü</h2>
         <p>Atanmış öğrencilerin geçmişini, aktif planını ve kural durumunu salt-okunur inceleyin.</p>
         <span class="quick-link">Görünümü aç →</span>

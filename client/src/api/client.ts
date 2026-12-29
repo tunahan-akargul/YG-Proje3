@@ -11,6 +11,18 @@ export class ApiError extends Error {
   }
 }
 
+let oturumBitti: (() => void) | null = null
+
+/** Oturum varken bir istek 401 alırsa çağrılacak işlev. */
+export function oturumBitinceCagir(islev: () => void): void {
+  oturumBitti = islev
+}
+
+// Giriş uçlarının 401'i "oturum bitti" değil, "parola yanlış" veya "giriş yapılmamış" demektir.
+function oturumuDenetle(path: string, status: number): void {
+  if (status === 401 && !path.startsWith('/auth/')) oturumBitti?.()
+}
+
 async function parseJsonSafe(res: Response): Promise<unknown> {
   try {
     return await res.json()
@@ -22,6 +34,7 @@ async function parseJsonSafe(res: Response): Promise<unknown> {
 export async function apiGet<T>(path: string): Promise<T> {
   const res = await fetch(`/api${path}`)
   if (!res.ok) {
+    oturumuDenetle(path, res.status)
     const body = await parseJsonSafe(res)
     const msg =
       typeof (body as { error?: unknown } | null)?.error === 'string'
@@ -43,6 +56,7 @@ export async function apiSend<T>(
     body: payload !== undefined ? JSON.stringify(payload) : undefined,
   })
   if (!res.ok) {
+    oturumuDenetle(path, res.status)
     const body = await parseJsonSafe(res)
     const msg =
       typeof (body as { error?: unknown } | null)?.error === 'string'

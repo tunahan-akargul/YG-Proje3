@@ -6,6 +6,14 @@ import { donemlerRouter } from './routes/donemler.js'
 import { derslerRouter } from './routes/dersler.js'
 import { kayitlarRouter } from './routes/kayitlar.js'
 import { onerilerRouter } from './routes/oneriler.js'
+import { authRouter } from './routes/auth.js'
+import {
+  danismanKaynagi,
+  ogrenciKaynagi,
+  oturumGerekli,
+  rolGerekli,
+  yazmaYoneticiye,
+} from './auth/yetki.js'
 
 // Son savunma hattı: hiçbir hata yığın izi/HTML olarak istemciye ulaşmamalı (NFR-11).
 // Express'in 4 parametreli imzası zorunludur; `_next` kullanılmasa da silinmemeli.
@@ -28,7 +36,19 @@ export function createApp() {
   // Plan isteği küçüktür (en çok 20 ders kodu); 10kb sınırı büyük gövdeyle DoS'u keser.
   app.use(express.json({ limit: '10kb' }))
 
+  // Herkese açık uçlar
   app.use('/api/health', healthRouter)
+  app.use('/api/auth', authRouter)
+
+  // Buradan sonraki HER uç oturum ister; yeni eklenen router'lar da kendiliğinden korunur (FR-11.3).
+  app.use('/api', oturumGerekli)
+  app.use(['/api/dersler', '/api/donemler'], yazmaYoneticiye)
+  app.post('/api/ogrenciler', rolGerekli('YONETICI'))
+  app.use('/api/ogrenciler/:id', ogrenciKaynagi)
+  app.use('/api/ogrenciler/:id/kayitlar', yazmaYoneticiye) // öğrenci kendi notunu değiştiremez
+  app.use('/api/danismanlar', rolGerekli('DANISMAN', 'YONETICI'))
+  app.use('/api/danismanlar/:id', danismanKaynagi)
+
   app.use('/api/planlar', planlarRouter)
   app.use('/api/ogrenciler', ogrencilerRouter)
   app.use('/api/donemler', donemlerRouter)
