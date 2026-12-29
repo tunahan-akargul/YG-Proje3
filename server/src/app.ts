@@ -5,6 +5,7 @@ import { ogrencilerRouter } from './routes/ogrenciler.js'
 import { donemlerRouter } from './routes/donemler.js'
 import { derslerRouter } from './routes/dersler.js'
 import { kayitlarRouter } from './routes/kayitlar.js'
+import { onerilerRouter } from './routes/oneriler.js'
 import { danismanlarRouter } from './routes/danismanlar.js'
 
 // Son savunma hattı: hiçbir hata yığın izi/HTML olarak istemciye ulaşmamalı (NFR-11).
@@ -33,6 +34,7 @@ export function createApp() {
   app.use('/api/ogrenciler', ogrencilerRouter)
   app.use('/api/donemler', donemlerRouter)
   app.use('/api/dersler', derslerRouter)
+  app.use('/api/oneriler', onerilerRouter)
   app.use('/api/ogrenciler/:ogrenciId/kayitlar', kayitlarRouter)
   app.use('/api/danismanlar', danismanlarRouter)
 
