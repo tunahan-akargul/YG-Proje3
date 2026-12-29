@@ -5,7 +5,7 @@ import { ogrencilerRouter } from './routes/ogrenciler.js'
 import { donemlerRouter } from './routes/donemler.js'
 import { derslerRouter } from './routes/dersler.js'
 import { kayitlarRouter } from './routes/kayitlar.js'
-import { onerilerRouter } from './routes/oneriler.js'
+import { oneriGecmisi, onerilerRouter } from './routes/oneriler.js'
 import { authRouter } from './routes/auth.js'
 import {
   danismanKaynagi,
@@ -50,6 +50,7 @@ export function createApp() {
   app.use('/api/danismanlar/:id', danismanKaynagi)
 
   app.use('/api/planlar', planlarRouter)
+  app.get('/api/ogrenciler/:id/oneriler', oneriGecmisi)
   app.use('/api/ogrenciler', ogrencilerRouter)
   app.use('/api/donemler', donemlerRouter)
   app.use('/api/dersler', derslerRouter)

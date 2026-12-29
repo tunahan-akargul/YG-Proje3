@@ -2,7 +2,8 @@
 // Mesajlarda sağlayıcı yanıtı, yığın izi veya anahtar bilgisi bulunmaz.
 
 /** Sağlayıcı çağrısından doğan hatalar; veri tabanındaki HataKodu enum'u ile aynıdır. */
-export type SaglayiciHataKodu = 'ZAMAN_ASIMI' | 'AG_HATASI' | 'KOTA' | 'YETKI' | 'SEMA'
+export const SAGLAYICI_HATALARI = ['ZAMAN_ASIMI', 'AG_HATASI', 'KOTA', 'YETKI', 'SEMA'] as const
+export type SaglayiciHataKodu = (typeof SAGLAYICI_HATALARI)[number]
 export type AiHataKodu = SaglayiciHataKodu | 'GUNLUK_SINIR' | 'AI_KAPALI' | 'ISTEK_SURUYOR'
 
 export const AI_HATALARI: Record<AiHataKodu, { durum: number; mesaj: string }> = {
@@ -33,6 +34,9 @@ export const AI_HATALARI: Record<AiHataKodu, { durum: number; mesaj: string }> =
   },
   ISTEK_SURUYOR: { durum: 409, mesaj: 'Devam eden bir AI isteğiniz var. Lütfen bekleyin.' },
 }
+
+export const saglayiciHatasiMi = (kod: AiHataKodu): kod is SaglayiciHataKodu =>
+  (SAGLAYICI_HATALARI as readonly string[]).includes(kod)
 
 export class AiHatasi extends Error {
   readonly kod: AiHataKodu

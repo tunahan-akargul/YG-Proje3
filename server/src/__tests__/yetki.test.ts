@@ -44,6 +44,16 @@ vi.mock('../db.js', () => ({
     dersKaydi: { findMany: vi.fn(async () => []) },
     donem: { findMany: vi.fn(async () => [{ id: 1, kod: '2027-BAHAR', tip: 'BAHAR', sira: 1 }]) },
     donemPlani: { findUnique: vi.fn(async () => null) },
+    aiOneri: {
+      findMany: vi.fn(async () => []),
+      // Öneri 91 → öğrenci 11, öneri 92 → öğrenci 12
+      findUnique: vi.fn(async ({ where }: any) => ({
+        ogrenci_id: where.id - 80,
+        donem_id: 1,
+        durum: 'RET',
+        detaylar: [],
+      })),
+    },
   },
 }))
 
@@ -137,6 +147,12 @@ describe('öğrenci yalnızca kendi verisine erişir (AC-12)', () => {
     expect((await ajan.post('/api/planlar/dogrula').send(plan(12))).status).toBe(403)
     expect((await ajan.post('/api/oneriler').send(plan(12))).status).toBe(403)
     expect((await ajan.post('/api/oneriler').send(plan(11))).body.hata_kodu).toBe('AI_KAPALI')
+    expect((await ajan.get('/api/ogrenciler/11/oneriler')).status).toBe(200)
+    expect((await ajan.get('/api/ogrenciler/12/oneriler')).status).toBe(403)
+    expect((await ajan.patch('/api/oneriler/91/karar').send({ durum: 'RET' })).status).toBe(409)
+    expect((await ajan.patch('/api/oneriler/92/karar').send({ durum: 'RET' })).status).toBe(403)
+    // Başka öğrencinin önerisi plana kaynak gösterilemez
+    expect((await ajan.put('/api/planlar').send({ ...plan(11), kaynak_oneri_id: 92 })).status).toBe(400)
   })
 
   it('listede yalnızca kendisi sorgulanır', async () => {
