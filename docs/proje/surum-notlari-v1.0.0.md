@@ -27,7 +27,7 @@ Node.js 22.18+, Docker Desktop ve Git gerekir. Adımlar [README](https://github.
 
 ## Test durumu
 
-- Sunucu 276, istemci 35 ve uçtan uca 41 test geçti (açık PR'lar birlikte birleştirilerek, 30.12.2026).
+- Sunucu 278, istemci 37 ve uçtan uca 41 test geçti (PR #62 ile `main`'e giren kod, 30.12.2026).
 - 18 kabul kriterinin 16'sı geçti, 2'si kısmen (AC-04, AC-08).
 - Gerçek AI değerlendirmesinde `gemini-3.5-flash-lite` 18 isteğin 12'sine yanıt verdi; önerdiği 33 derste kural dışı veya katalog dışı ders yoktu.
 
