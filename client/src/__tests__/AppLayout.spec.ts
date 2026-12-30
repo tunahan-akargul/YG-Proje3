@@ -34,6 +34,7 @@ describe('AppLayout ve yönlendirmeler (#9)', () => {
     await flushPromises()
 
     const targets = [
+      { path: '/profil', heading: 'Profil' },
       { path: '/akademik-gecmis', heading: 'Akademik Geçmiş' },
       { path: '/donem-plani', heading: 'Dönem Planı' },
       { path: '/ai-oneriler', heading: 'AI Öneriler' },

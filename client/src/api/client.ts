@@ -90,6 +90,8 @@ export interface DonemOzeti {
   yil: number
   tip: 'GUZ' | 'BAHAR'
   sira: number
+  /** Planlaması yapılan dönem (sunucudaki PLANLAMA_DONEMI). */
+  planlama?: boolean
 }
 
 export interface GecmisDersi {

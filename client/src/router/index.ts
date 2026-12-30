@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory, type Router, type RouteRecordRaw } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
+import ProfilView from '@/views/ProfilView.vue'
 import AkademikGecmisView from '@/views/AkademikGecmisView.vue'
 import DonemPlaniView from '@/views/DonemPlaniView.vue'
 import AiOnerilerView from '@/views/AiOnerilerView.vue'
@@ -29,6 +30,7 @@ export const routes: RouteRecordRaw[] = [
     meta: { herkeseAcik: true },
   },
   { path: '/', name: 'pano', component: HomeView },
+  { path: '/profil', name: 'profil', component: ProfilView, meta: ogrenci },
   {
     path: '/akademik-gecmis',
     name: 'akademik-gecmis',
