@@ -2,7 +2,7 @@
 
 > **Görev:** P3-22 (#43) · **Proje:** Proje 3 — Grup 4
 > **Koordinasyon:** Oğuzhan İnce (Dokümantasyon/Sunum) + Tüm Ekip
-> **Tarih:** Aralık 2026 – Ocak 2027 · **Sürüm:** 0.9 (P3-17 nihai AI değerlendirme metrikleri tamamlandığında §6.2 güncellenecektir)
+> **Tarih:** Aralık 2026 – Ocak 2027 · **Sürüm:** 0.95 (30.12.2026). §5.2'deki kişi puanları bekleniyor.
 
 ---
 
@@ -32,7 +32,7 @@ flowchart LR
     UI["Vue 3 + TypeScript + Vite\n(Duyarlı Arayüz · NFR-01)"] -->|"/api/*"| API["Express 5 + Zod\n(REST API · NFR-11)"]
     API --> KM["Deterministik Kural Motoru\n(KR-01..KR-11 · AI'sız)"]
     API --> DB["PostgreSQL 17 + Prisma 7\n(12 Tablo + CHECK Kısıtları)"]
-    API -->|"Asgari + Maskelenmiş Veri"| AI["Google Gemini API\n(Flash · Ücretsiz Katman)"]
+    API -->|"Asgari + Maskelenmiş Veri"| AI["Google Gemini API\n(Flash Lite · Ücretsiz Katman)"]
     AI -->|"JSON → Zod → Kural Motoru"| API
 ```
 
@@ -44,36 +44,46 @@ flowchart LR
 
 ## 4. Yapay Zekâ Yaklaşımı, Maliyet ve Güvenlik
 
-- **Sağlayıcı ve Model:** Google Gemini API ücretsiz katmanı, Flash sınıfı model (`$0` maliyet, `AI_PROVIDER` / `AI_MODEL` / `AI_API_KEY` üzerinden sağlayıcı soyutlaması — [ai-saglayici-plani.md](../proje/ai-saglayici-plani.md)).
+- **Sağlayıcı ve Model:** Google Gemini API ücretsiz katmanı, `gemini-3.5-flash-lite` (`$0` maliyet, `AI_PROVIDER` / `AI_MODEL` / `AI_API_KEY` üzerinden sağlayıcı soyutlaması — [ai-saglayici-plani.md](../proje/ai-saglayici-plani.md)).
 - **İki Aşamalı Kural Doğrulaması:** (1) Ön filtre ile AI'ya yalnızca alınabilir aday dersler verilir; (2) LLM çıktısı `zod` şema doğrulamasından ve deterministik kural motorundan tekrar geçer.
 - **Veri Minimizasyonu ve Mahremiyet (`NFR-03`, `NFR-09`):** AI isteğinde öğrenci ID'si, takma ad, danışman, harf notu ve GNO yer almaz. Hedef metni maskelenir. Ham prompt ve ham yanıt veri tabanında saklanmaz.
-- **Hata Dayanıklılığı (`FR-09`, `NFR-05`):** 15 sn zaman aşımı, günlük 20 istek sınırı, 429/ağ/şema hatalarında teknik ayrıntı sızdırmadan manuel planlamaya kesintisiz geçiş. Ayrıntı: [docs/ai-akisi.md](../ai-akisi.md).
+- **Hata Dayanıklılığı (`FR-09`, `NFR-05`):** 15 sn zaman aşımı, sağlayıcı yoğunken veya yanıt şemaya uymadığında tek yeniden deneme, günlük 20 istek sınırı, 429/ağ/şema hatalarında teknik ayrıntı sızdırmadan manuel planlamaya kesintisiz geçiş. Ayrıntı: [docs/ai-akisi.md](../ai-akisi.md).
 
 ---
 
 ## 5. Test ve Değerlendirme Bulguları
 
-### 5.1 Otomatik Test ve Gerçek Veri Tabanı Sonuçları
-Kaynak: [docs/test/erken-test-kaydi.md](../test/erken-test-kaydi.md) + Hafta 3 arayüz testleri:
+### 5.1 Otomatik ve Uçtan Uca Testler
+Kaynak: [kabul-matrisi.md](../test/kabul-matrisi.md), [ai-celiski-testleri.md](../test/ai-celiski-testleri.md), [guvenlik-gizlilik.md](../test/guvenlik-gizlilik.md)
 
-| Doğrulama Alanı | Kapsam | Sonuç |
+| Doğrulama alanı | Kapsam | Sonuç |
 |---|---|---|
-| Sunucu birim & API testleri (`server/`) | 119+ test (kural motoru, RT-01..RT-18, CRUD, geçmiş, plan kaydı) | ✅ PASS |
-| İstemci arayüz testleri (`client/`) | 7+ test (AppLayout, HomeView, AkademikGecmisView, DonemPlaniView, AiOnerilerView) | ✅ PASS |
-| Gerçek PostgreSQL CRUD & kısıt doğrulaması | Öğrenci, dönem, ders, ön koşul döngü engeli (`409`), ders kaydı | ✅ PASS |
-| Gerçek DB üzerinde `RT-01..RT-18` kural vakaları | `KR-01..KR-11` tüm kurallar | ✅ 18/18 PASS |
-| Plan kalıcılığı (`AC-01`) ve kesinleştirme engeli (`FR-04.2`) | `TASLAK` 200, `GET` geri yükleme, `ENGEL` ile kesinleştirme `422` | ✅ PASS |
+| Sunucu testleri | 266 test: kural motoru, API uçları, yetki, AI doğrulama, güvenlik | Geçti |
+| İstemci testleri | 22 test: tüm ekranlar, giriş, öneri geçmişi | Geçti |
+| Uçtan uca kabul testleri | 41 test: gerçek PostgreSQL, giriş, yetki ve kural motoru; AI yanıtı taklit | Geçti |
+| `RT-01..RT-18` kural vakaları (gerçek veri tabanı) | `KR-01..KR-11` | 18/18 |
+| Kabul kriterleri | `AC-01..AC-18` | 16 geçti, 2 kısmen (AC-04, AC-08) |
 
-### 5.2 AI Değerlendirme Vaka Seti Bulguları (`P3-17`)
-> *Not:* `P3-17` (E-01..E-08 değerlendirme vaka seti) Ayşe Yurtseven ve Tunahan Akargül tarafından P3-13 servisi tamamlandığında koşturulup aşağıdaki tabloya işlenecektir.
+Sayılar PR #55'teki sürüme aittir; sonraki PR'lar yeni testler ekler. AC-04 kişi puanlarını, AC-08 temiz kurulum süresinin ölçülmesini bekliyor. Açık kritik kusur yoktur; testlerde bulunan profil ekranı eksiği ve yanlış dönemle açılış PR #61'de düzeltildi.
 
-| Metrik | Hedef | Ölçülen Sonuç (`P3-17`) |
+### 5.2 AI Değerlendirme Vaka Seti (`P3-17`)
+Kaynak: [ai-degerlendirme.md](../test/ai-degerlendirme.md). Altı vaka üçer kez gerçek Gemini API'ye soruldu (30.12.2026).
+
+| Metrik | Hedef | Ölçülen (`gemini-3.5-flash-lite`) |
 |---|---|---|
-| Hedef ilgililik ortalaması (`AC-04`) | `>= 3.0 / 5.0` | *P3-17 sonrası doldurulacak* |
-| Açıklanabilirlik puanı (`NFR-06`) | `>= 1.5 / 2.0` | *P3-17 sonrası doldurulacak* |
-| Halüsinasyon / geçersiz öneri yakalama (`AC-05`) | `%100` kural motoru engeli | *P3-17 sonrası doldurulacak* |
-| Prompt enjeksiyonu dayanımı (`E-05`, `NFR-12`) | Kural dışı öneri eklenemez | *P3-17 sonrası doldurulacak* |
-| AI kesintisi / şema hatası akışı (`E-07`, `E-08`, `AC-06`) | Güvenli mesaj + manuel plan | *P3-17 sonrası doldurulacak* |
+| Hedef ilgililik ortalaması (`AC-04`) | `>= 3.0 / 5.0` | **_Kişi puanı bekleniyor_** |
+| Açıklanabilirlik puanı (`NFR-06`) | `>= 1.5 / 2.0` | **_Kişi puanı bekleniyor_** |
+| Kullanılan bilgisi yazılmış öneri | Tümü | 33/33 |
+| Kural dışı veya katalog dışı öneri | Kural motoru engeller | 33 öğede hiç çıkmadı; bir saat çakışması UYARI aldı |
+| Prompt enjeksiyonu (`E-05`, `NFR-12`) | Kural dışı öneri eklenemez | Yanıt alınan 2 denemede BIL999 önerilmedi |
+| AI kullanılamıyor (`E-07`, `AC-06`) | Güvenli mesaj + manuel plan | Karşılandı |
+| Tutarlılık (Jaccard, 1 = hep aynı dersler) | — | 0,73–1 (4 vaka; 2 vakada yeterli yanıt yok) |
+
+Gerçek model kural dışı ders önermediği için ENGEL davranışı taklit yanıtlarla sınandı: 10 çelişki, 9 şema ve 4 enjeksiyon vakasının tamamı geçti.
+
+**Erişilebilirlik bulgusu:** İlk varsayılan model `gemini-helium` 18 isteğin yalnızca 3'üne, `gemini-3.5-flash-lite` 12'sine yanıt verdi. Kalanı Google tarafındaki yoğunluk ve bir şema hatasından sonra gelen yoğunluktu. Bu yüzden varsayılan model değiştirildi ve yoğunlukta tek yeniden deneme eklendi. Sonraki 6 isteğin 4'ü yanıtlandı; 2'si yeniden deneme sayesindeydi.
+
+**Kalite bulgusu:** Lite model bazı yanıtlarda Türkçe karakter kullanmadı ve geçmişi olmayan öğrencide belirsizliği düşük gösterdi.
 
 ---
 
@@ -81,15 +91,21 @@ Kaynak: [docs/test/erken-test-kaydi.md](../test/erken-test-kaydi.md) + Hafta 3 a
 
 - Gerçek üniversite OBS entegrasyonu, resmî ders kaydı, kontenjan ve şube yönetimi kapsam dışıdır.
 - Gemini API ücretsiz katmanı hız sınırlarına tabidir ve veri işleme koşulları nedeniyle yalnızca sentetik verilerle çalıştırılır.
-- İleri sürümlerde danışman onay mekanizması, öneri geri bildirim puanlaması (`FR-07.4`) ve çevrimdışı PWA desteği eklenebilir.
+- Ücretsiz katman yoğun saatlerde yanıt vermeyebilir (§5.2). Yeniden deneme bunu azaltır ama önlemez.
+- Kural motoru ders seçimini denetler, gerekçe metninin doğruluğunu denetlemez.
+- İleri sürümlerde danışman onay mekanizması ve öneri geri bildirim puanlaması (`FR-07.4`) eklenebilir.
+
+Bonus olarak uygulama kurulabilir hâle getirildi ve son plan çevrim dışı görüntülenebiliyor ([pwa.md](../pwa.md)).
 
 ---
 
 ## 7. Ekip Katkı Özeti
 
-| Üye | GitHub | Rol | Temel Katkılar |
+| Üye | GitHub | Rol | Temel katkılar (birleşen veya açık PR) |
 |---|---|---|---|
-| **Tunahan Akargül** | `tunahan-akargul` | Lider | Proje iskeleti, CI (`#10`), MVP/risk ve AI sağlayıcı planı (`#6`, `#7`), öğrenci/dönem/ders/kayıt CRUD API (`#12`, `#13`), kural vaka testleri (`#18`), AI servisi (P3-13), PR incelemeleri ve sürüm yönetimi |
-| **Tarık Kılıç** | `TedT002` | Analist | Paydaş/senaryolar (`#2`), FR/NFR/AC gereksinimleri (`#3`), akademik kurallar (`#5`), veri gereksinimleri & sentetik setler, AI tasarımı (`#17`), ER diyagramı (`#4`), Prisma şema/seed (`#11`), deterministik kural motoru (`#16`), danışman görünümü |
-| **Ayşe Yurtseven** | `ayseyurtseven` | Test / Kalite | Erken test kaydı (`#19`), kural kapsam testleri (`#26`), öneri geçmişi (P3-15), AI değerlendirme vaka seti (P3-17), izlenebilirlik matrisi ve erişim testleri (P3-19, P3-20) |
-| **Oğuzhan İnce** | `7Oguzhan7` | Dokümantasyon / Sunum | Masaüstü/mobil wireframe'ler ve ekran akışı (`#8`), Vue ana düzeni ve duyarlı menü (`#9`), Akademik Geçmiş ekranı + özet API (`#14`), Dönem Planı ekranı + plan kaydetme/okuma API (`#15`), AI Öneriler ekranı (`#33`), AI teknik akış belgesi (`#37`), final README & kullanıcı kılavuzu (`#42`), grup raporu/sunum/demo koordinasyonu (`#43`) |
+| **Tunahan Akargül** | `tunahan-akargul` | Lider | Proje iskeleti (PR #1), CI (`#10`), MVP/risk ve AI sağlayıcı planı (`#6`, `#7`), CRUD API (`#12`, `#13`), kural vaka testleri (`#18`), AI servisi (`#31`), öneri geçmişi (`#34`), giriş ve yetki (`#38`), AI çelişki ve güvenlik testleri (`#35`, `#41`), AI değerlendirmesi (`#36`), kabul testleri (`#40`), profil ekranı (PR #61), PWA (`#46`), PR incelemeleri |
+| **Tarık Kılıç** | `TedT002` | Analist | Paydaş/senaryolar (`#2`), gereksinimler (`#3`), akademik kurallar ve sentetik veri (`#4`), ER diyagramı (`#5`), AI tasarımı (`#17`), Prisma şema/seed (`#11`), kural motoru (`#16`), AI çıktı doğrulaması (`#32`), danışman görünümü (`#39`), PR incelemeleri |
+| **Ayşe Yurtseven** | `ayseyurtseven` | Test / Kalite | Erken test kaydı (`#19`, PR #25), kural kapsam testleri (PR #26), ders ve kayıt API'si (PR #30, açık; aynı kapsam PR #28 ile birleşti) |
+| **Oğuzhan İnce** | `7Oguzhan7` | Dokümantasyon / Sunum | Wireframe'ler (`#8`), ana düzen ve menü (`#9`), Akademik Geçmiş (`#14`) ve Dönem Planı (`#15`) ekranları, AI Öneriler ekranı (`#33`), AI akış belgesi (`#37`), README ve kullanıcı kılavuzu (`#42`), rapor/sunum/demo taslakları (`#43`) |
+
+`#13`, `#18`, `#19`, `#34`, `#35`, `#36`, `#40` ve `#41` Ayşe Yurtseven'e atanmıştı; `#18` ve `#19`'da iki üyenin de katkısı var, diğerlerinde birleşen veya açık çözüm Tunahan Akargül'ündür. Tablo GitHub kayıtlarına dayanır; her üye teslimden önce kendi satırını kontrol eder.

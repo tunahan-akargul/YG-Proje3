@@ -1,55 +1,64 @@
 # Canlı Demo Senaryosu ve Yedek Akış
 
 > **Görev:** P3-22 (#43) · **Sorumlu:** Oğuzhan İnce (Dokümantasyon/Sunum) + Tüm Ekip
-> **Risk Önlemi:** `R-01` (AI kesintisi), `R-10` (Demo ortamı hazırlığı) · **Hedef Süre:** ~8 dakika
+> **Risk Önlemi:** `R-01` (AI kesintisi), `R-10` (Demo ortamı hazırlığı) · **Hedef Süre:** ~9 dakika · **Adımların denendiği tarih:** 30.12.2026
 
 ---
 
-## 1. Demo Öncesi Hazırlık Kontrol Listesi (1 Gün Önce — `R-10`)
+## 1. Demo Öncesi Hazırlık (1 Gün Önce — `R-10`)
 
-- [ ] Temiz kurulum provası tamamlandı (`npm install`, `npm run db:up`, `npm run db:migrate`, `npm run db:seed`).
+- [ ] Temiz kurulum provası yapıldı ve süresi ölçüldü (hedef en fazla 15 dakika, `NFR-13`).
+- [ ] `server/.env` içinde `AI_PROVIDER=gemini`, demo için ayrı bir `AI_API_KEY` ve `PLANLAMA_DONEMI=2027-BAHAR` var. `AI_MODEL` boş.
+- [ ] `SEED_PAROLA` değeri sunumu yapan kişide var. Parola yansıtılan ekranda açılmadı.
 - [ ] `http://localhost:3000/api/health` → `{"status":"ok","database":"up"}` dönüyor.
-- [ ] `http://localhost:5173` açılıyor, konsolda hata yok.
-- [ ] Demo günü için ayrı Gemini API anahtarı `server/.env` dosyasına girildi (kota riski önlemi, `R-04`).
-- [ ] Yedek ekran kaydı hazır bulunduruluyor.
+- [ ] `ogr_cem` ve `ogr_ada` için 2027-BAHAR planı boş.
+- [ ] AI önerisi aynı gün bir kez denendi.
+- [ ] Yedek ekran kaydı hazır.
+
+> **Dikkat:** Dönem Planı ve AI Öneriler ekranları `PLANLAMA_DONEMI` ile açılır. **2027-BAHAR** görünmüyorsa bu ayarı kontrol edip uygulamayı yeniden başlatın.
 
 ---
 
-## 2. Ana Demo Akışı (Web + PostgreSQL + Kural Motoru + AI)
+## 2. Ana Demo Akışı
 
-### Bölüm A — Pano ve Akademik Geçmiş (~1.5 dk)
-1. **Pano (`/`):** Sistem durumunun (`API: çalışıyor`, `Veri tabanı: bağlı`) göründüğünü gösterin.
-2. **Akademik Geçmiş (`/akademik-gecmis`):**
-   - `ogr_bora` öğrencisini seçin → **GNO: 1.28**, **Tamamlanan AKTS: 41**, **Üst Sınır: 24 AKTS**.
-   - `2025-GUZ FIZ101 (FF)` kaydının *"Önceki deneme"* olarak işaretlendiğini, `2026-GUZ FIZ101 (DC)` notunun geçerli olduğunu vurgulayın (`FR-03.2`, `AC-18`).
-   - Tarayıcı penceresini `360 px` mobil genişliğine daraltıp kart görünümünü ve hamburger menüyü gösterin (`NFR-01`).
+Her bölüm farklı bir hesapla yapılır. Hesap değiştirmek için menüden **Çıkış yap**'a basıp yeniden giriş yapın.
 
-### Bölüm B — Dönem Planı ve Deterministik Kural Motoru (~2.5 dk)
-1. **Dönem Planı (`/donem-plani`):** Öğrenci `ogr_cem`, dönem `2027-BAHAR` seçin.
+### Bölüm A — Giriş ve Akademik Geçmiş (~1,5 dk) · `ogr_bora`
+1. Giriş yapın. Panoda **API: çalışıyor** ve **Veri tabanı: bağlı** yazdığını gösterin.
+2. **Akademik Geçmiş:** GNO **1.28**, tamamlanan AKTS **41**, üst sınır **24 AKTS**.
+3. 2025-GUZ `FIZ101 (FF)` satırındaki *"Önceki deneme"* notunu ve geçerli son notun **DC** olduğunu gösterin (`AC-18`).
+4. Listede yalnızca kendi kaydının bulunduğunu belirtin (`AC-12`). Pencereyi daraltıp mobil menüyü gösterin (`NFR-01`).
+
+### Bölüm B — Dönem Planı ve Kural Motoru (~2,5 dk) · `ogr_cem`
+1. **Dönem Planı**'nı açın; dönem **2027-BAHAR** olmalıdır.
 2. `BIL102`, `MAT102` ve `FIZ102` derslerini ekleyin.
-3. Kural motorunun **`ENGEL · KR-01 (FIZ102 — eksik ön koşul: FIZ101)`** uyarısını anında ürettiğini ve **Planı Kesinleştir** düğmesinin pasif olduğunu gösterin (`AC-02`).
-4. **Taslak Kaydet**'e tıklayın → Sayfayı yenileyin (`F5`) → Planın veri tabanından aynen geri yüklendiğini kanıtlayın (`AC-01`).
-5. `FIZ102` dersini çıkarın → `ENGEL` kalkınca **Planı Kesinleştir**'e tıklayın (`KESINLESTIRILDI`).
+3. **ENGEL · KR-01** uyarısını (*"FIZ102 için ön koşul eksik: FIZ101."*) ve pasif **Planı Kesinleştir** düğmesini gösterin (`AC-02`).
+4. **Taslak Kaydet**'e basın, sayfayı yenileyin. Üç ders geri gelir (`AC-01`).
+5. `FIZ102`'yi çıkarın. ENGEL kalkar; 12 AKTS için **UYARI · KR-03** kalır. Uyarının kesinleştirmeyi engellemediğini söyleyip **Planı Kesinleştir**'e basın.
 
-### Bölüm C — AI Öneri Zinciri ve Kural Koruması (~2.5 dk)
-1. **AI Öneriler (`/ai-oneriler`):** Öğrenci `ogr_ada`, dönem `2027-BAHAR` seçin.
-2. Sabit tavsiye etiketini vurgulayın (`AC-13`): *"AI tavsiyesidir — resmî akademik danışmanlık kararı yerine geçmez."*
-3. *"Hangi verilerim AI'a gönderiliyor?"* kutusunu açıp kimlik/not gönderilmediğini gösterin (`NFR-09`).
-4. **Yeni AI Önerisi Al** düğmesine basın:
-   - Her öneride **gerekçe**, **"Bu öneride kullanılan bilgiler"** (`NFR-06`), **belirsizlik düzeyi** ve `✅/⚠️/⛔` kural rozetini gösterin (`AC-04`).
-   - `⛔` kural ihlali olan öğenin seçilemediğini vurgulayın (`AC-05`).
-5. **Düzenle (Seçilenleri Ekle)** ile seçili dersleri dönem planına aktarın ve Dönem Planı sayfasında göründüğünü doğrulayın.
+### Bölüm C — AI Önerisi (~3 dk) · `ogr_ada`
+1. **Profil**'de öğrencinin hedefini ve ilgi alanlarını gösterin (`FR-01`). Sonra **AI Öneriler**'i açın; dönem **2027-BAHAR** olmalıdır. Sabit tavsiye etiketini gösterin (`AC-13`).
+2. *"Hangi verilerim AI'a gönderiliyor?"* kutusunu açın (`NFR-09`).
+3. **Yeni AI Önerisi Al**'a basın. Yanıt 15 saniyeye kadar sürebilir.
+4. Gerekçeyi, *"Bu öneride kullanılan bilgiler"* bölümünü, belirsizliği ve kural rozetlerini gösterin (`AC-04`).
+5. **Düzenle** ile seçili dersleri plana ekleyin.
+6. **Örnek Öneriyle Önizle**'ye basıp `⛔ Kural İhlali` olan BIL999'un seçilemediğini gösterin (`AC-05`). Bunun **hazır bir örnek** olduğunu söyleyin; gerçek model değerlendirmede kural dışı ders önermedi.
 
-### Bölüm D — Danışman Salt-Okunur Görünümü (~1 dk)
-1. **Danışman (`/danisman`):** `dan_aksoy` görünümünde yalnızca atanmış öğrencilerin listelendiğini ve düzenleme düğmesi olmadığını gösterin (`FR-10`, `AC-11`).
+Dersler her seferinde aynı olmayabilir; belirli bir dersi önceden söz vermeyin.
+
+### Bölüm D — Danışman Görünümü (~1 dk) · `dan_aksoy`
+1. **Danışman** ekranında yalnızca `ogr_ada`, `ogr_bora` ve `ogr_ece` listelenir (`AC-11`).
+2. `ogr_ada` için **İncele**'ye basın. Az önce eklenen planı ve AI öneri geçmişini gösterin; düzenleme düğmesi yoktur.
 
 ---
 
-## 3. AI Kesintisi / Kota Dolumu Yedek Demo Akışı (`AC-06`, `R-01`)
+## 3. AI Yanıt Vermezse (`AC-06`, `R-01`)
 
-Canlı demo sırasında internet koparsa, Gemini API yanıt vermezse veya kota (`429`) dolarsa panik yapmadan şu yedek akış uygulanır (hatta **planlı olarak** da gösterilmesi önerilir):
+Google'ın ücretsiz katmanı yoğun olabilir; 30.12.2026'da istekler sık sık yanıtsız kaldı. Uygulama yoğunlukta bir kez kendisi yeniden dener.
 
-1. `server/.env` içindeki `AI_PROVIDER=` boş bırakılır (veya ağ/kota hatası tetiklenir).
-2. **AI Öneriler** ekranında **Yeni AI Önerisi Al** tıklandığında uygulamanın çökmediği, teknik hata/stack trace basılmadığı ve anlaşılır Türkçe mesajla **Manuel Dönem Planına Git →** düğmesinin sunulduğu gösterilir (`AC-06`).
-3. **Örnek Öneriyle Önizle** düğmesi ile AI öneri kartları, `✅ / ⚠️ / ⛔` kural rozetleri ve Kabul/Düzenle/Ret akışı çevrimdışı olarak gösterilir.
-4. **Dönem Planı** ekranına geçilip ders ekleme, deterministik kural denetimi ve plan kaydının AI olmadan %100 çalıştığı kanıtlanır (`NFR-05`).
+1. Hata çıkarsa bunu gösterin: teknik ayrıntı yok, Türkçe mesaj ve **Manuel Dönem Planına Git →** düğmesi var.
+2. Bir kez daha deneyin. Yine olmazsa **Örnek Öneriyle Önizle** ile kartları gösterin ve bunun hazır örnek olduğunu söyleyin.
+3. **Dönem Planı**'na geçip ders ekleyin ve kaydedin. Planlama AI olmadan çalışır (`NFR-05`).
+4. İnternet tümüyle yoksa yedek ekran kaydını kullanın.
+
+Kesintiyi bilerek göstermek için `server/.env` içinde `AI_PROVIDER=` boş bırakılır ve **uygulama yeniden başlatılır**. `OTURUM_ANAHTARI` boşsa yeniden giriş gerekir.
