@@ -51,7 +51,7 @@ describe('giriş ve rol bazlı menü (#38)', () => {
     expect(sayfa.find('nav').exists()).toBe(false)
     await girisYap()
     expect(router.currentRoute.value.path).toBe('/donem-plani')
-    expect(menu()).toEqual(['/', '/akademik-gecmis', '/donem-plani', '/ai-oneriler'])
+    expect(menu()).toEqual(['/', '/profil', '/akademik-gecmis', '/donem-plani', '/ai-oneriler'])
   })
 
   it('danışman yalnızca kendi menüsünü görür ve öğrenci sayfası açamaz', async () => {

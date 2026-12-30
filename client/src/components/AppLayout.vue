@@ -11,6 +11,7 @@ interface NavItem {
 
 const tumSayfalar: NavItem[] = [
   { to: '/', label: 'Pano', shortDesc: 'Genel özet' },
+  { to: '/profil', label: 'Profil', shortDesc: 'Hedef ve ilgi alanları' },
   { to: '/akademik-gecmis', label: 'Akademik Geçmiş', shortDesc: 'Dersler ve AKTS' },
   { to: '/donem-plani', label: 'Dönem Planı', shortDesc: 'Ders seçimi ve kurallar' },
   { to: '/ai-oneriler', label: 'AI Öneriler', shortDesc: 'Tavsiye niteliğinde' },
@@ -162,6 +163,7 @@ watch(
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
+  min-height: 44px; /* dokunma hedefi (NFR-01) */
   text-decoration: none;
   color: var(--text-primary);
 }

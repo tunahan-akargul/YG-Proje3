@@ -30,7 +30,10 @@ const CAKISMA = 'Bu yıl ve tipte ya da bu sırada bir dönem zaten var.'
 // GET /api/donemler — kronolojik sırayla
 donemlerRouter.get('/', async (_req, res) => {
   try {
-    res.json(await prisma.donem.findMany({ select: donemAlanlari, orderBy: { sira: 'asc' } }))
+    const donemler = await prisma.donem.findMany({ select: donemAlanlari, orderBy: { sira: 'asc' } })
+    // Ekranlar bu dönemle açılır. Ayar boşsa hiçbir dönem işaretlenmez.
+    const planlamaDonemi = process.env['PLANLAMA_DONEMI']
+    res.json(donemler.map((d) => ({ ...d, planlama: d.kod === planlamaDonemi })))
   } catch (err) {
     sunucuHatasi(res, err)
   }

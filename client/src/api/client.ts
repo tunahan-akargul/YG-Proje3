@@ -1,3 +1,5 @@
+import { istekAt } from '@/stores/baglanti'
+
 // Backend'e yapılan tüm istekler bu yardımcı üzerinden geçer.
 export class ApiError extends Error {
   status: number
@@ -32,7 +34,7 @@ async function parseJsonSafe(res: Response): Promise<unknown> {
 }
 
 export async function apiGet<T>(path: string): Promise<T> {
-  const res = await fetch(`/api${path}`)
+  const res = await istekAt(`/api${path}`)
   if (!res.ok) {
     oturumuDenetle(path, res.status)
     const body = await parseJsonSafe(res)
@@ -50,7 +52,7 @@ export async function apiSend<T>(
   method: 'POST' | 'PUT' | 'PATCH' | 'DELETE',
   payload?: unknown,
 ): Promise<T> {
-  const res = await fetch(`/api${path}`, {
+  const res = await istekAt(`/api${path}`, {
     method,
     headers: payload !== undefined ? { 'Content-Type': 'application/json' } : undefined,
     body: payload !== undefined ? JSON.stringify(payload) : undefined,
@@ -88,6 +90,8 @@ export interface DonemOzeti {
   yil: number
   tip: 'GUZ' | 'BAHAR'
   sira: number
+  /** Planlaması yapılan dönem (sunucudaki PLANLAMA_DONEMI). */
+  planlama?: boolean
 }
 
 export interface GecmisDersi {

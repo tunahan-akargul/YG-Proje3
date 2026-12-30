@@ -22,7 +22,7 @@ export interface AiSaglayici {
 }
 
 const GEMINI_UCU = 'https://generativelanguage.googleapis.com/v1beta/interactions'
-const GEMINI_VARSAYILAN_MODEL = 'gemini-helium'
+const GEMINI_VARSAYILAN_MODEL = 'gemini-3.5-flash-lite'
 
 interface GeminiYaniti {
   model?: string
@@ -37,7 +37,7 @@ async function hatayaCevir(res: Response): Promise<AiHatasi> {
   if (res.status === 400 && /API[ _]key/i.test(await res.text().catch(() => ''))) {
     return new AiHatasi('YETKI')
   }
-  return new AiHatasi('AG_HATASI')
+  return new AiHatasi('AG_HATASI', res.status === 503)
 }
 
 export function geminiSaglayici(anahtar: string, model: string): AiSaglayici {
