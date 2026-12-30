@@ -6,7 +6,7 @@
 ## 1. Kod ve belgeler
 
 - [ ] Her açık PR'ı en az bir ekip üyesi GitHub'da onayladı.
-- [ ] #55, #56, #57 ve #58 birleşti; ardından #59 ve #53 birleşti.
+- [ ] #55, #56, #57, #58 ve #61 birleşti; ardından #59, #53 ve #60 birleşti.
 - [ ] PR #30 için karar verildi (aynı kapsam #28 ile birleşti, PR çakışmalı).
 - [ ] AI yanıtlarının ilgililik ve açıklanabilirlik puanları girildi (`docs/test/ai-degerlendirme.md` §5).
 - [ ] Puan ortalamaları rapora ve slaytlara işlendi; AC-04 sonucu güncellendi.
@@ -18,7 +18,7 @@
 
 - [ ] Proje boş bir klasöre indirildi ve yalnızca README izlenerek kuruldu.
 - [ ] Süre ölçüldü: ____ dakika (hedef en fazla 15).
-- [ ] `ogr_ada` ve `dan_aksoy` ile giriş yapıldı.
+- [ ] `ogr_ada` ve `dan_aksoy` ile giriş yapıldı; Dönem Planı 2027-BAHAR ile açıldı.
 
 ## 3. Sürüm
 
