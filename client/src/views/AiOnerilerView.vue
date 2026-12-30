@@ -12,6 +12,7 @@ import {
   type DonemPlaniDto,
   type OgrenciOzeti,
 } from '@/api/client'
+import { cevrimdisi } from '@/stores/baglanti'
 
 const SABIT_TAVSIYE_ETIKETI =
   'AI tavsiyesidir — resmî akademik danışmanlık kararı yerine geçmez.'
@@ -406,7 +407,9 @@ onMounted(async () => {
         <button
           type="button"
           class="btn btn-primary"
-          :disabled="yukleniyor || seciliOgrenciId === null || !seciliDonemKodu"
+          :disabled="
+            cevrimdisi || yukleniyor || seciliOgrenciId === null || !seciliDonemKodu
+          "
           @click="yeniOneriAl"
         >
           {{ yukleniyor ? 'AI önerisi hazırlanıyor…' : 'Yeni AI Önerisi Al' }}
@@ -561,7 +564,7 @@ onMounted(async () => {
         <button
           type="button"
           class="btn btn-primary"
-          :disabled="kararKaydediliyor || kararVerildiMi || !tumunuKabulEdilebilir"
+          :disabled="cevrimdisi || kararKaydediliyor || kararVerildiMi || !tumunuKabulEdilebilir"
           @click="kararUygula('KABUL')"
         >
           ✓ Tümüyle Kabul Et
@@ -570,7 +573,7 @@ onMounted(async () => {
         <button
           type="button"
           class="btn btn-secondary"
-          :disabled="kararKaydediliyor || kararVerildiMi || seciliKodlar.length === 0"
+          :disabled="cevrimdisi || kararKaydediliyor || kararVerildiMi || seciliKodlar.length === 0"
           @click="kararUygula('DUZENLENDI')"
         >
           ✎ Düzenle (Seçilen {{ seciliKodlar.length }} Dersi Ekle)
@@ -579,7 +582,7 @@ onMounted(async () => {
         <button
           type="button"
           class="btn btn-danger"
-          :disabled="kararKaydediliyor || kararVerildiMi"
+          :disabled="cevrimdisi || kararKaydediliyor || kararVerildiMi"
           @click="kararUygula('RET')"
         >
           ✕ Tümüyle Reddet

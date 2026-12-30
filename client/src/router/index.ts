@@ -5,6 +5,8 @@ import DonemPlaniView from '@/views/DonemPlaniView.vue'
 import AiOnerilerView from '@/views/AiOnerilerView.vue'
 import DanismanView from '@/views/DanismanView.vue'
 import GirisView from '@/views/GirisView.vue'
+import CevrimdisiView from '@/views/CevrimdisiView.vue'
+import { cevrimdisi } from '@/stores/baglanti'
 import { kullanici, oturumuYukle, rolUygunMu, type Rol } from '@/stores/oturum'
 
 declare module 'vue-router' {
@@ -20,6 +22,12 @@ const ogrenci = { roller: ['OGRENCI' as const] }
 
 export const routes: RouteRecordRaw[] = [
   { path: '/giris', name: 'giris', component: GirisView, meta: { herkeseAcik: true } },
+  {
+    path: '/cevrimdisi',
+    name: 'cevrimdisi',
+    component: CevrimdisiView,
+    meta: { herkeseAcik: true },
+  },
   { path: '/', name: 'pano', component: HomeView },
   {
     path: '/akademik-gecmis',
@@ -35,7 +43,10 @@ export const routes: RouteRecordRaw[] = [
 // Yalnızca kullanım kolaylığı içindir; asıl erişim denetimi sunucudadır (FR-11).
 export function korumaEkle(router: Router): void {
   router.beforeEach(async (to) => {
+    if (to.name === 'cevrimdisi') return true
     await oturumuYukle()
+    // Sayfalar verisini sunucudan alır; bağlantı yokken yalnızca son plan gösterilebilir.
+    if (cevrimdisi.value) return { name: 'cevrimdisi', query: { sonra: to.fullPath } }
     if (to.meta.herkeseAcik) return kullanici.value ? { name: 'pano' } : true
     if (!kullanici.value) return { name: 'giris', query: { sonra: to.fullPath } }
     return rolUygunMu(to.meta.roller) ? true : { name: 'pano' }

@@ -8,6 +8,7 @@
 
 ## Özellikler
 
+- **Kurulabilir Uygulama (PWA):** Tarayıcıdan yüklenebilir; bağlantı yokken son yüklenen dönem planı salt-okunur açılır ([ayrıntı](docs/pwa.md)).
 - **Öğrenci Panosu ve Duyarlı Arayüz (`NFR-01`):** Masaüstü (`1440px`), tablet (`768px`) ve mobil (`360px`) uyumlu ana düzen, yan/hamburger menü ve erişilebilir formlar.
 - **Akademik Geçmiş (`FR-03`):** Dönem dönem tamamlanan/kalınan dersler, tekrar alınan derslerde **son not geçerli** kuralı (`H-01`), otomatik hesaplanan GNO, tamamlanan AKTS, dönem AKTS üst sınırı ve ayrı bölümde planlanan dersler.
 - **Dönem Planı ve Manuel Planlama (`FR-04`, `NFR-05`):** Ders kataloğundan arama/filtreleme, ders ekleme/çıkarma, taslak kaydetme (`TASLAK`) ve kesinleştirme (`KESINLESTIRILDI`). Sayfa yenilendiğinde plan veri tabanından geri yüklenir (`AC-01`). **AI servisi kapalıyken de eksiksiz çalışır.**
