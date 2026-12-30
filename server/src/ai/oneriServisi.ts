@@ -1,11 +1,15 @@
+import { setTimeout as bekle } from 'node:timers/promises'
 import { aiYanitiniDogrula, type DogrulamaBaglami, type DogrulanmisOneri } from './dogrulama.js'
 import type { AiGirdisi } from './girdi.js'
 import { AiHatasi } from './hatalar.js'
 import { ciktiSemasi, kullaniciMesaji, PROMPT_SURUMU, SISTEM_MESAJI } from './prompt.js'
-import type { AiSaglayici } from './saglayici.js'
+import type { AiIstegi, AiSaglayici, AiYaniti } from './saglayici.js'
 
 export const ZAMAN_ASIMI_MS = 15_000
-const EN_FAZLA_DENEME = 2 // D-1: şemaya uymayan yanıtta bir kez yeniden denenir
+// Şemaya uymayan yanıtta (D-1) veya sağlayıcı yoğunken (HTTP 503) yeniden denenir.
+// Sınır ikisi için ortaktır: bir öneri en fazla iki istek harcar.
+const EN_FAZLA_DENEME = 2
+const YOGUNLUK_BEKLEME_MS = 1_000
 
 export interface UretilenOneri extends DogrulanmisOneri {
   model_adi: string
@@ -30,6 +34,22 @@ export function adaysizSonuc(model: string, baglam: DogrulamaBaglami): UretilenO
   return { ...sonuc.oneri, model_adi: model, model_surumu: model, prompt_surumu: PROMPT_SURUMU }
 }
 
+/** Sağlayıcı yoğunsa ve deneme hakkı varsa kısa süre bekleyip null döner; diğer hatalar fırlatılır. */
+async function dene(
+  saglayici: AiSaglayici,
+  istek: AiIstegi,
+  sonDeneme: boolean,
+): Promise<AiYaniti | null> {
+  try {
+    return await saglayici.uret(istek)
+  } catch (err) {
+    if (sonDeneme || !(err instanceof AiHatasi && err.yogunluk)) throw err
+    await bekle(YOGUNLUK_BEKLEME_MS)
+    if (istek.sinyal.aborted) throw new AiHatasi('ZAMAN_ASIMI')
+    return null
+  }
+}
+
 /**
  * AI'ı çağırır ve yanıtı şema + kural motoruyla doğrular.
  * Başarısızlıkta AiHatasi fırlatır; doğrulanmamış AI metni hiçbir yoldan dışarı çıkmaz.
@@ -47,12 +67,17 @@ export async function oneriUret(
   const baslangic = Date.now()
 
   for (let deneme = 1; deneme <= EN_FAZLA_DENEME; deneme++) {
-    const yanit = await saglayici.uret({
-      sistem: SISTEM_MESAJI,
-      kullanici: kullaniciMesaji(girdi),
-      cikti_semasi: ciktiSemasi(adayKodlari),
-      sinyal,
-    })
+    const yanit = await dene(
+      saglayici,
+      {
+        sistem: SISTEM_MESAJI,
+        kullanici: kullaniciMesaji(girdi),
+        cikti_semasi: ciktiSemasi(adayKodlari),
+        sinyal,
+      },
+      deneme === EN_FAZLA_DENEME,
+    )
+    if (!yanit) continue
     const sonuc = aiYanitiniDogrula(yanit.metin, baglam)
     // Günlükte hedef metni, istek gövdesi ve yanıt yer almaz (ai-tasarimi.md §9).
     console.info(

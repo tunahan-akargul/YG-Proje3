@@ -40,10 +40,13 @@ export const saglayiciHatasiMi = (kod: AiHataKodu): kod is SaglayiciHataKodu =>
 
 export class AiHatasi extends Error {
   readonly kod: AiHataKodu
+  /** Sağlayıcı "şu an yoğun" dediyse true; istek kısa süre sonra yeniden denenebilir. */
+  readonly yogunluk: boolean
 
-  constructor(kod: AiHataKodu) {
+  constructor(kod: AiHataKodu, yogunluk = false) {
     super(kod)
     this.name = 'AiHatasi'
     this.kod = kod
+    this.yogunluk = yogunluk
   }
 }

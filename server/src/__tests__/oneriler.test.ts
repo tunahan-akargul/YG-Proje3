@@ -80,7 +80,7 @@ const ornekCikti = oku('sema/ornek_ai_cikti.json')
 const geminiYaniti = (cikti: unknown) =>
   Response.json({
     id: 'int_1',
-    model: 'gemini-helium-001',
+    model: 'gemini-3.5-flash-lite-001',
     status: 'completed',
     steps: [
       { type: 'user_input', content: [{ type: 'text', text: 'girdi' }] },
@@ -139,8 +139,8 @@ describe('POST /api/oneriler — başarılı akış', () => {
     expect(res.status).toBe(200)
     expect(res.body).toMatchObject({
       durum: 'BEKLIYOR',
-      model_adi: 'gemini-helium',
-      model_surumu: 'gemini-helium-001',
+      model_adi: 'gemini-3.5-flash-lite',
+      model_surumu: 'gemini-3.5-flash-lite-001',
       prompt_surumu: 'prompt_v1',
       donem_kodu: '2027-BAHAR',
     })
@@ -255,6 +255,29 @@ describe('POST /api/oneriler — güvenli hata akışı (AC-06, AC-14)', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
+  it('sağlayıcı yoğunsa (503) bir kez yeniden dener', async () => {
+    fetchMock.mockImplementationOnce(async () => new Response('{}', { status: 503 }))
+    expect((await iste()).status).toBe(200)
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it.each([
+    ['iki kez yoğunsa', 503, 'AG_HATASI'],
+    ['yoğunluktan sonra yanıt şema dışıysa', 200, 'SEMA'],
+  ])('%s ikiden fazla istek göndermez', async (_ad, ikinci, kod) => {
+    fetchMock.mockImplementation(async () => new Response('{}', { status: ikinci }))
+    fetchMock.mockImplementationOnce(async () => new Response('{}', { status: 503 }))
+    expect((await iste()).body.hata_kodu).toBe(kod)
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+  })
+
+  it('beklerken süre dolarsa yeniden istek göndermez', async () => {
+    vi.spyOn(AbortSignal, 'timeout').mockReturnValue(AbortSignal.abort())
+    fetchMock.mockImplementation(async () => new Response('{}', { status: 503 }))
+    expect((await iste()).body.hata_kodu).toBe('ZAMAN_ASIMI')
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
   it('geçersiz gövde 400, bilinmeyen dönem 400, olmayan öğrenci 404', async () => {
     expect((await iste({ ogrenci_id: 'x' })).status).toBe(400)
     expect((await iste({ ogrenci_id: 1, donem_kodu: '2099-GUZ' })).status).toBe(400)
@@ -330,8 +353,8 @@ describe('öneri kaydı (FR-08)', () => {
       ogrenci_id: 1,
       plan_id: 5,
       durum: 'BEKLIYOR',
-      model_adi: 'gemini-helium',
-      model_surumu: 'gemini-helium-001',
+      model_adi: 'gemini-3.5-flash-lite',
+      model_surumu: 'gemini-3.5-flash-lite-001',
       prompt_surumu: 'prompt_v1',
     })
     expect(Object.keys(data.girdi_ozeti)).toEqual(['hedef', 'aday_kodlar', 'max_akts'])
