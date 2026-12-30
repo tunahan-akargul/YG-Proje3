@@ -127,7 +127,7 @@ watch(
         </p>
         <p class="disclaimer-note">
           AI önerileri yalnızca <strong>tavsiye</strong> niteliğindedir; ön koşul ve AKTS kuralları
-          deterministik kural motoruyla denetlenir.
+          ayrıca denetlenir.
         </p>
       </div>
     </aside>
@@ -338,6 +338,10 @@ watch(
 .content-inner {
   max-width: 1120px;
   margin: 0 auto;
+}
+
+.sidebar {
+  overflow-y: auto;
 }
 
 @media (min-width: 1024px) {

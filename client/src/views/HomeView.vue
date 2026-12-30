@@ -1,13 +1,25 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import { apiGet, type HealthResponse } from '@/api/client'
-import { rolUygunMu } from '@/stores/oturum'
+import { apiGet, type AkademikGecmisYaniti, type HealthResponse } from '@/api/client'
+import { donemAdi } from '@/lib/metin'
+import { kullanici, rolUygunMu } from '@/stores/oturum'
 
 const health = ref<HealthResponse | null>(null)
 const error = ref<string | null>(null)
+const gecmis = ref<AkademikGecmisYaniti | null>(null)
+const sonPlan = computed(() => gecmis.value?.planlanan_donemler[0] ?? null)
+
+async function ozetiYukle() {
+  const id = kullanici.value?.ogrenci_id
+  if (!id) return
+  // Özet yüklenemezse pano kısayollarla çalışmaya devam eder; ayrıntılı hata ilgili ekrandadır.
+  const yanit = await apiGet<AkademikGecmisYaniti>(`/ogrenciler/${id}/gecmis`).catch(() => null)
+  if (yanit?.ozet) gecmis.value = yanit
+}
 
 onMounted(async () => {
+  void ozetiYukle()
   try {
     health.value = await apiGet<HealthResponse>('/health')
   } catch (e) {
@@ -22,23 +34,63 @@ onMounted(async () => {
       <div>
         <h1 class="page-title">Akademik Danışmanlık ve Ders Planlama</h1>
         <p class="page-subtitle">
-          Ders geçmişinizi inceleyin, dönem planınızı oluşturun ve kural motoruyla doğrulayın.
+          {{
+            rolUygunMu(['OGRENCI'])
+              ? 'Geçmişinizi inceleyin, dönem planınızı hazırlayın ve kurallara uygunluğunu görün.'
+              : 'Size atanmış öğrencilerin geçmişini ve planlarını inceleyin.'
+          }}
         </p>
       </div>
     </div>
 
+    <template v-if="gecmis">
+      <div class="card hedef-karti">
+        <div>
+          <h2>Hedefiniz</h2>
+          <p>{{ gecmis.ogrenci.hedef }}</p>
+        </div>
+        <RouterLink to="/profil" class="btn btn-secondary">Profili düzenle</RouterLink>
+      </div>
+
+      <dl class="ozet-grid">
+        <div class="card">
+          <dt>GNO</dt>
+          <dd>{{ gecmis.ozet.gno?.toFixed(2) ?? '—' }}</dd>
+        </div>
+        <div class="card">
+          <dt>Tamamlanan AKTS</dt>
+          <dd>{{ gecmis.ozet.tamamlanan_akts }}</dd>
+        </div>
+        <div class="card">
+          <dt>Dönem AKTS sınırı</dt>
+          <dd>{{ gecmis.ozet.max_akts }}</dd>
+        </div>
+        <div class="card">
+          <dt>{{ sonPlan ? `${donemAdi(sonPlan.donem_kodu)} planı` : 'Dönem planı' }}</dt>
+          <dd v-if="sonPlan">
+            {{ sonPlan.toplam_akts }} AKTS
+            <span
+              class="badge"
+              :class="sonPlan.durum === 'KESINLESTIRILDI' ? 'badge-success' : 'badge-warn'"
+            >
+              {{ sonPlan.durum === 'KESINLESTIRILDI' ? 'Kesinleşti' : 'Taslak' }}
+            </span>
+          </dd>
+          <dd v-else class="bos">Henüz yok</dd>
+        </div>
+      </dl>
+    </template>
+
     <div class="quick-grid">
       <RouterLink v-if="rolUygunMu(['OGRENCI'])" to="/akademik-gecmis" class="card quick-card">
         <h2>Akademik Geçmiş</h2>
-        <p>Tamamlanan, kalınan ve planlanan dersleri toplam AKTS ve GNO ile görüntüleyin.</p>
-        <span class="quick-link">Ekrana git →</span>
+        <p>Aldığınız dersleri, notlarınızı ve AKTS toplamınızı dönem dönem görün.</p>
+        <span class="quick-link">Geçmişi aç →</span>
       </RouterLink>
 
       <RouterLink v-if="rolUygunMu(['OGRENCI'])" to="/donem-plani" class="card quick-card">
         <h2>Dönem Planı</h2>
-        <p>
-          Dönem seçin, ders ekleyin/çıkarın, deterministik kural uyarılarını görün ve kaydedin.
-        </p>
+        <p>Ders ekleyip çıkarın; ön koşul, AKTS ve saat çakışması uyarılarını anında görün.</p>
         <span class="quick-link">Planı düzenle →</span>
       </RouterLink>
 
@@ -57,14 +109,13 @@ onMounted(async () => {
       </RouterLink>
     </div>
 
-    <div class="card status-card">
-      <h2>Sistem Durumu</h2>
-      <ul class="status-list">
-        <li>API: {{ error ? 'ulaşılamıyor' : health ? 'çalışıyor' : 'kontrol ediliyor…' }}</li>
-        <li v-if="health">Veri tabanı: {{ health.database === 'up' ? 'bağlı' : 'bağlı değil' }}</li>
-      </ul>
-      <p v-if="error" class="error">{{ error }}</p>
-    </div>
+    <p class="durum-satiri" :class="{ hatali: error || health?.database === 'down' }">
+      <span>API: {{ error ? 'ulaşılamıyor' : health ? 'çalışıyor' : 'kontrol ediliyor…' }}</span>
+      <span v-if="health">
+        Veri tabanı: {{ health.database === 'up' ? 'bağlı' : 'bağlı değil' }}
+      </span>
+      <span v-if="error">{{ error }}</span>
+    </p>
   </section>
 </template>
 
@@ -73,6 +124,59 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.hedef-karti {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.hedef-karti > div {
+  flex: 1 1 260px;
+}
+
+.hedef-karti p {
+  margin: 0.25rem 0 0;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.ozet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+dt {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  margin: 0.25rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+dd.bos {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 
 .quick-grid {
@@ -85,49 +189,38 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  max-width: 560px;
   text-decoration: none;
-  transition:
-    border-color 0.15s ease,
-    transform 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
 .quick-card:hover {
   border-color: var(--brand-accent);
-  transform: translateY(-2px);
-}
-
-.quick-card h2 {
-  margin: 0;
-  font-size: 1.05rem;
-  color: var(--text-primary);
 }
 
 .quick-card p {
-  margin: 0;
-  font-size: 0.88rem;
-  color: var(--text-secondary);
   flex: 1;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
 }
 
 .quick-link {
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--brand-accent);
 }
 
-.status-card h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1rem;
-}
-
-.status-list {
+.durum-satiri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
   margin: 0;
-  padding-left: 1.25rem;
+  font-size: 0.82rem;
   color: var(--text-secondary);
 }
 
-.error {
-  margin: 0.75rem 0 0;
+.durum-satiri.hatali {
   color: var(--danger-text);
 }
 </style>

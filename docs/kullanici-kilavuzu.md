@@ -25,7 +25,7 @@ Uygulamayı yerel ortamda başlattıktan sonra (`npm run dev`) tarayıcıda `htt
 2. Hedef ve ilgi alanları sonraki AI önerilerinde kullanılır. Gerçek adınızı veya kişisel bilgi yazmayın.
 
 ### Adım 1 — Akademik Geçmişi İnceleme (`/akademik-gecmis`)
-1. Üstteki **Öğrenci Seçin** menüsünden örnek bir öğrenci seçin (ör. `ogr_bora`).
+1. Menüden **Akademik Geçmiş** ekranını açın; giriş yaptığınız öğrencinin kayıtları gelir (ör. `ogr_bora`).
 2. Özet kartlarda **GNO (`1.28`)**, **Tamamlanan AKTS (`41`)**, **Dönem AKTS Üst Sınırı (`24 AKTS`)** ve **Planlanan AKTS** değerlerini görün.
 3. **Tümü / Geçilenler / Kalanlar** filtreleriyle dersleri süzün.
 4. Tekrar alınan derslerde (ör. `FIZ101`: `2025-GUZ FF` → `2026-GUZ DC`) **son notun geçerli** kabul edildiğini ve eski denemenin *"Önceki deneme"* olarak işaretlendiğini doğrulayın.
@@ -36,9 +36,9 @@ Uygulamayı yerel ortamda başlattıktan sonra (`npm run dev`) tarayıcıda `htt
 ### Adım 2 — Manuel Dönem Planı Oluşturma ve Kural Denetimi (`/donem-plani`)
 > Bu ekran **AI servisi kapalıyken de** tüm özellikleriyle çalışır (`NFR-05`).
 
-1. **Öğrenci** (`ogr_cem`) seçin. Ekran planlama dönemiyle (`2027-BAHAR`, `server/.env` içindeki `PLANLAMA_DONEMI`) açılır.
+1. `ogr_cem` ile giriş yapın. Ekran planlama dönemiyle (**2027 Bahar**; `server/.env` içindeki `PLANLAMA_DONEMI`) açılır.
 2. Sol sütundaki **Ders Kataloğu**'ndan arama yapın ve `+ Ekle` düğmesiyle ders ekleyin (ör. `BIL102`, `MAT102`, `FIZ102`).
-3. Sağ sütundaki **Kural Motoru Denetimi** alanında anlık uyarıları izleyin:
+3. Sağ sütundaki **Kural Denetimi** alanında (telefonda alttaki **Planı gör** düğmesiyle açılır) anlık uyarıları izleyin:
    - `FIZ101` dersinden kaldığı için `FIZ102` seçildiğinde **`ENGEL · KR-01`** uyarısı çıkar (`AC-02`).
    - Toplam AKTS üst sınırı aşıldığında **`ENGEL · KR-02`** uyarısı çıkar (`AC-03`).
 4. **Taslak Kaydet** düğmesine tıklayın — `ENGEL` olsa bile taslak kaydedilir. Sayfayı yenilediğinizde (`F5`) plan veri tabanından birebir geri yüklenir (`AC-01`).

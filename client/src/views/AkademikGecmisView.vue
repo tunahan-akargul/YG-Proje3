@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { apiGet, type AkademikGecmisYaniti, type OgrenciOzeti } from '@/api/client'
+import { donemAdi } from '@/lib/metin'
 
 type DurumFiltresi = 'TUMU' | 'GECTI' | 'KALDI'
 
@@ -70,7 +71,7 @@ onMounted(async () => {
         </p>
       </div>
 
-      <div v-if="ogrenciler.length > 0" class="form-field student-picker">
+      <div v-if="ogrenciler.length > 1" class="form-field student-picker">
         <label for="gecmis-ogrenci-sec">Öğrenci Seçin</label>
         <select
           id="gecmis-ogrenci-sec"
@@ -166,7 +167,7 @@ onMounted(async () => {
         class="card term-card"
       >
         <header class="term-header">
-          <h2>{{ donem.donem_kodu }}</h2>
+          <h2>{{ donemAdi(donem.donem_kodu) }}</h2>
           <span class="badge badge-info">Toplam {{ donem.toplam_akts }} AKTS</span>
         </header>
 
@@ -174,11 +175,11 @@ onMounted(async () => {
           <table>
             <thead>
               <tr>
-                <th>Kod</th>
+                <th class="col-kod">Kod</th>
                 <th>Ders Adı</th>
-                <th>AKTS</th>
-                <th>Harf Notu</th>
-                <th>Durum</th>
+                <th class="col-dar">AKTS</th>
+                <th class="col-dar">Harf Notu</th>
+                <th class="col-durum">Durum</th>
               </tr>
             </thead>
             <tbody>
@@ -260,7 +261,7 @@ onMounted(async () => {
             class="planned-item"
           >
             <div class="planned-item-header">
-              <strong>{{ plan.donem_kodu }}</strong>
+              <strong>{{ donemAdi(plan.donem_kodu) }}</strong>
               <div class="planned-badges">
                 <span
                   class="badge"
@@ -297,7 +298,7 @@ onMounted(async () => {
 
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 0.9rem;
 }
 
@@ -367,8 +368,10 @@ onMounted(async () => {
   display: none;
 }
 
+/* Sabit sütunlar: her dönemin tablosu aynı hizada durur. */
 table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
 }
 
@@ -385,6 +388,18 @@ th {
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--text-muted);
+}
+
+.col-kod {
+  width: 6.5rem;
+}
+
+.col-dar {
+  width: 6.5rem;
+}
+
+.col-durum {
+  width: 8rem;
 }
 
 .code-cell,

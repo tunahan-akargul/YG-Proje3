@@ -10,6 +10,7 @@ import {
   type KontrolSonucu,
   type OgrenciOzeti,
 } from '@/api/client'
+import { donemAdi, saatMetni } from '@/lib/metin'
 import { cevrimdisi } from '@/stores/baglanti'
 import { sonPlaniSakla } from '@/stores/sonPlan'
 
@@ -20,6 +21,7 @@ interface PlanGetYaniti {
 
 const ogrenciler = ref<OgrenciOzeti[]>([])
 const donemler = ref<DonemOzeti[]>([])
+const planPaneli = ref<HTMLElement | null>(null)
 const katalog = ref<KatalogDersiDto[]>([])
 
 const seciliOgrenciId = ref<number | null>(null)
@@ -100,7 +102,7 @@ function cevrimdisiKopyala(plan: DonemPlaniDto) {
         kod,
         ad: ders?.ad ?? '',
         akts: ders?.akts ?? 0,
-        saatler: (ders?.ders_saatleri ?? []).map((s) => `${s.gun} ${s.baslangic}-${s.bitis}`),
+        saatler: (ders?.ders_saatleri ?? []).map(saatMetni),
       }
     }),
     ihlaller: plan.kontrol.ihlaller.map(({ seviye, mesaj }) => ({ seviye, mesaj })),
@@ -222,12 +224,12 @@ onMounted(async () => {
       <div>
         <h1 class="page-title">Dönem Planı</h1>
         <p class="page-subtitle">
-          Ders seçin, kural motoru uyarılarını anlık görün ve planınızı kaydedin.
+          Ders seçin, kural uyarılarını anında görün ve planınızı kaydedin. AI servisi gerekmez.
         </p>
       </div>
 
       <div class="selectors">
-        <div v-if="ogrenciler.length > 0" class="form-field">
+        <div v-if="ogrenciler.length > 1" class="form-field">
           <label for="plan-ogrenci-sec">Öğrenci</label>
           <select id="plan-ogrenci-sec" v-model.number="seciliOgrenciId" class="form-control">
             <option v-for="o in ogrenciler" :key="o.id" :value="o.id">
@@ -240,16 +242,11 @@ onMounted(async () => {
           <label for="plan-donem-sec">Dönem</label>
           <select id="plan-donem-sec" v-model="seciliDonemKodu" class="form-control">
             <option v-for="d in donemler" :key="d.id" :value="d.kod">
-              {{ d.kod }}
+              {{ donemAdi(d.kod) }}
             </option>
           </select>
         </div>
       </div>
-    </div>
-
-    <div class="alert alert-success">
-      Manuel planlama modu aktiftir: AI servisi olmadan da ders seçimi, deterministik kural
-      denetimi ve plan kaydı eksiksiz çalışır.
     </div>
 
     <div v-if="hata" class="alert alert-danger" role="alert">{{ hata }}</div>
@@ -299,12 +296,7 @@ onMounted(async () => {
                 Ön koşul: {{ ders.onkosullar.join(', ') }}
               </div>
               <div v-if="ders.ders_saatleri.length > 0" class="catalog-sub">
-                Saat:
-                {{
-                  ders.ders_saatleri
-                    .map((s) => `${s.gun} ${s.baslangic}-${s.bitis}`)
-                    .join(', ')
-                }}
+                Saat: {{ ders.ders_saatleri.map(saatMetni).join(', ') }}
               </div>
             </div>
 
@@ -329,7 +321,7 @@ onMounted(async () => {
       </section>
 
       <!-- Sağ sütun: Seçilen Plan ve Kural Uyarıları -->
-      <section class="card selected-panel" aria-labelledby="planim-baslik">
+      <section ref="planPaneli" class="card selected-panel" aria-labelledby="planim-baslik">
         <div class="panel-header">
           <h2 id="planim-baslik">Seçilen Plan</h2>
           <div class="status-badges">
@@ -363,7 +355,7 @@ onMounted(async () => {
 
         <div v-if="yukleniyor" class="muted">Plan yükleniyor…</div>
         <div v-else-if="seciliDersDetaylari.length === 0" class="muted">
-          Henüz ders seçilmedi. Soldaki katalogdan ders ekleyebilirsiniz.
+          Henüz ders seçilmedi. Katalogdan ders ekleyebilirsiniz.
         </div>
 
         <ul v-else class="selected-list">
@@ -385,13 +377,13 @@ onMounted(async () => {
 
         <!-- Kural Motoru Çıktısı -->
         <div class="rules-section" aria-live="polite">
-          <h3>Kural Motoru Denetimi</h3>
+          <h3>Kural Denetimi</h3>
 
           <div
             v-if="kontrol && kontrol.ihlaller.length === 0 && seciliDersKodlari.length > 0"
             class="alert alert-success"
           >
-            Tüm deterministik kurallar sağlandı; plan kesinleştirilebilir.
+            Tüm kurallar sağlandı; plan kesinleştirilebilir.
           </div>
 
           <ul v-if="engelIhlalleri.length > 0" class="violation-list">
@@ -452,6 +444,19 @@ onMounted(async () => {
         </p>
       </section>
     </div>
+
+    <!-- Telefonda plan paneli uzun kataloğun altında kalır; özet hep görünür. -->
+    <div class="plan-ozeti">
+      <span>
+        <strong>{{ toplamAkts }} / {{ maxAkts }} AKTS</strong> · {{ seciliDersKodlari.length }} ders
+        <span v-if="engelIhlalleri.length > 0" class="text-danger">
+          · {{ engelIhlalleri.length }} engel
+        </span>
+      </span>
+      <button type="button" class="btn btn-primary" @click="planPaneli?.scrollIntoView()">
+        Planı gör
+      </button>
+    </div>
   </section>
 </template>
 
@@ -462,14 +467,23 @@ onMounted(async () => {
   gap: 1.1rem;
 }
 
-.selectors {
+.plan-ozeti {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 0.75rem;
+  margin: 0 -1rem -1rem;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  font-size: 0.9rem;
 }
 
-.selectors .form-field {
-  min-width: 175px;
+.selected-panel {
+  scroll-margin-top: 80px;
 }
 
 .plan-grid {
@@ -482,6 +496,17 @@ onMounted(async () => {
 @media (min-width: 960px) {
   .plan-grid {
     grid-template-columns: 1.15fr 1fr;
+  }
+
+  .plan-ozeti {
+    display: none;
+  }
+
+  .selected-panel {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
   }
 }
 
@@ -541,6 +566,11 @@ onMounted(async () => {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   background: var(--bg-page);
+}
+
+.catalog-item .btn,
+.selected-item .btn {
+  flex-shrink: 0;
 }
 
 .catalog-info {

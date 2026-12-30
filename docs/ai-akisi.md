@@ -88,7 +88,7 @@ AI servisi herhangi bir nedenle başarısız olduğunda sistem çökmez, teknik 
 
 1. **Sabit Tavsiye Bandı (`AC-13`):** Ekranın üstünde her zaman *"AI tavsiyesidir — resmî akademik danışmanlık kararı yerine geçmez."* uyarısı yer alır.
 2. **Model ve Sürüm İzlenebilirliği (`NFR-10`):** Öneri özetinde `model_adi`, `model_surumu`, `prompt_surumu` ve `belirsizlik` düzeyi (`DUSUK` / `ORTA` / `YUKSEK`) açıkça gösterilir.
-3. **Açıklanabilirlik (`FR-07.5`, `NFR-06`):** Her ders kartında Türkçe **gerekçe** ve **"Bu öneride kullanılan bilgiler"** (ör. `hedef`, `ilgi:yapay-zeka`, `tamamlanan:BIL307`) etiketleri listelenir.
+3. **Açıklanabilirlik (`FR-07.5`, `NFR-06`):** Her ders kartında Türkçe **gerekçe** ve **"Bu öneride kullanılan bilgiler"** (ör. "Hedefiniz", "İlgi: yapay zeka", "Tamamlanan: BIL307") etiketleri listelenir.
 4. **Gizlilik Bilgilendirmesi:** *"Hangi verilerim AI'a gönderiliyor?"* düğmesi ile gönderilen/gönderilmeyen veri özeti doğrudan arayüzden okunabilir.
 5. **İnsan Kontrolü (`FR-07.3`):** Kullanıcı her öneri için üç açık karardan birini verir:
    - **✓ Tümüyle Kabul Et** *(yalnızca ⛔ olmayan öğeler plana eklenir; plan geneli ENGEL varsa pasifleşir)*

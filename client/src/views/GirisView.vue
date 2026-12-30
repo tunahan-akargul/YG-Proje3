@@ -36,8 +36,14 @@ async function gonder() {
 <template>
   <main class="giris-sayfasi">
     <form class="card giris-karti" @submit.prevent="gonder">
+      <div class="marka">
+        <span class="marka-isareti" aria-hidden="true">AP</span>
+        <div>
+          <strong>Akademik Planlayıcı</strong>
+          <span>Ders planı, kural denetimi ve AI önerileri</span>
+        </div>
+      </div>
       <h1>Giriş yap</h1>
-      <p class="aciklama">Akademik Planlayıcı'yı kullanmak için hesabınızla giriş yapın.</p>
 
       <label for="kullanici-adi">Kullanıcı adı</label>
       <input
@@ -58,7 +64,7 @@ async function gonder() {
       />
 
       <p v-if="hata" class="hata" role="alert">{{ hata }}</p>
-      <button type="submit" :disabled="gonderiliyor">
+      <button type="submit" class="btn btn-primary" :disabled="gonderiliyor">
         {{ gonderiliyor ? 'Giriş yapılıyor…' : 'Giriş yap' }}
       </button>
     </form>
@@ -85,9 +91,34 @@ h1 {
   font-size: 1.4rem;
 }
 
-.aciklama {
-  margin: 0.35rem 0 0.75rem;
-  font-size: 0.9rem;
+.marka {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.marka-isareti {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--brand-primary);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.marka div {
+  display: flex;
+  flex-direction: column;
+}
+
+.marka div span {
+  font-size: 0.85rem;
   color: var(--text-secondary);
 }
 
@@ -107,19 +138,7 @@ input {
 }
 
 button {
-  min-height: 44px;
   margin-top: 1.25rem;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: var(--brand-primary);
-  color: #ffffff;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: 0.65;
-  cursor: default;
 }
 
 .hata {

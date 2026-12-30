@@ -13,6 +13,7 @@ import {
   type DonemPlaniDto,
   type OgrenciOzeti,
 } from '@/api/client'
+import { BELIRSIZLIK, donemAdi, girdiMetni, ONERI_DURUMU } from '@/lib/metin'
 import { cevrimdisi } from '@/stores/baglanti'
 
 const SABIT_TAVSIYE_ETIKETI =
@@ -219,7 +220,7 @@ function ornekOneriYukle() {
         ders_adi: 'Katalog Dışı Öneri',
         akts: 0,
         oncelik: 3,
-        gerekce: 'Katalogda bulunmayan örnek halüsinasyon dersi (AC-05 kural engeli testi).',
+        gerekce: 'Örnek: katalogda bulunmayan bir ders önerisi.',
         kullanilan_girdiler: ['hedef'],
         kural_durumu: 'ENGEL',
         kural_ihlalleri: [
@@ -374,7 +375,7 @@ onMounted(async () => {
       </div>
 
       <div class="selectors">
-        <div v-if="ogrenciler.length > 0" class="form-field">
+        <div v-if="ogrenciler.length > 1" class="form-field">
           <label for="ai-ogrenci-sec">Öğrenci</label>
           <select id="ai-ogrenci-sec" v-model.number="seciliOgrenciId" class="form-control">
             <option v-for="o in ogrenciler" :key="o.id" :value="o.id">
@@ -387,7 +388,7 @@ onMounted(async () => {
           <label for="ai-donem-sec">Dönem</label>
           <select id="ai-donem-sec" v-model="seciliDonemKodu" class="form-control">
             <option v-for="d in donemler" :key="d.id" :value="d.kod">
-              {{ d.kod }}
+              {{ donemAdi(d.kod) }}
             </option>
           </select>
         </div>
@@ -398,7 +399,7 @@ onMounted(async () => {
     <div class="alert alert-warn disclaimer-banner" role="note" data-testid="tavsiye-etiketi">
       <strong>{{ SABIT_TAVSIYE_ETIKETI }}</strong>
       <span>
-        Önerilen her ders deterministik kural motorundan geçer; kural ihlali (⛔) olan dersler
+        Önerilen her ders kural denetiminden geçer; kural ihlali (⛔) olan dersler
         plana eklenemez.
       </span>
     </div>
@@ -442,7 +443,7 @@ onMounted(async () => {
         </p>
         <p>
           <strong>Gönderilmeyenler:</strong> Öğrenci kimliği, takma ad, danışman bilgisi, harf
-          notları ve GNO hiçbir zaman AI servisine gönderilmez (<code>NFR-09</code>).
+          notları ve GNO hiçbir zaman AI servisine gönderilmez.
         </p>
       </div>
     </div>
@@ -460,14 +461,14 @@ onMounted(async () => {
     </div>
 
     <div v-if="yukleniyor" class="card" aria-busy="true">
-      <p class="muted">Yapay zekâ önerisi üretiliyor ve deterministik kural motoruyla denetleniyor…</p>
+      <p class="muted">Yapay zekâ önerisi hazırlanıyor ve kurallara göre denetleniyor…</p>
     </div>
 
     <template v-else-if="aktifOneri">
       <article class="card summary-card">
         <div class="summary-top">
           <div>
-            <h2>Öneri Özeti · {{ aktifOneri.donem_kodu }}</h2>
+            <h2>Öneri Özeti · {{ donemAdi(aktifOneri.donem_kodu) }}</h2>
             <p class="meta-line">
               Model: <code>{{ aktifOneri.model_adi }}</code> ({{ aktifOneri.model_surumu }}) ·
               Prompt: <code>{{ aktifOneri.prompt_surumu }}</code>
@@ -475,20 +476,15 @@ onMounted(async () => {
           </div>
           <div class="summary-badges">
             <span v-if="demoModu" class="badge badge-info">Önizleme Modu</span>
-            <span v-if="aktifOneri.belirsizlik" class="badge badge-warn">
-              Belirsizlik: {{ aktifOneri.belirsizlik }}
-            </span>
             <span
+              v-if="aktifOneri.belirsizlik"
               class="badge"
-              :class="
-                aktifOneri.durum === 'KABUL' || aktifOneri.durum === 'DUZENLENDI'
-                  ? 'badge-success'
-                  : aktifOneri.durum === 'RET'
-                    ? 'badge-danger'
-                    : 'badge-info'
-              "
+              :class="aktifOneri.belirsizlik === 'DUSUK' ? 'badge-info' : 'badge-warn'"
             >
-              Durum: {{ aktifOneri.durum }}
+              Belirsizlik: {{ BELIRSIZLIK[aktifOneri.belirsizlik] }}
+            </span>
+            <span class="badge" :class="ONERI_DURUMU[aktifOneri.durum].sinif">
+              {{ ONERI_DURUMU[aktifOneri.durum].metin }}
             </span>
           </div>
         </div>
@@ -543,19 +539,23 @@ onMounted(async () => {
             <span class="used-inputs-label">Bu öneride kullanılan bilgiler:</span>
             <div class="chip-row">
               <span v-for="(girdi, i) in oge.kullanilan_girdiler" :key="i" class="input-chip">
-                {{ girdi }}
+                {{ girdiMetni(girdi) }}
               </span>
             </div>
           </div>
 
           <ul v-if="oge.kural_ihlalleri.length > 0" class="item-violations">
-            <li v-for="(ihlal, i) in oge.kural_ihlalleri" :key="i">
+            <li
+              v-for="(ihlal, i) in oge.kural_ihlalleri"
+              :key="i"
+              :class="{ 'ihlal-uyari': ihlal.seviye === 'UYARI' }"
+            >
               <strong>{{ ihlal.kural }} ({{ ihlal.seviye }}):</strong> {{ ihlal.mesaj }}
             </li>
           </ul>
 
           <p v-if="oge.kural_durumu === 'ENGEL'" class="blocked-note">
-            Deterministik kural motoru tarafından engellendiği için bu ders plana eklenemez (AC-05).
+            Kurallara uymadığı için bu ders plana eklenemez.
           </p>
         </article>
       </div>
@@ -618,16 +618,6 @@ onMounted(async () => {
   gap: 1.1rem;
 }
 
-.selectors {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.selectors .form-field {
-  min-width: 175px;
-}
-
 .disclaimer-banner {
   display: flex;
   flex-direction: column;
@@ -644,6 +634,12 @@ onMounted(async () => {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
+}
+
+@media (max-width: 599px) {
+  .control-actions .btn {
+    width: 100%;
+  }
 }
 
 .privacy-box {
@@ -711,7 +707,8 @@ onMounted(async () => {
 
 .warning-notes {
   margin: 0;
-  padding-left: 1.15rem;
+  padding: 0;
+  list-style: none;
   font-size: 0.86rem;
   color: var(--warn-text);
 }
@@ -803,6 +800,10 @@ onMounted(async () => {
   color: var(--danger-text);
 }
 
+.item-violations .ihlal-uyari {
+  color: var(--warn-text);
+}
+
 .blocked-note {
   margin: 0;
   font-size: 0.82rem;
@@ -834,6 +835,10 @@ onMounted(async () => {
   border-radius: var(--radius-sm);
   background: var(--bg-page);
   border: 1px solid var(--border-subtle);
+}
+
+.learning-list .badge {
+  margin-left: 0.5rem;
 }
 
 .learning-list p {

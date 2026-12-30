@@ -103,7 +103,7 @@ describe('AiOnerilerView (#33)', () => {
 
     expect(wrapper.text()).toContain('BIL304')
     expect(wrapper.text()).toContain('Bu öneride kullanılan bilgiler:')
-    expect(wrapper.text()).toContain('ilgi:yapay-zeka')
+    expect(wrapper.text()).toContain('İlgi: yapay zeka')
     expect(wrapper.text()).toContain('✅ Uygun')
     expect(wrapper.text()).toContain('⛔ Kural İhlali')
 
