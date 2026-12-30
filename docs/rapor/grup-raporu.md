@@ -110,4 +110,4 @@ Bonus olarak uygulama kurulabilir hâle getirildi ve son plan çevrim dışı g�
 | **Ayşe Yurtseven** | `ayseyurtseven` | Test / Kalite | Erken test kaydı (`#19`, PR #25), kural kapsam testleri (PR #26), ders ve kayıt API'si (PR #30, açık; aynı kapsam PR #28 ile birleşti) |
 | **Oğuzhan İnce** | `7Oguzhan7` | Dokümantasyon / Sunum | Wireframe'ler (`#8`), ana düzen ve menü (`#9`), Akademik Geçmiş (`#14`) ve Dönem Planı (`#15`) ekranları, AI Öneriler ekranı (`#33`), AI akış belgesi (`#37`), README ve kullanıcı kılavuzu (`#42`), rapor/sunum/demo taslakları (`#43`) |
 
-`#35`, `#36`, `#40` ve `#41` ilk olarak Ayşe Yurtseven'e atanmıştı. Tablo GitHub kayıtlarına dayanır; her üye teslimden önce kendi satırını kontrol eder.
+`#13`, `#18`, `#19`, `#34`, `#35`, `#36`, `#40` ve `#41` Ayşe Yurtseven'e atanmıştı; `#18` ve `#19`'da iki üyenin de katkısı var, diğerlerinde birleşen veya açık çözüm Tunahan Akargül'ündür. Tablo GitHub kayıtlarına dayanır; her üye teslimden önce kendi satırını kontrol eder.
