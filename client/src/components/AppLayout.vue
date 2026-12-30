@@ -162,6 +162,7 @@ watch(
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
+  min-height: 44px; /* dokunma hedefi (NFR-01) */
   text-decoration: none;
   color: var(--text-primary);
 }

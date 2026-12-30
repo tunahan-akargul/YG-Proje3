@@ -87,6 +87,7 @@ Uygulama adresleri:
 |---|---|
 | `npm run dev` | API (`:3000`) ve Web (`:5173`) sunucularını birlikte başlatır |
 | `npm test` | Sunucu ve istemci otomatik testlerini çalıştırır |
+| `npm run test:e2e` | Kabul testlerini ayrı bir `proje3_e2e` veri tabanında çalıştırır |
 | `npm run type-check` | TypeScript (`server` + `client`) tip denetimi |
 | `npm run build` | Sunucu ve istemci üretim derlemesi |
 | `npm run db:up` / `db:down` | PostgreSQL Docker konteynerini başlatır / durdurur |

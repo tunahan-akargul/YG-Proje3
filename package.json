@@ -10,6 +10,7 @@
     "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w server && npm run build -w client",
     "test": "npm run test -w server && npm run test:unit -w client -- --run",
+    "test:e2e": "npm run test:e2e -w server",
     "type-check": "npm run type-check -w server && npm run type-check -w client",
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose down",
