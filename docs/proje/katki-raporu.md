@@ -10,7 +10,7 @@
 
 | Üye | GitHub | Birleşen PR | Açık PR |
 |-----|--------|-------------|---------|
-| Tunahan Akargül (Lider) | `tunahan-akargul` | #1, #21, #22, #23, #27, #28, #29, #50, #51, #52, #54 | #53, #55, #56, #57, #58, #59, #60, #61 |
+| Tunahan Akargül (Lider) | `tunahan-akargul` | #1, #21, #22, #23, #27, #28, #29, #50, #51, #52, #54, #55, #56, #57, #58, #59, #60, #61 | #53 |
 | Tarık Kılıç (Analist) | `TedT002` | #20, #48, #49 | — |
 | Ayşe Yurtseven (Test/Kalite) | `ayseyurtseven` | #25, #26 | #30 |
 | Oğuzhan İnce (Dokümantasyon/Sunum) | `7Oguzhan7` | #24, #47 | — |
@@ -33,14 +33,14 @@ Satır sayısı bilerek yazılmamıştır: bağımlılık kilidi, sentetik veri 
 | Giriş, oturum ve erişim kontrolü | #38, PR #51 | Birleşti |
 | AI öneri geçmişi ve kullanıcı kararının kaydı | #34, PR #52 | Birleşti |
 | AI çelişki, enjeksiyon ve güvenlik testleri | #35, #41, PR #54 | Birleşti |
-| Uçtan uca kabul testleri ve FR/AC matrisi | #40, PR #55 | Açık PR |
-| Kurulabilir uygulama ve çevrim dışı plan (bonus) | #46, PR #56 | Açık PR |
-| AI değerlendirme vaka seti ve sonuçları | #36, PR #57 | Açık PR; kişi puanları bekleniyor |
-| Varsayılan AI modeli ve yoğunlukta yeniden deneme | #36, PR #58 | Açık PR |
-| Rapor, slayt ve demo senaryosunun güncellenmesi | #43, PR #59 | Açık PR |
+| Uçtan uca kabul testleri ve FR/AC matrisi | #40, PR #55 | Birleşti |
+| Kurulabilir uygulama ve çevrim dışı plan (bonus) | #46, PR #56 | Birleşti |
+| AI değerlendirme vaka seti ve sonuçları | #36, PR #57 | Birleşti; kişi puanları bekleniyor |
+| Varsayılan AI modeli ve yoğunlukta yeniden deneme | #36, PR #58 | Birleşti |
+| Rapor, slayt ve demo senaryosunun güncellenmesi | #43, PR #59 | Birleşti |
 | Katkı raporu ve risk durumu | #44, PR #53 | Açık PR |
-| Sürüm notları ve teslim kontrol listesi | #45, PR #60 | Açık PR |
-| Profil ekranı ve doğru dönemle açılış | #40, PR #61 | Açık PR |
+| Sürüm notları ve teslim kontrol listesi | #45, PR #60 | Birleşti |
+| Profil ekranı ve doğru dönemle açılış | #40, PR #61 | Birleşti |
 | PR incelemesi (onay) | PR #24, #25, #47, #48, #49 | Tamam |
 
 ### Tarık Kılıç
@@ -86,12 +86,13 @@ Ayşe Yurtseven'e atanan #13, #34, #35, #36, #40 ve #41 için birleşen veya aç
 ### Hafta 3 — AI entegrasyonu ve kalite (hedef 08.01.2027)
 - **Yapılan:** #31–#35, #37 ve #38 kapandı (29.12.2026). Hafta 4'ten #39, #41 ve #42 de aynı gün kapandı.
 - **Açık:** #36. Vakalar gerçek Gemini ile çalıştırıldı (PR #57); ilgililik ve açıklanabilirlik puanlarını bir ekip üyesi verecek.
-- **Engel:** Gemini ücretsiz katmanı 30.12.2026'da sık sık yanıt vermedi. İlk model 18 isteğin 3'üne, yeni model 12'sine yanıt verdi. Model değişikliği ve tek yeniden deneme PR #58'de.
+- **Engel:** Gemini ücretsiz katmanı 30.12.2026'da sık sık yanıt vermedi. İlk model 18 isteğin 3'üne, yeni model 12'sine yanıt verdi. Model değişikliği ve tek yeniden deneme PR #58 ile birleşti.
 
 ### Hafta 4 — Doğrulama, dokümantasyon ve teslim (hedef 15.01.2027)
-- **Açık PR:** #40 kabul testleri (PR #55), #43 rapor ve sunum (PR #59), #44 katkı raporu (PR #53), #46 PWA (PR #56), profil ekranı (PR #61).
+- **Yapılan:** #40 kabul testleri (PR #55) ve #46 PWA (PR #56) kapandı; profil ekranı (PR #61) birleşti (30.12.2026).
+- **Sürüyor:** #36 kişi puanları, #43 rapor PDF'i ve #44 katkı raporu (PR #53).
 - **Hazırlanıyor:** #45 sürüm notları ve teslim listesi (PR #60). Sürüm etiketi, LMS teslimi ve canlı demo yapılmadı.
-- **Engel:** Açık PR'lar ekip onayı bekliyor. PR #30 `main` ile çakışıyor; kapatılıp kapatılmayacağına ekip karar verecek.
+- **Engel:** PR #30 `main` ile çakışıyor; kapatılıp kapatılmayacağına ekip karar verecek.
 - **Düzeltilen:** kabul testlerinde bulunan profil ekranı eksiği (K-01) ve yanlış dönemle açılış (K-02) PR #61'de giderildi.
 - _Hafta sürüyor; bu not teslimden önce tamamlanacak._
 
@@ -101,5 +102,5 @@ Ayşe Yurtseven'e atanan #13, #34, #35, #36, #40 ve #41 için birleşen veya aç
 |------|-------|
 | Verilen iş gerçekten çalışıyor mu? | Evet. 41 uçtan uca test gerçek veri tabanında geçti (PR #55). Ana demo adımları arayüzde, gerçek AI önerisiyle denendi (PR #59). Temiz kurulum süresi ölçülmedi. |
 | Geliştirici katkıları izlenebilir mi? | Evet; her üyenin kendi hesabından birleşmiş en az bir PR'ı ve kod katkısı var. |
-| PR'lar onaylandı mı? | Kısmen. #22–#25 ve #47–#49 onaylı. #1, #20, #21, #26–#29, #50–#52 ve #54 GitHub'da onay kaydı olmadan birleşti. Kalan PR'lar için onay alınmalı. |
+| PR'lar onaylandı mı? | Kısmen. #22–#25 ve #47–#49 onaylı. #1, #20, #21, #26–#29, #50–#52 ve #54–#61 GitHub'da onay kaydı olmadan birleşti. |
 | Riskler ve engeller kayıtlı mı? | Evet; [mvp-ve-riskler.md](mvp-ve-riskler.md) §3.2 ve bu belgenin §3 bölümü. |
