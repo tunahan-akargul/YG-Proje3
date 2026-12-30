@@ -55,7 +55,7 @@
 
 ## Slayt 7 — Kullanıcı Deneyimi ve Duyarlı Tasarım (`NFR-01`)
 - Masaüstü (`1440 px`) sabit yan menü + Mobil (`360 px`) hamburger menü ve kart görünümü.
-- 6 ekran: Giriş, Pano, Akademik Geçmiş, Dönem Planı, AI Öneriler, Danışman (salt-okunur).
+- 7 ekran: Giriş, Pano, Profil, Akademik Geçmiş, Dönem Planı, AI Öneriler, Danışman (salt-okunur).
 - AI Öneriler ekranında sabit etiket: **"AI tavsiyesidir — resmî akademik danışmanlık kararı yerine geçmez."**
 - Kullanıcı kontrolü: **Tümüyle Kabul / Öğe Bazlı Düzenle / Tümüyle Reddet**.
 - Bonus: kurulabilir uygulama (PWA); son plan çevrim dışı açılır.
@@ -75,7 +75,7 @@ Her rol kendi hesabıyla giriş yapar; öğrenci yalnızca kendi verisini görü
 
 ## Slayt 9 — Test ve Kalite Sonuçları
 - **Otomatik testler:** Sunucu 266 + İstemci 22 + Uçtan uca 41, tümü geçti. CI her PR'da çalışır.
-- **Kabul kriterleri:** 18'in 16'sı geçti (AC-16 yalnızca API'de; profil ekranı yok), 2'si kısmen (AC-04 kişi puanı, AC-08 kurulum süresi).
+- **Kabul kriterleri:** 18'in 16'sı geçti, 2'si kısmen (AC-04 kişi puanı, AC-08 kurulum süresi).
 - **Gerçek AI ile 6 vaka × 3 deneme** (`gemini-3.5-flash-lite`):
 
 | Ölçüm | Sonuç |
@@ -91,7 +91,6 @@ Her rol kendi hesabıyla giriş yapar; öğrenci yalnızca kendi verisini görü
 ## Slayt 10 — Sınırlamalar ve Öğrenilenler
 - Resmî OBS/kayıt sistemi yerine geçmez; planlama ve karar destek aracıdır.
 - Ücretsiz AI katmanı yoğun saatlerde yanıt vermeyebilir → tek yeniden deneme, 15 sn sınırı ve manuel planlama yedeği.
-- Profil düzenleme ekranı henüz yok (API hazır).
 - Deterministik kural motoru ile olasılıksal AI katmanını ayırmak güvenilirliği kritik ölçüde artırdı.
 
 ---

@@ -62,9 +62,9 @@ Kaynak: [kabul-matrisi.md](../test/kabul-matrisi.md), [ai-celiski-testleri.md](.
 | İstemci testleri | 22 test: tüm ekranlar, giriş, öneri geçmişi | Geçti |
 | Uçtan uca kabul testleri | 41 test: gerçek PostgreSQL, giriş, yetki ve kural motoru; AI yanıtı taklit | Geçti |
 | `RT-01..RT-18` kural vakaları (gerçek veri tabanı) | `KR-01..KR-11` | 18/18 |
-| Kabul kriterleri | `AC-01..AC-18` | 16 geçti (AC-16 yalnızca API düzeyinde), 2 kısmen (AC-04, AC-08) |
+| Kabul kriterleri | `AC-01..AC-18` | 16 geçti, 2 kısmen (AC-04, AC-08) |
 
-Sayılar PR #55'teki sürüme aittir; sonraki PR'lar yeni testler ekler. AC-04 kişi puanlarını, AC-08 temiz kurulum süresinin ölçülmesini bekliyor. Açık kritik kusur yoktur; bilinen iki kusur §6'dadır.
+Sayılar PR #55'teki sürüme aittir; sonraki PR'lar yeni testler ekler. AC-04 kişi puanlarını, AC-08 temiz kurulum süresinin ölçülmesini bekliyor. Açık kritik kusur yoktur; testlerde bulunan profil ekranı eksiği ve yanlış dönemle açılış PR #61'de düzeltildi.
 
 ### 5.2 AI Değerlendirme Vaka Seti (`P3-17`)
 Kaynak: [ai-degerlendirme.md](../test/ai-degerlendirme.md). Altı vaka üçer kez gerçek Gemini API'ye soruldu (30.12.2026).
@@ -93,8 +93,6 @@ Gerçek model kural dışı ders önermediği için ENGEL davranışı taklit ya
 - Gemini API ücretsiz katmanı hız sınırlarına tabidir ve veri işleme koşulları nedeniyle yalnızca sentetik verilerle çalıştırılır.
 - Ücretsiz katman yoğun saatlerde yanıt vermeyebilir (§5.2). Yeniden deneme bunu azaltır ama önlemez.
 - Kural motoru ders seçimini denetler, gerekçe metninin doğruluğunu denetlemez.
-- Öğrencinin hedef ve ilgi alanlarını düzenleyeceği **profil ekranı yoktur**; yalnızca API'si vardır (FR-01, K-01).
-- Dönem Planı ve AI Öneriler ekranları planlama dönemi yerine listedeki son dönemle açılır (K-02).
 - İleri sürümlerde danışman onay mekanizması ve öneri geri bildirim puanlaması (`FR-07.4`) eklenebilir.
 
 Bonus olarak uygulama kurulabilir hâle getirildi ve son plan çevrim dışı görüntülenebiliyor ([pwa.md](../pwa.md)).
@@ -105,7 +103,7 @@ Bonus olarak uygulama kurulabilir hâle getirildi ve son plan çevrim dışı g�
 
 | Üye | GitHub | Rol | Temel katkılar (birleşen veya açık PR) |
 |---|---|---|---|
-| **Tunahan Akargül** | `tunahan-akargul` | Lider | Proje iskeleti (PR #1), CI (`#10`), MVP/risk ve AI sağlayıcı planı (`#6`, `#7`), CRUD API (`#12`, `#13`), kural vaka testleri (`#18`), AI servisi (`#31`), öneri geçmişi (`#34`), giriş ve yetki (`#38`), AI çelişki ve güvenlik testleri (`#35`, `#41`), AI değerlendirmesi (`#36`), kabul testleri (`#40`), PWA (`#46`), PR incelemeleri |
+| **Tunahan Akargül** | `tunahan-akargul` | Lider | Proje iskeleti (PR #1), CI (`#10`), MVP/risk ve AI sağlayıcı planı (`#6`, `#7`), CRUD API (`#12`, `#13`), kural vaka testleri (`#18`), AI servisi (`#31`), öneri geçmişi (`#34`), giriş ve yetki (`#38`), AI çelişki ve güvenlik testleri (`#35`, `#41`), AI değerlendirmesi (`#36`), kabul testleri (`#40`), profil ekranı (PR #61), PWA (`#46`), PR incelemeleri |
 | **Tarık Kılıç** | `TedT002` | Analist | Paydaş/senaryolar (`#2`), gereksinimler (`#3`), akademik kurallar ve sentetik veri (`#4`), ER diyagramı (`#5`), AI tasarımı (`#17`), Prisma şema/seed (`#11`), kural motoru (`#16`), AI çıktı doğrulaması (`#32`), danışman görünümü (`#39`), PR incelemeleri |
 | **Ayşe Yurtseven** | `ayseyurtseven` | Test / Kalite | Erken test kaydı (`#19`, PR #25), kural kapsam testleri (PR #26), ders ve kayıt API'si (PR #30, açık; aynı kapsam PR #28 ile birleşti) |
 | **Oğuzhan İnce** | `7Oguzhan7` | Dokümantasyon / Sunum | Wireframe'ler (`#8`), ana düzen ve menü (`#9`), Akademik Geçmiş (`#14`) ve Dönem Planı (`#15`) ekranları, AI Öneriler ekranı (`#33`), AI akış belgesi (`#37`), README ve kullanıcı kılavuzu (`#42`), rapor/sunum/demo taslakları (`#43`) |

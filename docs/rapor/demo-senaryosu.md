@@ -15,7 +15,7 @@
 - [ ] AI önerisi aynı gün bir kez denendi.
 - [ ] Yedek ekran kaydı hazır.
 
-> **Dikkat:** Dönem Planı ve AI Öneriler ekranları **2027-GUZ** ile açılır. Her açılışta ve her yenilemeden sonra dönemi **2027-BAHAR** yapın.
+> **Dikkat:** Dönem Planı ve AI Öneriler ekranları `PLANLAMA_DONEMI` ile açılır. **2027-BAHAR** görünmüyorsa bu ayarı kontrol edip uygulamayı yeniden başlatın.
 
 ---
 
@@ -30,14 +30,14 @@ Her bölüm farklı bir hesapla yapılır. Hesap değiştirmek için menüden **
 4. Listede yalnızca kendi kaydının bulunduğunu belirtin (`AC-12`). Pencereyi daraltıp mobil menüyü gösterin (`NFR-01`).
 
 ### Bölüm B — Dönem Planı ve Kural Motoru (~2,5 dk) · `ogr_cem`
-1. **Dönem Planı**'nda dönemi **2027-BAHAR** yapın.
+1. **Dönem Planı**'nı açın; dönem **2027-BAHAR** olmalıdır.
 2. `BIL102`, `MAT102` ve `FIZ102` derslerini ekleyin.
 3. **ENGEL · KR-01** uyarısını (*"FIZ102 için ön koşul eksik: FIZ101."*) ve pasif **Planı Kesinleştir** düğmesini gösterin (`AC-02`).
-4. **Taslak Kaydet**'e basın, sayfayı yenileyin, dönemi yeniden **2027-BAHAR** yapın. Üç ders geri gelir (`AC-01`).
+4. **Taslak Kaydet**'e basın, sayfayı yenileyin. Üç ders geri gelir (`AC-01`).
 5. `FIZ102`'yi çıkarın. ENGEL kalkar; 12 AKTS için **UYARI · KR-03** kalır. Uyarının kesinleştirmeyi engellemediğini söyleyip **Planı Kesinleştir**'e basın.
 
 ### Bölüm C — AI Önerisi (~3 dk) · `ogr_ada`
-1. **AI Öneriler**'de dönemi **2027-BAHAR** yapın. Sabit tavsiye etiketini gösterin (`AC-13`).
+1. **Profil**'de öğrencinin hedefini ve ilgi alanlarını gösterin (`FR-01`). Sonra **AI Öneriler**'i açın; dönem **2027-BAHAR** olmalıdır. Sabit tavsiye etiketini gösterin (`AC-13`).
 2. *"Hangi verilerim AI'a gönderiliyor?"* kutusunu açın (`NFR-09`).
 3. **Yeni AI Önerisi Al**'a basın. Yanıt 15 saniyeye kadar sürebilir.
 4. Gerekçeyi, *"Bu öneride kullanılan bilgiler"* bölümünü, belirsizliği ve kural rozetlerini gösterin (`AC-04`).
