@@ -33,7 +33,7 @@ Node.js 22.18+, Docker Desktop ve Git gerekir. Adımlar [README](https://github.
 
 ## Bilinen sorunlar
 
-- Ücretsiz Gemini katmanı yoğun saatlerde yanıt vermeyebilir. Uygulama bir kez yeniden dener.
+- Ücretsiz Gemini katmanı yoğun saatlerde yanıt vermeyebilir. Uygulama 15 saniye içinde en fazla 4 kez dener, sonra yoğunluğu bildiren bir mesaj gösterir.
 - AI gerekçelerinde bazen Türkçe karakterler eksik olabilir.
 - Çevrim dışı kullanım telefonda denenmedi.
 

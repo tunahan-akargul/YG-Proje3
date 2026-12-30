@@ -54,10 +54,10 @@ Dersler her seferinde aynı olmayabilir; belirli bir dersi önceden söz vermeyi
 
 ## 3. AI Yanıt Vermezse (`AC-06`, `R-01`)
 
-Google'ın ücretsiz katmanı yoğun olabilir; 30.12.2026'da istekler sık sık yanıtsız kaldı. Uygulama yoğunlukta bir kez kendisi yeniden dener.
+Google'ın ücretsiz katmanı yoğun olabilir; 30.12.2026'da istekler sık sık yanıtsız kaldı. Uygulama yoğunlukta 15 saniye içinde en fazla 4 kez dener. Sunumdan önce başarılı bir öneri alın; **Öneri Geçmişi**'nden **Aç** ile gösterilebilir.
 
 1. Hata çıkarsa bunu gösterin: teknik ayrıntı yok, Türkçe mesaj ve **Manuel Dönem Planına Git →** düğmesi var.
-2. Bir kez daha deneyin. Yine olmazsa **Örnek Öneriyle Önizle** ile kartları gösterin ve bunun hazır örnek olduğunu söyleyin.
+2. Bir kez daha deneyin. Yine olmazsa **Öneri Geçmişi**'ndeki kayıtlı öneriyi açın veya **Örnek Öneriyle Önizle** ile kartları gösterin ve bunun hazır örnek olduğunu söyleyin.
 3. **Dönem Planı**'na geçip ders ekleyin ve kaydedin. Planlama AI olmadan çalışır (`NFR-05`).
 4. İnternet tümüyle yoksa yedek ekran kaydını kullanın.
 

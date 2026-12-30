@@ -90,7 +90,7 @@ Her rol kendi hesabıyla giriş yapar; öğrenci yalnızca kendi verisini görü
 
 ## Slayt 10 — Sınırlamalar ve Öğrenilenler
 - Resmî OBS/kayıt sistemi yerine geçmez; planlama ve karar destek aracıdır.
-- Ücretsiz AI katmanı yoğun saatlerde yanıt vermeyebilir → tek yeniden deneme, 15 sn sınırı ve manuel planlama yedeği.
+- Ücretsiz AI katmanı yoğun saatlerde yanıt vermeyebilir → 15 sn içinde en fazla 4 deneme ve manuel planlama yedeği.
 - Deterministik kural motoru ile olasılıksal AI katmanını ayırmak güvenilirliği kritik ölçüde artırdı.
 
 ---

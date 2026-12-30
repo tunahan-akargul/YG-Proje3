@@ -75,6 +75,8 @@ function hataMesajiniCevir(err: unknown): string {
     if (err.status === 429) {
       return 'AI kullanım sınırına ulaşıldı. Daha sonra tekrar deneyebilir veya manuel planlamaya devam edebilirsiniz.'
     }
+    // Sunucu yoğunlukta ne yapılacağını söyleyen güvenli bir mesaj döner.
+    if ((err.body as { hata_kodu?: string } | undefined)?.hata_kodu === 'YOGUN') return err.message
     if (err.status === 503 || err.status === 504) {
       return 'AI servisi şu anda yanıt vermiyor. Planınızı Dönem Planı ekranından manuel olarak oluşturabilirsiniz.'
     }

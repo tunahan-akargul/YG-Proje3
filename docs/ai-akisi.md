@@ -72,7 +72,8 @@ AI servisi herhangi bir nedenle başarısız olduğunda sistem çökmez, teknik 
 | Hata Kodu | Tetikleyici Durum | Kullanıcıya Gösterilen Mesaj | Sistem Davranışı |
 |---|---|---|---|
 | `ZAMAN_ASIMI` | 15 sn içinde yanıt yok | "AI servisi şu anda yanıt vermiyor. Planınızı manuel olarak oluşturabilirsiniz." | `AI_Oneri` tablosuna `HATA` kaydı düşülür; yeniden deneme yapılmaz. |
-| `AG_HATASI` | Bağlantı / DNS hatası, sağlayıcı yoğun (HTTP 503) | Aynı Türkçe mesaj + "Manuel Dönem Planına Git" bağlantısı | HTTP 503'te 1 sn sonra 1 yeniden deneme; toplam en fazla 2 istek. Sonra `HATA` kaydı; manuel akış açık. |
+| `AG_HATASI` | Bağlantı / DNS hatası | Aynı Türkçe mesaj + "Manuel Dönem Planına Git" bağlantısı | Yeniden deneme yok; `HATA` kaydı; manuel akış açık. |
+| `YOGUN` | Sağlayıcı yoğun (HTTP 503) | "Google'ın AI servisi şu anda yoğun. Yaklaşık yarım dakika sonra tekrar deneyin…" + aynı bağlantı | 1, 2 ve 3 sn arayla yeniden denenir; 15 sn içinde toplam en fazla 4 istek. Sonra `HATA (AG_HATASI)` kaydı. |
 | `KOTA` | HTTP 429 / sağlayıcı limiti | "AI kullanım sınırına ulaşıldı. Daha sonra tekrar deneyin." | Ek istek gönderilmez; `HATA` kaydı. |
 | `YETKI` | Eksik veya geçersiz API anahtarı | "AI önerisi geçici olarak kullanılamıyor." | Anahtar loglanmaz; uygulama çalışmaya devam eder. |
 | `SEMA` | Bozuk JSON / şema dışı çıktı | "AI'dan anlaşılır bir yanıt alınamadı." | 1 yeniden deneme sonrası `HATA` kaydı. |

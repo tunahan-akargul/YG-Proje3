@@ -37,7 +37,7 @@ async function hatayaCevir(res: Response): Promise<AiHatasi> {
   if (res.status === 400 && /API[ _]key/i.test(await res.text().catch(() => ''))) {
     return new AiHatasi('YETKI')
   }
-  return new AiHatasi('AG_HATASI', res.status === 503)
+  return new AiHatasi(res.status === 503 ? 'YOGUN' : 'AG_HATASI')
 }
 
 export function geminiSaglayici(anahtar: string, model: string): AiSaglayici {

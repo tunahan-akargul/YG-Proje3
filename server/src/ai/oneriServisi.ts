@@ -6,10 +6,10 @@ import { ciktiSemasi, kullaniciMesaji, PROMPT_SURUMU, SISTEM_MESAJI } from './pr
 import type { AiIstegi, AiSaglayici, AiYaniti } from './saglayici.js'
 
 export const ZAMAN_ASIMI_MS = 15_000
-// Şemaya uymayan yanıtta (D-1) veya sağlayıcı yoğunken (HTTP 503) yeniden denenir.
-// Sınır ikisi için ortaktır: bir öneri en fazla iki istek harcar.
-const EN_FAZLA_DENEME = 2
-const YOGUNLUK_BEKLEME_MS = 1_000
+// Sağlayıcı yoğunken (HTTP 503) bu sürelerle artarak beklenir; bir öneri en fazla 4 istek harcar.
+const YOGUNLUK_BEKLEMELERI_MS = [1_000, 2_000, 3_000]
+// Şemaya uymayan yanıtta (D-1) yalnızca bir kez yeniden denenir.
+const EN_FAZLA_SEMA_HATASI = 2
 
 export interface UretilenOneri extends DogrulanmisOneri {
   model_adi: string
@@ -34,19 +34,24 @@ export function adaysizSonuc(model: string, baglam: DogrulamaBaglami): UretilenO
   return { ...sonuc.oneri, model_adi: model, model_surumu: model, prompt_surumu: PROMPT_SURUMU }
 }
 
-/** Sağlayıcı yoğunsa ve deneme hakkı varsa kısa süre bekleyip null döner; diğer hatalar fırlatılır. */
-async function dene(
+/** İstek gönderir; sağlayıcı yoğunsa kalan bekleme hakları ve süre bitene kadar yeniden dener. */
+async function yogunluktaDene(
   saglayici: AiSaglayici,
   istek: AiIstegi,
-  sonDeneme: boolean,
-): Promise<AiYaniti | null> {
-  try {
-    return await saglayici.uret(istek)
-  } catch (err) {
-    if (sonDeneme || !(err instanceof AiHatasi && err.yogunluk)) throw err
-    await bekle(YOGUNLUK_BEKLEME_MS)
-    if (istek.sinyal.aborted) throw new AiHatasi('ZAMAN_ASIMI')
-    return null
+  beklemeler: number[],
+): Promise<AiYaniti> {
+  for (;;) {
+    try {
+      return await saglayici.uret(istek)
+    } catch (err) {
+      const sure = err instanceof AiHatasi && err.kod === 'YOGUN' ? beklemeler.shift() : undefined
+      if (sure === undefined) throw err
+      try {
+        await bekle(sure, undefined, { signal: istek.sinyal })
+      } catch {
+        throw err // Süre beklerken doldu; asıl neden yoğunluktur.
+      }
+    }
   }
 }
 
@@ -62,22 +67,21 @@ export async function oneriUret(
   const adayKodlari = girdi.aday_dersler.map((d) => d.kod)
   const kimlik = { model_adi: saglayici.model_adi, prompt_surumu: PROMPT_SURUMU }
 
-  // Süre iki denemenin toplamı içindir: kullanıcı en fazla 15 sn bekler.
+  // Süre bütün denemelerin toplamıdır: kullanıcı en fazla 15 sn bekler.
   const sinyal = AbortSignal.timeout(ZAMAN_ASIMI_MS)
   const baslangic = Date.now()
 
-  for (let deneme = 1; deneme <= EN_FAZLA_DENEME; deneme++) {
-    const yanit = await dene(
-      saglayici,
-      {
-        sistem: SISTEM_MESAJI,
-        kullanici: kullaniciMesaji(girdi),
-        cikti_semasi: ciktiSemasi(adayKodlari),
-        sinyal,
-      },
-      deneme === EN_FAZLA_DENEME,
-    )
-    if (!yanit) continue
+  const beklemeler = [...YOGUNLUK_BEKLEMELERI_MS]
+  const istek: AiIstegi = {
+    sistem: SISTEM_MESAJI,
+    kullanici: kullaniciMesaji(girdi),
+    cikti_semasi: ciktiSemasi(adayKodlari),
+    sinyal,
+  }
+
+  for (let deneme = 1; deneme <= EN_FAZLA_SEMA_HATASI; deneme++) {
+    // Beklemeler iki turda ortaktır; şema denemesi yoğunluk hakkından düşülür.
+    const yanit = await yogunluktaDene(saglayici, istek, beklemeler)
     const sonuc = aiYanitiniDogrula(yanit.metin, baglam)
     // Günlükte hedef metni, istek gövdesi ve yanıt yer almaz (ai-tasarimi.md §9).
     console.info(
@@ -85,6 +89,9 @@ export async function oneriUret(
     )
     if (!sonuc.gecerli) {
       console.warn('[ai] şema sorunları:', sonuc.sorunlar.map((s) => `${s.yol}:${s.kod}`).join(', '))
+      // Hiç bekleme hakkı kalmadıysa 4 istek harcanmıştır.
+      if (beklemeler.length === 0) break
+      beklemeler.pop()
       continue
     }
     const adayDisi = [

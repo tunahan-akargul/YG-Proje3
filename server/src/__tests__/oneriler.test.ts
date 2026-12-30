@@ -32,6 +32,15 @@ vi.mock('../db.js', () => ({
   },
 }))
 
+// Yeniden deneme beklemeleri testte gerçekten beklenmez; süreler kaydedilir.
+const beklemeler: number[] = []
+vi.mock('node:timers/promises', () => ({
+  setTimeout: async (ms: number, _deger: unknown, o?: { signal?: AbortSignal }) => {
+    o?.signal?.throwIfAborted()
+    beklemeler.push(ms)
+  },
+}))
+
 const { createApp } = await import('../app.js')
 const { gunBasi, GUNLUK_ISTEK_SINIRI } = await import('../ai/istekSiniri.js')
 const { hedefMaskele, etiketSadelestir } = await import('../ai/girdi.js')
@@ -255,26 +264,42 @@ describe('POST /api/oneriler — güvenli hata akışı (AC-06, AC-14)', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
-  it('sağlayıcı yoğunsa (503) bir kez yeniden dener', async () => {
-    fetchMock.mockImplementationOnce(async () => new Response('{}', { status: 503 }))
+  const yogun = async () => new Response('{}', { status: 503 })
+
+  it('sağlayıcı yoğunsa artan aralıklarla dener, dördüncü istekte öneriyi döner', async () => {
+    beklemeler.length = 0
+    fetchMock.mockImplementationOnce(yogun).mockImplementationOnce(yogun).mockImplementationOnce(yogun)
     expect((await iste()).status).toBe(200)
-    expect(fetchMock).toHaveBeenCalledTimes(2)
+    expect(fetchMock).toHaveBeenCalledTimes(4)
+    expect(beklemeler).toEqual([1000, 2000, 3000])
+  })
+
+  it('dört istekte de yoğunsa durur, yoğunluk mesajı verir ve AG_HATASI kaydeder', async () => {
+    fetchMock.mockImplementation(yogun)
+    const res = await iste()
+    expect(res.status).toBe(503)
+    expect(res.body.hata_kodu).toBe('YOGUN')
+    expect(res.body.error).toContain('yoğun')
+    expect(fetchMock).toHaveBeenCalledTimes(4)
+    expect(JSON.stringify(oneriCreate.mock.calls.at(-1))).toContain('AG_HATASI')
   })
 
   it.each([
-    ['iki kez yoğunsa', 503, 'AG_HATASI'],
-    ['yoğunluktan sonra yanıt şema dışıysa', 200, 'SEMA'],
-  ])('%s ikiden fazla istek göndermez', async (_ad, ikinci, kod) => {
-    fetchMock.mockImplementation(async () => new Response('{}', { status: ikinci }))
-    fetchMock.mockImplementationOnce(async () => new Response('{}', { status: 503 }))
+    ['araya giren yoğunlukta', [503, 200, 503, 200], 'SEMA', 4],
+    ['üç yoğunluktan sonra', [503, 503, 503, 200], 'SEMA', 4],
+    ['şema hatasından sonra süren yoğunlukta', [200, 503, 503, 503], 'YOGUN', 4],
+  ])('%s toplam dört isteği aşmaz', async (_ad, durumlar, kod, sayi) => {
+    fetchMock.mockImplementation(async () => new Response('{}', { status: 503 }))
+    for (const status of durumlar)
+      fetchMock.mockImplementationOnce(async () => new Response('{}', { status }))
     expect((await iste()).body.hata_kodu).toBe(kod)
-    expect(fetchMock).toHaveBeenCalledTimes(2)
+    expect(fetchMock).toHaveBeenCalledTimes(sayi)
   })
 
   it('beklerken süre dolarsa yeniden istek göndermez', async () => {
     vi.spyOn(AbortSignal, 'timeout').mockReturnValue(AbortSignal.abort())
-    fetchMock.mockImplementation(async () => new Response('{}', { status: 503 }))
-    expect((await iste()).body.hata_kodu).toBe('ZAMAN_ASIMI')
+    fetchMock.mockImplementation(yogun)
+    expect((await iste()).body.hata_kodu).toBe('YOGUN')
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 

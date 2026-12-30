@@ -2,7 +2,7 @@ import { Router, type RequestHandler } from 'express'
 import { z } from 'zod'
 import { prisma } from '../db.js'
 import { aiGirdisiOlustur } from '../ai/girdi.js'
-import { AI_HATALARI, AiHatasi, saglayiciHatasiMi } from '../ai/hatalar.js'
+import { AI_HATALARI, AiHatasi, kayitKodu } from '../ai/hatalar.js'
 import { gunlukSiniriDenetle, tekIstekle } from '../ai/istekSiniri.js'
 import {
   gecmisiGetir,
@@ -140,9 +140,8 @@ onerilerRouter.post('/', async (req, res) => {
           tumunu_kabul_edilebilir: oneri.tumunu_kabul_edilebilir,
         })
       } catch (err) {
-        if (err instanceof AiHatasi && saglayiciHatasiMi(err.kod)) {
-          await hatayiKaydet(bilgi, err.kod, saglayici.model_adi)
-        }
+        const kod = err instanceof AiHatasi ? kayitKodu(err.kod) : null
+        if (kod) await hatayiKaydet(bilgi, kod, saglayici.model_adi)
         throw err
       }
     })
