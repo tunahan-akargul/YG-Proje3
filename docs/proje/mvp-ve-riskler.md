@@ -92,7 +92,7 @@ Canlı demo ve teslim henüz yapılmadığı için R-01, R-04, R-10 ve R-12 tesl
 | R-06 | Gerçekleşmedi | Yalnızca sentetik veri kullanılıyor; şemada ad, TC veya e-posta alanı yok. |
 | R-07 | **Gerçekleşti, giderildi** | Bazı görevler yeniden dağıtıldı; ayrıntı [katki-raporu.md](katki-raporu.md) §2. |
 | R-08 | **Gerçekleşti, kısmen açık** | #13 iki PR'da yazıldı (#28 birleşti, #30 çakışmalı ve açık). |
-| R-09 | Kısmen gerçekleşti | PWA'ya MVP issue'ları kapandıktan sonra başlandı, ancak FR-01 profil ekranının eksik olduğu sonradan görüldü. |
+| R-09 | Gerçekleşti, giderildi | PWA'ya MVP issue'ları kapandıktan sonra başlandı, ancak FR-01 profil ekranının eksik olduğu sonradan görüldü. Ekran PR #61'de eklendi. |
 | R-10 | Açık | Temiz kurulum provası ve yedek ekran kaydı yapılmadı. |
 | R-11 | **Kısmen gerçekleşti** | JSON çıktısı çoğunlukla geçerli. `gemini-3.5-flash-lite` bazen Türkçe karakter kullanmıyor. |
 | R-12 | İzleniyor | README, kılavuz ve AI belgesi tamam. Rapor PDF'i, kişi puanları ve teslim kaldı. |

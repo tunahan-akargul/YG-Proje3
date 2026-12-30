@@ -10,7 +10,7 @@
 
 | Üye | GitHub | Birleşen PR | Açık PR |
 |-----|--------|-------------|---------|
-| Tunahan Akargül (Lider) | `tunahan-akargul` | #1, #21, #22, #23, #27, #28, #29, #50, #51, #52, #54 | #53, #55, #56, #57, #58, #59 |
+| Tunahan Akargül (Lider) | `tunahan-akargul` | #1, #21, #22, #23, #27, #28, #29, #50, #51, #52, #54 | #53, #55, #56, #57, #58, #59, #60, #61 |
 | Tarık Kılıç (Analist) | `TedT002` | #20, #48, #49 | — |
 | Ayşe Yurtseven (Test/Kalite) | `ayseyurtseven` | #25, #26 | #30 |
 | Oğuzhan İnce (Dokümantasyon/Sunum) | `7Oguzhan7` | #24, #47 | — |
@@ -39,6 +39,8 @@ Satır sayısı bilerek yazılmamıştır: bağımlılık kilidi, sentetik veri 
 | Varsayılan AI modeli ve yoğunlukta yeniden deneme | #36, PR #58 | Açık PR |
 | Rapor, slayt ve demo senaryosunun güncellenmesi | #43, PR #59 | Açık PR |
 | Katkı raporu ve risk durumu | #44, PR #53 | Açık PR |
+| Sürüm notları ve teslim kontrol listesi | #45, PR #60 | Açık PR |
+| Profil ekranı ve doğru dönemle açılış | #40, PR #61 | Açık PR |
 | PR incelemesi (onay) | PR #24, #25, #47, #48, #49 | Tamam |
 
 ### Tarık Kılıç
@@ -87,17 +89,17 @@ Ayşe Yurtseven'e atanan #13, #34, #35, #36, #40 ve #41 için birleşen veya aç
 - **Engel:** Gemini ücretsiz katmanı 30.12.2026'da sık sık yanıt vermedi. İlk model 18 isteğin 3'üne, yeni model 12'sine yanıt verdi. Model değişikliği ve tek yeniden deneme PR #58'de.
 
 ### Hafta 4 — Doğrulama, dokümantasyon ve teslim (hedef 15.01.2027)
-- **Açık PR:** #40 kabul testleri (PR #55), #43 rapor ve sunum (PR #59), #44 katkı raporu (PR #53), #46 PWA (PR #56).
-- **Başlamadı:** #45 sürüm etiketi, LMS teslimi ve canlı demo.
+- **Açık PR:** #40 kabul testleri (PR #55), #43 rapor ve sunum (PR #59), #44 katkı raporu (PR #53), #46 PWA (PR #56), profil ekranı (PR #61).
+- **Hazırlanıyor:** #45 sürüm notları ve teslim listesi (PR #60). Sürüm etiketi, LMS teslimi ve canlı demo yapılmadı.
 - **Engel:** Açık PR'lar ekip onayı bekliyor. PR #30 `main` ile çakışıyor; kapatılıp kapatılmayacağına ekip karar verecek.
-- **Bilinen eksikler:** profil düzenleme ekranı yok (K-01); plan ve AI ekranları yanlış dönemle açılıyor (K-02). Ayrıntı: PR #55.
+- **Düzeltilen:** kabul testlerinde bulunan profil ekranı eksiği (K-01) ve yanlış dönemle açılış (K-02) PR #61'de giderildi.
 - _Hafta sürüyor; bu not teslimden önce tamamlanacak._
 
 ## 4. Haftalık kontrol soruları (30.12.2026)
 
 | Soru | Yanıt |
 |------|-------|
-| Verilen iş gerçekten çalışıyor mu? | Evet, bilinen eksiklerle. 41 uçtan uca test gerçek veri tabanında geçti (PR #55). Ana demo adımları arayüzde, gerçek AI önerisiyle denendi (PR #59). Temiz kurulum süresi ölçülmedi. |
+| Verilen iş gerçekten çalışıyor mu? | Evet. 41 uçtan uca test gerçek veri tabanında geçti (PR #55). Ana demo adımları arayüzde, gerçek AI önerisiyle denendi (PR #59). Temiz kurulum süresi ölçülmedi. |
 | Geliştirici katkıları izlenebilir mi? | Evet; her üyenin kendi hesabından birleşmiş en az bir PR'ı ve kod katkısı var. |
 | PR'lar onaylandı mı? | Kısmen. #22–#25 ve #47–#49 onaylı. #1, #20, #21, #26–#29, #50–#52 ve #54 GitHub'da onay kaydı olmadan birleşti. Kalan PR'lar için onay alınmalı. |
 | Riskler ve engeller kayıtlı mı? | Evet; [mvp-ve-riskler.md](mvp-ve-riskler.md) §3.2 ve bu belgenin §3 bölümü. |
