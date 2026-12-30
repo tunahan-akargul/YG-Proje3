@@ -3,12 +3,12 @@ import { z } from 'zod'
 import { prisma } from '../db.js'
 import { kontrolEt } from '../rules/index.js'
 import { donemEslestir, katalogEslestir, kayitEslestir } from '../rules/dbEslestirme.js'
+import { ogrenciYetkisi } from '../auth/yetki.js'
 import { gecersizGovde, idOku, sunucuHatasi } from '../lib/http.js'
 
 export const planlarRouter = Router()
 
-// NOT: Kimlik doğrulama/yetkilendirme (öğrenci yalnız kendi planını doğrulayabilir/kaydedebilir) bu
-// issue'nun kapsamı dışındadır; FR-11 / P3-20 ile eklenecek. O zamana kadar uçlar korumasızdır.
+// Öğrenci id'si URL yolunda olmadığı için yetki her uçta ogrenciYetkisi ile denetlenir (FR-11.2).
 
 // Bir dönemde makul ders sayısının çok üstünde, ama istek boyutunu/işlem yükünü sınırlayan
 // bir üst sınır (DoS önlemi). Gerçek AKTS sınırını KR-02 uygular, burası yalnızca güvenlik tavanıdır.
@@ -125,6 +125,7 @@ planlarRouter.get('/', async (req, res) => {
   const donem_kodu = donemSonuc.data
 
   try {
+    if (!(await ogrenciYetkisi(res, ogrenci_id, 'oku'))) return
     const [ogrenci, dersler, donemler] = await kuralVerisiGetir(ogrenci_id)
     if (!ogrenci) {
       res.status(404).json({ error: 'Öğrenci bulunamadı.' })
@@ -194,6 +195,7 @@ planlarRouter.put('/', async (req, res) => {
   const { ogrenci_id, donem_kodu, ders_kodlari, durum, kaynak_oneri_id } = govde.data
 
   try {
+    if (!(await ogrenciYetkisi(res, ogrenci_id, 'yaz'))) return
     const [ogrenci, dersler, donemler] = await kuralVerisiGetir(ogrenci_id)
     if (!ogrenci) {
       res.status(404).json({ error: 'Öğrenci bulunamadı.' })
@@ -229,6 +231,18 @@ planlarRouter.put('/', async (req, res) => {
         error: `Katalogda bulunmayan ders kodları kaydedilemez: ${bilinmeyenKodlar.join(', ')}`,
       })
       return
+    }
+
+    // Plan yalnızca aynı öğrencinin aynı döneme ait önerisine bağlanabilir (FR-04.4, ER §5).
+    if (typeof kaynak_oneri_id === 'number') {
+      const oneri = await prisma.aiOneri.findUnique({
+        where: { id: kaynak_oneri_id },
+        select: { ogrenci_id: true, donem_id: true },
+      })
+      if (oneri?.ogrenci_id !== ogrenci_id || oneri.donem_id !== donem.id) {
+        res.status(400).json({ error: 'Kaynak öneri bu öğrenciye ve döneme ait değil.' })
+        return
+      }
     }
 
     const kayitliPlan = await prisma.$transaction(async (tx) => {
@@ -288,6 +302,8 @@ planlarRouter.post('/dogrula', async (req, res) => {
   const { ogrenci_id, donem_kodu, ders_kodlari } = govde.data
 
   try {
+    // Plan kaydetmez, yalnızca denetler; bu yüzden okuma yetkisi yeterlidir.
+    if (!(await ogrenciYetkisi(res, ogrenci_id, 'oku'))) return
     const [ogrenci, dersler, donemler] = await kuralVerisiGetir(ogrenci_id)
 
     if (!ogrenci) {

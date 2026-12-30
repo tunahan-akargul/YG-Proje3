@@ -2,6 +2,7 @@ import { Router } from 'express'
 import bcrypt from 'bcryptjs'
 import { z } from 'zod'
 import { prisma } from '../db.js'
+import { gorunurOgrenciler, kullanici as oturumdaki } from '../auth/yetki.js'
 import { gecersizGovde, idOku, prismaKodu, sunucuHatasi } from '../lib/http.js'
 import {
   gecerMi,
@@ -14,8 +15,7 @@ import type { Donem, KatalogDersi, OgrenciKaydi } from '../rules/tipler.js'
 
 export const ogrencilerRouter = Router()
 
-// NOT: Kimlik doğrulama/yetkilendirme (öğrenci yalnız kendi profilini görür, danışman
-// yalnız kendi öğrencilerini) bu issue'nun kapsamı dışındadır; FR-11 / P3-20 ile eklenecek.
+// Erişim kuralları app.ts'te uygulanır (auth/yetki.ts); burada yalnızca liste ve alan düzeyi kontroller var.
 
 // Yanıtta dönecek alanlar. parola_hash ASLA seçilmez; böylece yanlışlıkla sızamaz (NFR-11).
 const ogrenciAlanlari = {
@@ -54,10 +54,11 @@ const guncellemeSemasi = profilSemasi
   .partial()
   .refine((g) => Object.keys(g).length > 0, { message: 'En az bir alan gönderilmelidir.' })
 
-// GET /api/ogrenciler — tüm öğrenciler (id sırasıyla)
+// GET /api/ogrenciler — oturumun görebileceği öğrenciler (id sırasıyla)
 ogrencilerRouter.get('/', async (_req, res) => {
   try {
     const ogrenciler = await prisma.ogrenci.findMany({
+      where: gorunurOgrenciler(oturumdaki(res)),
       select: ogrenciAlanlari,
       orderBy: { id: 'asc' },
     })
@@ -334,6 +335,12 @@ ogrencilerRouter.put('/:id', async (req, res) => {
   const govde = guncellemeSemasi.safeParse(req.body)
   if (!govde.success) {
     gecersizGovde(res, govde.error)
+    return
+  }
+
+  // Danışman ataması erişim yetkisi verir; öğrenci kendi danışmanını değiştiremez.
+  if (govde.data.danisman_id !== undefined && oturumdaki(res).rol !== 'YONETICI') {
+    res.status(403).json({ error: 'Danışman ataması yalnızca yönetici tarafından değiştirilebilir.' })
     return
   }
 

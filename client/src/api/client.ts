@@ -11,6 +11,18 @@ export class ApiError extends Error {
   }
 }
 
+let oturumBitti: (() => void) | null = null
+
+/** Oturum varken bir istek 401 alırsa çağrılacak işlev. */
+export function oturumBitinceCagir(islev: () => void): void {
+  oturumBitti = islev
+}
+
+// Giriş uçlarının 401'i "oturum bitti" değil, "parola yanlış" veya "giriş yapılmamış" demektir.
+function oturumuDenetle(path: string, status: number): void {
+  if (status === 401 && !path.startsWith('/auth/')) oturumBitti?.()
+}
+
 async function parseJsonSafe(res: Response): Promise<unknown> {
   try {
     return await res.json()
@@ -22,6 +34,7 @@ async function parseJsonSafe(res: Response): Promise<unknown> {
 export async function apiGet<T>(path: string): Promise<T> {
   const res = await fetch(`/api${path}`)
   if (!res.ok) {
+    oturumuDenetle(path, res.status)
     const body = await parseJsonSafe(res)
     const msg =
       typeof (body as { error?: unknown } | null)?.error === 'string'
@@ -43,6 +56,7 @@ export async function apiSend<T>(
     body: payload !== undefined ? JSON.stringify(payload) : undefined,
   })
   if (!res.ok) {
+    oturumuDenetle(path, res.status)
     const body = await parseJsonSafe(res)
     const msg =
       typeof (body as { error?: unknown } | null)?.error === 'string'
@@ -175,4 +189,49 @@ export interface DonemPlaniDto {
   guncelleme_zamani: string
   ders_kodlari: string[]
   kontrol: KontrolSonucu
+}
+
+export type OneriKuralDurumu = 'UYGUN' | 'UYARI' | 'ENGEL'
+export type OneriDurumuDto = 'BEKLIYOR' | 'KABUL' | 'RET' | 'DUZENLENDI' | 'BOS' | 'HATA'
+export type BelirsizlikDto = 'DUSUK' | 'ORTA' | 'YUKSEK'
+
+export interface AiOneriDetayDto {
+  id?: number
+  onerilen_kod: string
+  ders_adi?: string
+  akts?: number
+  oncelik: number
+  gerekce: string
+  kullanilan_girdiler: string[]
+  kural_durumu: OneriKuralDurumu
+  kural_ihlalleri: KuralIhlali[]
+  kullanici_karari?: 'KABUL' | 'RET' | null
+}
+
+export interface OgrenmeOnerisiDto {
+  baslik: string
+  aciklama: string
+  ilgili_ders?: string
+}
+
+export interface AiOneriDto {
+  /** Alınabilecek ders olmadığı için AI'a sorulmayan sonuç kaydedilmez ve id almaz. */
+  id: number | null
+  ogrenci_id: number
+  donem_kodu: string
+  durum: OneriDurumuDto
+  hata_kodu?: string | null
+  genel_gerekce: string | null
+  belirsizlik: BelirsizlikDto | null
+  belirsizlik_nedeni?: string | null
+  uyarilar: string[]
+  ogrenme_onerileri: OgrenmeOnerisiDto[]
+  model_adi: string
+  model_surumu: string
+  prompt_surumu: string
+  olusturma_zamani: string
+  karar_zamani?: string | null
+  tavsiye_etiketi?: string
+  tumunu_kabul_edilebilir?: boolean
+  detaylar: AiOneriDetayDto[]
 }
