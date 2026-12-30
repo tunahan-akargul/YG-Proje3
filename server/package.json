@@ -15,7 +15,8 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
     "db:reset": "prisma migrate reset",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "ai:degerlendir": "tsx src/degerlendirme/calistir.ts"
   },
   "engines": {
     "node": ">=22"
