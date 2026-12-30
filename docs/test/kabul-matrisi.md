@@ -12,7 +12,7 @@
 | İstemci testleri (regresyon) | 22/22 geçti |
 | Kabul kriterleri | 16 geçti, 2 kısmen (AC-04, AC-08) |
 | Açık kritik kusur | Yok |
-| Açık diğer kusur | 2 (§5) |
+| Açık diğer kusur | Yok; K-01 ve K-02 PR #61'de düzeltildi (§5) |
 
 ## 2. Yöntem
 
@@ -35,7 +35,7 @@ Başka bir PostgreSQL için `E2E_DATABASE_URL` tanımlanır.
 
 | FR | AC | E2E | Diğer test | Sonuç |
 |---|---|---|---|---|
-| FR-01 Profil | AC-16 Profil doğrulama, hesaplanan özet | AC-16 (hedef sınırları; 6 öğrencinin özeti) | `ogrenciler`, `ogrenciGecmis` | Geçti (API). Ekran eksik: K-01 |
+| FR-01 Profil | AC-16 Profil doğrulama, hesaplanan özet | AC-16 (hedef sınırları; 6 öğrencinin özeti) | `ogrenciler`, `ogrenciGecmis` | Geçti. Ekran PR #61'de eklendi (K-01) |
 | FR-02 Katalog | AC-08 Temiz kurulum | AC-08 (seed sayıları) | `guvenlik` (anahtar taraması) | Kısmen: süre ölçülmedi |
 | FR-02 Katalog | AC-17 Katalog bütünlüğü | AC-17 (veri tabanı kısıtları) | `dersler` (400 ve 409 yanıtları) | Geçti |
 | FR-03 Geçmiş | AC-18 Son not ve özet | AC-18 (FIZ101 FF→DC) | `ogrenciGecmis`, `AkademikGecmisView` | Geçti |
@@ -72,8 +72,8 @@ Plan kaydetme ve AI kararı ekrandan elle denenmedi; bu adımlar API ve istemci 
 
 | No | Kusur | Gereksinim | Önem | Durum |
 |---|---|---|---|---|
-| K-01 | Öğrencinin hedefini, sınıfını ve ilgi alanlarını düzenleyeceği **profil ekranı yok**. API çalışıyor. | FR-01.1, FR-01.2 | Orta | Açık |
-| K-02 | Dönem Planı ve AI Öneriler ekranları planlama dönemi (2027-BAHAR) yerine listedeki son dönemle (2027-GUZ) açılıyor. Kullanıcı yanlış döneme plan yapabilir. | FR-04.1 | Düşük | Açık |
+| K-01 | Öğrencinin hedefini, sınıfını ve ilgi alanlarını düzenleyeceği **profil ekranı yok**. API çalışıyor. | FR-01.1, FR-01.2 | Orta | PR #61'de düzeltildi |
+| K-02 | Dönem Planı ve AI Öneriler ekranları planlama dönemi (2027-BAHAR) yerine listedeki son dönemle (2027-GUZ) açılıyor. Kullanıcı yanlış döneme plan yapabilir. | FR-04.1 | Düşük | PR #61'de düzeltildi |
 | K-03 | Logo bağlantısının dokunma hedefi 37 px. | NFR-01 | Düşük | Düzeltildi |
 
 ## 6. Testler gerçekten hata yakalıyor mu?
