@@ -3,6 +3,7 @@ import { ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { baglantiyiDene, cevrimdisi } from '@/stores/baglanti'
 import { sonPlaniOku } from '@/stores/sonPlan'
+import { donemAdi } from '@/lib/metin'
 
 const plan = sonPlaniOku()
 const saklamaZamani = plan && new Date(plan.saklama_zamani).toLocaleString('tr-TR')
@@ -43,7 +44,7 @@ watch(
     </button>
 
     <section v-if="plan" class="card" aria-labelledby="son-plan-baslik">
-      <h2 id="son-plan-baslik">Son plan · {{ plan.donem_kodu }}</h2>
+      <h2 id="son-plan-baslik">Son plan · {{ donemAdi(plan.donem_kodu) }}</h2>
       <p class="muted">
         {{ plan.takma_ad }} · {{ plan.durum === 'KESINLESTIRILDI' ? 'Kesinleştirildi' : 'Taslak' }} ·
         {{ plan.toplam_akts }} / {{ plan.max_akts }} AKTS

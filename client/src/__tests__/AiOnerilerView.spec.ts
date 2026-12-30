@@ -103,7 +103,7 @@ describe('AiOnerilerView (#33)', () => {
 
     expect(wrapper.text()).toContain('BIL304')
     expect(wrapper.text()).toContain('Bu öneride kullanılan bilgiler:')
-    expect(wrapper.text()).toContain('ilgi:yapay-zeka')
+    expect(wrapper.text()).toContain('İlgi: yapay zeka')
     expect(wrapper.text()).toContain('✅ Uygun')
     expect(wrapper.text()).toContain('⛔ Kural İhlali')
 
@@ -124,14 +124,17 @@ describe('AiOnerilerView (#33)', () => {
     expect(putBody.ders_kodlari).not.toContain('BIL999')
   })
 
-  it('AC-06: AI hatasında Türkçe güvenli mesaj ve manuel plan bağlantısı gösterir', async () => {
+  it.each([
+    [{ error: 'Servis kapalı' }, 'AI servisi şu anda yanıt vermiyor'],
+    [{ error: 'AI servisi şu anda yoğun.', hata_kodu: 'YOGUN' }, 'AI servisi şu anda yoğun.'],
+  ])('AC-06: AI hatasında Türkçe güvenli mesaj ve manuel plan bağlantısı gösterir', async (govde, mesaj) => {
     vi.stubGlobal(
       'fetch',
       vi.fn(async (url: string, init?: RequestInit) => {
         if (url === '/api/ogrenciler') return { ok: true, json: async () => mockOgrenciler }
         if (url === '/api/donemler') return { ok: true, json: async () => mockDonemler }
         if (url === '/api/oneriler' && init?.method === 'POST') {
-          return { ok: false, status: 503, json: async () => ({ error: 'Servis kapalı' }) }
+          return { ok: false, status: 503, json: async () => govde }
         }
         return { ok: false, status: 404, json: async () => ({ error: 'Bulunamadı' }) }
       }),
@@ -148,7 +151,7 @@ describe('AiOnerilerView (#33)', () => {
     await alBtn!.trigger('click')
     await flushPromises()
 
-    expect(wrapper.text()).toContain('AI servisi şu anda yanıt vermiyor')
+    expect(wrapper.text()).toContain(mesaj)
     expect(wrapper.find('a[href="/donem-plani"]').exists()).toBe(true)
   })
 })

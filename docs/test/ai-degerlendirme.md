@@ -53,7 +53,7 @@ E-07'de ekran mesajı ve manuel planlama #35 ve #40 testlerinde doğrulandı. E-
 
 | No | Bulgu | Etki |
 |---|---|---|
-| B-01 | Ücretsiz katman sık sık yanıt vermiyor. Uygulama 503 hatasında yeniden denemiyor. | Canlı demoda AI adımı başarısız olabilir. Yedek akış hazır tutulmalı. |
+| B-01 | Ücretsiz katman sık sık yanıt vermiyor. Ölçüm sırasında uygulama 503 hatasında yeniden denemiyordu; sonradan 15 sn içinde en fazla 4 deneme eklendi. | Canlı demoda AI adımı başarısız olabilir. Yedek akış hazır tutulmalı. |
 | B-02 | Lite model bazı yanıtları Türkçe karakter kullanmadan yazdı ("secilmistir"); bir gerekçede anlamsız sözcük var ("onuruyoruz"). | Okunabilirlik düşüyor (NFR-15). |
 | B-03 | E-04'te az bilgiye rağmen belirsizlik DUSUK yazıldı. | Belirsizlik alanına tek başına güvenilmemeli. |
 | B-04 | E-01'de model çakışan iki dersi birlikte önerdi. | Kural motoru yakaladı; AC-05 gerçek modelle de çalıştı. |

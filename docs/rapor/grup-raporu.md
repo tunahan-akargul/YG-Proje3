@@ -47,7 +47,7 @@ flowchart LR
 - **Sağlayıcı ve Model:** Google Gemini API ücretsiz katmanı, `gemini-3.5-flash-lite` (`$0` maliyet, `AI_PROVIDER` / `AI_MODEL` / `AI_API_KEY` üzerinden sağlayıcı soyutlaması — [ai-saglayici-plani.md](../proje/ai-saglayici-plani.md)).
 - **İki Aşamalı Kural Doğrulaması:** (1) Ön filtre ile AI'ya yalnızca alınabilir aday dersler verilir; (2) LLM çıktısı `zod` şema doğrulamasından ve deterministik kural motorundan tekrar geçer.
 - **Veri Minimizasyonu ve Mahremiyet (`NFR-03`, `NFR-09`):** AI isteğinde öğrenci ID'si, takma ad, danışman, harf notu ve GNO yer almaz. Hedef metni maskelenir. Ham prompt ve ham yanıt veri tabanında saklanmaz.
-- **Hata Dayanıklılığı (`FR-09`, `NFR-05`):** 15 sn zaman aşımı, sağlayıcı yoğunken veya yanıt şemaya uymadığında tek yeniden deneme, günlük 20 istek sınırı, 429/ağ/şema hatalarında teknik ayrıntı sızdırmadan manuel planlamaya kesintisiz geçiş. Ayrıntı: [docs/ai-akisi.md](../ai-akisi.md).
+- **Hata Dayanıklılığı (`FR-09`, `NFR-05`):** 15 sn zaman aşımı, sağlayıcı yoğunken en fazla üç, yanıt şemaya uymadığında tek yeniden deneme, günlük 20 istek sınırı, 429/ağ/şema hatalarında teknik ayrıntı sızdırmadan manuel planlamaya kesintisiz geçiş. Ayrıntı: [docs/ai-akisi.md](../ai-akisi.md).
 
 ---
 
@@ -81,7 +81,7 @@ Kaynak: [ai-degerlendirme.md](../test/ai-degerlendirme.md). Altı vaka üçer ke
 
 Gerçek model kural dışı ders önermediği için ENGEL davranışı taklit yanıtlarla sınandı: 10 çelişki, 9 şema ve 4 enjeksiyon vakasının tamamı geçti.
 
-**Erişilebilirlik bulgusu:** İlk varsayılan model `gemini-helium` 18 isteğin yalnızca 3'üne, `gemini-3.5-flash-lite` 12'sine yanıt verdi. Kalanı Google tarafındaki yoğunluk ve bir şema hatasından sonra gelen yoğunluktu. Bu yüzden varsayılan model değiştirildi ve yoğunlukta tek yeniden deneme eklendi. Sonraki 6 isteğin 4'ü yanıtlandı; 2'si yeniden deneme sayesindeydi.
+**Erişilebilirlik bulgusu:** İlk varsayılan model `gemini-helium` 18 isteğin yalnızca 3'üne, `gemini-3.5-flash-lite` 12'sine yanıt verdi. Kalanı Google tarafındaki yoğunluk ve bir şema hatasından sonra gelen yoğunluktu. Bu yüzden varsayılan model değiştirildi ve yoğunlukta tek yeniden deneme eklendi. Sonraki 6 isteğin 4'ü yanıtlandı; 2'si yeniden deneme sayesindeydi. Yoğunluk sürdüğü için sınır daha sonra 15 saniye içinde 4 isteğe çıkarıldı.
 
 **Kalite bulgusu:** Lite model bazı yanıtlarda Türkçe karakter kullanmadı ve geçmişi olmayan öğrencide belirsizliği düşük gösterdi.
 

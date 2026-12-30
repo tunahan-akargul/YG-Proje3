@@ -4,7 +4,12 @@
 /** Sağlayıcı çağrısından doğan hatalar; veri tabanındaki HataKodu enum'u ile aynıdır. */
 export const SAGLAYICI_HATALARI = ['ZAMAN_ASIMI', 'AG_HATASI', 'KOTA', 'YETKI', 'SEMA'] as const
 export type SaglayiciHataKodu = (typeof SAGLAYICI_HATALARI)[number]
-export type AiHataKodu = SaglayiciHataKodu | 'GUNLUK_SINIR' | 'AI_KAPALI' | 'ISTEK_SURUYOR'
+export type AiHataKodu =
+  | SaglayiciHataKodu
+  | 'YOGUN'
+  | 'GUNLUK_SINIR'
+  | 'AI_KAPALI'
+  | 'ISTEK_SURUYOR'
 
 export const AI_HATALARI: Record<AiHataKodu, { durum: number; mesaj: string }> = {
   ZAMAN_ASIMI: {
@@ -14,6 +19,12 @@ export const AI_HATALARI: Record<AiHataKodu, { durum: number; mesaj: string }> =
   AG_HATASI: {
     durum: 503,
     mesaj: 'AI şu anda yanıt vermiyor. Planınızı manuel olarak oluşturabilirsiniz.',
+  },
+  // Sağlayıcı HTTP 503 döndü: kısa süre sonra yeniden denenebilir.
+  YOGUN: {
+    durum: 503,
+    mesaj:
+      "Google'ın AI servisi şu anda yoğun. Yaklaşık yarım dakika sonra tekrar deneyin veya planınızı manuel olarak oluşturun.",
   },
   KOTA: { durum: 429, mesaj: 'AI kullanım sınırına ulaşıldı. Daha sonra tekrar deneyin.' },
   YETKI: {
@@ -35,18 +46,18 @@ export const AI_HATALARI: Record<AiHataKodu, { durum: number; mesaj: string }> =
   ISTEK_SURUYOR: { durum: 409, mesaj: 'Devam eden bir AI isteğiniz var. Lütfen bekleyin.' },
 }
 
-export const saglayiciHatasiMi = (kod: AiHataKodu): kod is SaglayiciHataKodu =>
-  (SAGLAYICI_HATALARI as readonly string[]).includes(kod)
+/** Kayda yazılacak kod; sağlayıcı hatası değilse null. Yoğunluk, enum'da AG_HATASI kapsamındadır. */
+export function kayitKodu(kod: AiHataKodu): SaglayiciHataKodu | null {
+  if (kod === 'YOGUN') return 'AG_HATASI'
+  return SAGLAYICI_HATALARI.find((k) => k === kod) ?? null
+}
 
 export class AiHatasi extends Error {
   readonly kod: AiHataKodu
-  /** Sağlayıcı "şu an yoğun" dediyse true; istek kısa süre sonra yeniden denenebilir. */
-  readonly yogunluk: boolean
 
-  constructor(kod: AiHataKodu, yogunluk = false) {
+  constructor(kod: AiHataKodu) {
     super(kod)
     this.name = 'AiHatasi'
     this.kod = kod
-    this.yogunluk = yogunluk
   }
 }

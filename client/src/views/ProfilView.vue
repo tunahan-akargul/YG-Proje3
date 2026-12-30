@@ -255,6 +255,11 @@ onMounted(async () => {
   gap: 1.15rem;
 }
 
+.profil-form > .btn {
+  align-self: flex-start;
+  min-width: 160px;
+}
+
 .ikili {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));

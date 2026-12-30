@@ -1,17 +1,9 @@
 <script setup lang="ts">
-import type { AiOneriDto, OneriDurumuDto } from '@/api/client'
+import type { AiOneriDto } from '@/api/client'
+import { donemAdi, ONERI_DURUMU } from '@/lib/metin'
 
 defineProps<{ oneriler: AiOneriDto[]; hata: boolean }>()
 defineEmits<{ ac: [oneri: AiOneriDto] }>()
-
-const DURUMLAR: Record<OneriDurumuDto, { metin: string; sinif: string }> = {
-  BEKLIYOR: { metin: 'Karar bekliyor', sinif: 'badge-info' },
-  KABUL: { metin: 'Kabul edildi', sinif: 'badge-success' },
-  DUZENLENDI: { metin: 'Düzenlenerek kabul edildi', sinif: 'badge-success' },
-  RET: { metin: 'Reddedildi', sinif: 'badge-danger' },
-  BOS: { metin: 'Uygun öneri yok', sinif: 'badge-warn' },
-  HATA: { metin: 'Alınamadı', sinif: 'badge-warn' },
-}
 
 const tarih = (iso: string) =>
   new Date(iso).toLocaleString('tr-TR', {
@@ -41,8 +33,8 @@ function dersMetni(oneri: AiOneriDto): string {
       <li v-for="o in oneriler" :key="o.id ?? o.olusturma_zamani">
         <div class="metin">
           <div class="ust">
-            <strong>{{ o.donem_kodu }}</strong>
-            <span class="badge" :class="DURUMLAR[o.durum].sinif">{{ DURUMLAR[o.durum].metin }}</span>
+            <strong>{{ donemAdi(o.donem_kodu) }}</strong>
+            <span class="badge" :class="ONERI_DURUMU[o.durum].sinif">{{ ONERI_DURUMU[o.durum].metin }}</span>
           </div>
           <div class="bilgi">{{ tarih(o.olusturma_zamani) }}</div>
           <div v-if="dersMetni(o)" class="dersler">{{ dersMetni(o) }}</div>
@@ -51,7 +43,7 @@ function dersMetni(oneri: AiOneriDto): string {
           v-if="o.detaylar.length > 0"
           type="button"
           class="btn btn-secondary"
-          :aria-label="`${o.donem_kodu} önerisini aç (${tarih(o.olusturma_zamani)})`"
+          :aria-label="`${donemAdi(o.donem_kodu)} önerisini aç (${tarih(o.olusturma_zamani)})`"
           @click="$emit('ac', o)"
         >
           Aç

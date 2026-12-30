@@ -133,7 +133,8 @@ sequenceDiagram
 | Kod | Durum | Tespit | Kullanıcıya mesaj | Sistem davranışı |
 |-----|-------|--------|-------------------|------------------|
 | `ZAMAN_ASIMI` | 15 sn içinde yanıt yok | Zamanlayıcı | "AI şu anda yanıt vermiyor. Planınızı manuel olarak oluşturabilirsiniz." | 1 yeniden deneme yok (bekletmemek için). HATA kaydı |
-| `AG_HATASI` | Bağlantı reddi, DNS hatası, sağlayıcı yoğun (HTTP 503) | İstisna, durum kodu | Aynı mesaj | HTTP 503'te 1 sn sonra 1 yeniden deneme (şema denemesiyle ortak sınır: en fazla 2 istek), sonra HATA kaydı |
+| `AG_HATASI` | Bağlantı reddi, DNS hatası, diğer HTTP hataları | İstisna, durum kodu | Aynı mesaj | HATA kaydı |
+| `YOGUN` | Sağlayıcı yoğun (HTTP 503) | Durum kodu | "Google'ın AI servisi şu anda yoğun. Yaklaşık yarım dakika sonra tekrar deneyin veya planınızı manuel olarak oluşturun." | 1, 2 ve 3 sn arayla yeniden deneme (şema denemesiyle birlikte en fazla 4 istek, toplam 15 sn), sonra HATA kaydı (`hata_kodu`: `AG_HATASI`) |
 | `KOTA` | HTTP 429 veya sağlayıcı kota hatası | Durum kodu | "AI kullanım sınırına ulaşıldı. Daha sonra tekrar deneyin." | HATA kaydı. Sağlayıcıya ek istek atılmaz |
 | `YETKI` | Geçersiz veya eksik API anahtarı | 401/403 | "AI önerisi geçici olarak kullanılamıyor." | Anahtar loglanmaz. Uygulama çalışmaya devam eder |
 | `SEMA` | Geçersiz JSON veya şema dışı yanıt | Şema doğrulayıcı | "AI'dan anlaşılır bir yanıt alınamadı." | 1 yeniden deneme, sonra HATA |

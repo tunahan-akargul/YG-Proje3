@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
 import { apiGet, type AkademikGecmisYaniti } from '@/api/client'
+import { BELIRSIZLIK, donemAdi, girdiMetni } from '@/lib/metin'
 import type {
   DanismanOgrenciDetayi,
   DanismanOgrencileriYaniti,
@@ -30,7 +31,6 @@ const kuralDurumlari = {
   UYARI: { ad: '⚠️ Uyarı', sinif: 'badge-warn' },
   ENGEL: { ad: '⛔ Kural ihlali', sinif: 'badge-danger' },
 }
-const belirsizlikAdlari = { DUSUK: 'Düşük', ORTA: 'Orta', YUKSEK: 'Yüksek' }
 
 const danismanlar = ref<DanismanOzeti[]>([])
 const seciliDanismanId = ref<number | null>(null)
@@ -130,7 +130,7 @@ onMounted(async () => {
         </p>
         <span class="badge badge-info">Salt-Okunur Mod</span>
       </div>
-      <div v-if="danismanlar.length > 0" class="form-field">
+      <div v-if="danismanlar.length > 1" class="form-field">
         <label for="danisman-sec">Danışman Seçin</label>
         <select id="danisman-sec" v-model.number="seciliDanismanId" class="form-control">
           <option v-for="d in danismanlar" :key="d.id" :value="d.id">{{ d.takma_ad }}</option>
@@ -155,7 +155,7 @@ onMounted(async () => {
           <span>{{ o.sinif }}. Sınıf</span>
           <span>GNO: {{ gnoMetni(o.gno) }}</span>
           <span v-if="o.aktif_plan">
-            {{ o.aktif_plan.donem_kodu }} · {{ planMetni(o.aktif_plan.durum) }}
+            {{ donemAdi(o.aktif_plan.donem_kodu) }} · {{ planMetni(o.aktif_plan.durum) }}
           </span>
           <span v-else class="muted">Plan yok</span>
           <span
@@ -165,7 +165,7 @@ onMounted(async () => {
           >
             {{ o.engel_sayisi > 0 ? '⛔' : '✅' }} {{ o.engel_sayisi }} ENGEL
           </span>
-          <span v-else class="muted">—</span>
+          <span v-else class="muted">Denetim yok</span>
           <button
             type="button"
             class="btn btn-secondary"
@@ -214,7 +214,7 @@ onMounted(async () => {
         </p>
         <p v-if="gecmis.donemler.length === 0" class="muted">Ders kaydı bulunmuyor.</p>
         <div v-for="donem in gecmis.donemler" :key="donem.donem_kodu">
-          <h3>{{ donem.donem_kodu }}</h3>
+          <h3>{{ donemAdi(donem.donem_kodu) }}</h3>
           <ul class="kayitlar">
             <li v-for="d in donem.dersler" :key="d.ders_kodu">
               <span>
@@ -238,7 +238,7 @@ onMounted(async () => {
         <p v-if="!detay.aktif_plan" class="muted">Kayıtlı dönem planı bulunmuyor.</p>
         <template v-else>
           <p>
-            <strong>{{ detay.aktif_plan.donem_kodu }}</strong> ·
+            <strong>{{ donemAdi(detay.aktif_plan.donem_kodu) }}</strong> ·
             {{ planMetni(detay.aktif_plan.durum) }} · {{ detay.aktif_plan.kontrol.toplam_akts }} /
             {{ detay.aktif_plan.kontrol.max_akts }} AKTS · Güncelleme:
             {{ tarihMetni(detay.aktif_plan.guncelleme_zamani) }}
@@ -273,7 +273,7 @@ onMounted(async () => {
         <p v-if="detay.oneriler.length === 0" class="muted">Kayıtlı AI önerisi bulunmuyor.</p>
         <div v-for="oneri in detay.oneriler" :key="oneri.id" class="oneri">
           <div class="oneri-baslik">
-            <strong>{{ tarihMetni(oneri.olusturma_zamani) }} · {{ oneri.donem_kodu }}</strong>
+            <strong>{{ tarihMetni(oneri.olusturma_zamani) }} · {{ donemAdi(oneri.donem_kodu) }}</strong>
             <span class="badge" :class="oneriDurumlari[oneri.durum].sinif">
               {{ oneriDurumlari[oneri.durum].ad }}
               <template v-if="oneri.hata_kodu">({{ oneri.hata_kodu }})</template>
@@ -283,7 +283,7 @@ onMounted(async () => {
             Model: {{ oneri.model_adi }} ({{ oneri.model_surumu }}) · Prompt:
             {{ oneri.prompt_surumu }}
             <template v-if="oneri.belirsizlik">
-              · Belirsizlik: {{ belirsizlikAdlari[oneri.belirsizlik] }}
+              · Belirsizlik: {{ BELIRSIZLIK[oneri.belirsizlik] }}
             </template>
             <template v-if="oneri.karar_zamani">
               · Karar: {{ tarihMetni(oneri.karar_zamani) }}
@@ -298,7 +298,7 @@ onMounted(async () => {
                 <strong>{{ d.onerilen_kod }}</strong>
                 <template v-if="d.ders_adi"> — {{ d.ders_adi }} ({{ d.akts }} AKTS)</template>
                 <p class="muted">{{ d.gerekce }}</p>
-                <p class="muted">Kullanılan bilgiler: {{ d.kullanilan_girdiler.join(', ') }}</p>
+                <p class="muted">Kullanılan bilgiler: {{ d.kullanilan_girdiler.map(girdiMetni).join(', ') }}</p>
                 <p v-for="(ihlal, i) in d.kural_ihlalleri" :key="i" class="muted">
                   {{ ihlal.kural }}: {{ ihlal.mesaj }}
                 </p>
@@ -380,8 +380,8 @@ small.muted {
 }
 
 .ogrenci-satiri.secili {
-  outline: 2px solid var(--brand-accent);
-  outline-offset: -2px;
+  border-left-color: var(--brand-accent);
+  background: #eff6ff;
 }
 
 .ogrenci-satiri .btn {
@@ -394,15 +394,24 @@ small.muted {
   gap: 0.5rem;
 }
 
+@media (max-width: 599px) {
+  .sekmeler .btn {
+    width: 100%;
+  }
+}
+
 .kayitlar li {
   display: flex;
-  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.55rem 0;
   border-bottom: 1px solid var(--border-subtle);
   font-size: 0.9rem;
+}
+
+.kayitlar .badge {
+  flex-shrink: 0;
 }
 
 .oneri {
@@ -434,10 +443,6 @@ small.muted {
 
   .ogrenci-satiri .badge {
     justify-self: start;
-  }
-
-  .kayitlar li {
-    flex-wrap: nowrap;
   }
 }
 </style>
