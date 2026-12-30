@@ -9,6 +9,8 @@ import {
   type KontrolSonucu,
   type OgrenciOzeti,
 } from '@/api/client'
+import { cevrimdisi } from '@/stores/baglanti'
+import { sonPlaniSakla } from '@/stores/sonPlan'
 
 interface PlanGetYaniti {
   plan: DonemPlaniDto | null
@@ -84,6 +86,27 @@ const degisiklikVar = computed(() => {
   return kayitli !== mevcut
 })
 
+function cevrimdisiKopyala(plan: DonemPlaniDto) {
+  sonPlaniSakla({
+    takma_ad: ogrenciler.value.find((o) => o.id === plan.ogrenci_id)?.takma_ad ?? '',
+    donem_kodu: plan.donem_kodu,
+    durum: plan.durum,
+    toplam_akts: plan.kontrol.toplam_akts,
+    max_akts: plan.kontrol.max_akts,
+    dersler: plan.ders_kodlari.map((kod) => {
+      const ders = katalogHaritasi.value.get(kod)
+      return {
+        kod,
+        ad: ders?.ad ?? '',
+        akts: ders?.akts ?? 0,
+        saatler: (ders?.ders_saatleri ?? []).map((s) => `${s.gun} ${s.baslangic}-${s.bitis}`),
+      }
+    }),
+    ihlaller: plan.kontrol.ihlaller.map(({ seviye, mesaj }) => ({ seviye, mesaj })),
+    saklama_zamani: new Date().toISOString(),
+  })
+}
+
 async function planYukle() {
   if (seciliOgrenciId.value === null || !seciliDonemKodu.value) return
   yukleniyor.value = true
@@ -98,6 +121,7 @@ async function planYukle() {
     kayitliPlan.value = yanit.plan
     seciliDersKodlari.value = yanit.plan ? [...yanit.plan.ders_kodlari] : []
     kontrol.value = yanit.kontrol
+    if (yanit.plan) cevrimdisiKopyala(yanit.plan)
   } catch (e) {
     hata.value = e instanceof Error ? e.message : 'Dönem planı yüklenemedi.'
   } finally {
@@ -147,6 +171,7 @@ async function planKaydet(durum: 'TASLAK' | 'KESINLESTIRILDI') {
     kayitliPlan.value = kaydedilen
     seciliDersKodlari.value = [...kaydedilen.ders_kodlari]
     kontrol.value = kaydedilen.kontrol
+    cevrimdisiKopyala(kaydedilen)
     basariMesaji.value =
       durum === 'KESINLESTIRILDI'
         ? 'Dönem planı kesinleştirilerek kaydedildi.'
@@ -401,7 +426,7 @@ onMounted(async () => {
           <button
             type="button"
             class="btn btn-secondary"
-            :disabled="kaydediliyor || seciliOgrenciId === null"
+            :disabled="cevrimdisi || kaydediliyor || seciliOgrenciId === null"
             @click="planKaydet('TASLAK')"
           >
             {{ kaydediliyor ? 'Kaydediliyor…' : 'Taslak Kaydet' }}
@@ -410,6 +435,7 @@ onMounted(async () => {
             type="button"
             class="btn btn-primary"
             :disabled="
+              cevrimdisi ||
               kaydediliyor ||
               seciliDersKodlari.length === 0 ||
               !kontrol ||

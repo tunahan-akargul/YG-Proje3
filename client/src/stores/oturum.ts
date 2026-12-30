@@ -1,5 +1,6 @@
 import { computed, ref } from 'vue'
 import { ApiError, apiGet, apiSend } from '@/api/client'
+import { sonPlaniSil } from '@/stores/sonPlan'
 
 export type Rol = 'OGRENCI' | 'DANISMAN' | 'YONETICI'
 
@@ -33,11 +34,13 @@ export async function girisYap(kullanici_adi: string, parola: string): Promise<v
     kullanici_adi,
     parola,
   })
+  sonPlaniSil() // cihazda önceki kullanıcının planı kalmış olabilir
   soruldu = true
 }
 
 export async function cikisYap(): Promise<void> {
   await apiSend('/auth/cikis', 'POST')
+  sonPlaniSil()
   kullanici.value = null
 }
 
