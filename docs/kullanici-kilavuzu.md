@@ -11,7 +11,7 @@ Bu kılavuz, **AI Destekli Akademik Danışmanlık ve Ders Planlama Sistemi**'ni
 
 Uygulamayı yerel ortamda başlattıktan sonra (`npm run dev`) tarayıcıda `http://localhost:5173` adresini açın.
 
-- **Masaüstü (`>= 1024 px`):** Sol yan menüden **Pano**, **Akademik Geçmiş**, **Dönem Planı**, **AI Öneriler** ve **Danışman** sayfaları arasında geçiş yapılır.
+- **Masaüstü (`>= 1024 px`):** Sol yan menüden **Pano**, **Profil**, **Akademik Geçmiş**, **Dönem Planı**, **AI Öneriler** ve **Danışman** sayfaları arasında geçiş yapılır.
 - **Mobil (`360 px`):** Sağ üstteki `☰` menü düğmesi ile yan menü açılır; tüm düğme ve form alanları dokunmatik kullanım için `>= 44 px` yüksekliğindedir.
 
 ![Öğrenci Panosu](tasarim/wireframes/01-ogrenci-panosu.svg)
@@ -19,6 +19,10 @@ Uygulamayı yerel ortamda başlattıktan sonra (`npm run dev`) tarayıcıda `htt
 ---
 
 ## 2. Örnek Öğrenci Senaryosu
+
+### Profili Düzenleme (`/profil`)
+1. Takma adınızı, sınıfınızı, hedefinizi (10–500 karakter) ve ilgi alanlarınızı düzenleyip **Kaydet**'e basın (`FR-01`).
+2. Hedef ve ilgi alanları sonraki AI önerilerinde kullanılır. Gerçek adınızı veya kişisel bilgi yazmayın.
 
 ### Adım 1 — Akademik Geçmişi İnceleme (`/akademik-gecmis`)
 1. Üstteki **Öğrenci Seçin** menüsünden örnek bir öğrenci seçin (ör. `ogr_bora`).
@@ -32,7 +36,7 @@ Uygulamayı yerel ortamda başlattıktan sonra (`npm run dev`) tarayıcıda `htt
 ### Adım 2 — Manuel Dönem Planı Oluşturma ve Kural Denetimi (`/donem-plani`)
 > Bu ekran **AI servisi kapalıyken de** tüm özellikleriyle çalışır (`NFR-05`).
 
-1. **Öğrenci** (`ogr_cem`) ve **Dönem** (`2027-BAHAR`) seçin.
+1. **Öğrenci** (`ogr_cem`) seçin. Ekran planlama dönemiyle (`2027-BAHAR`, `server/.env` içindeki `PLANLAMA_DONEMI`) açılır.
 2. Sol sütundaki **Ders Kataloğu**'ndan arama yapın ve `+ Ekle` düğmesiyle ders ekleyin (ör. `BIL102`, `MAT102`, `FIZ102`).
 3. Sağ sütundaki **Kural Motoru Denetimi** alanında anlık uyarıları izleyin:
    - `FIZ101` dersinden kaldığı için `FIZ102` seçildiğinde **`ENGEL · KR-01`** uyarısı çıkar (`AC-02`).

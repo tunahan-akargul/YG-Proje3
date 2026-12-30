@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory, type Router, type RouteRecordRaw } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
+import ProfilView from '@/views/ProfilView.vue'
 import AkademikGecmisView from '@/views/AkademikGecmisView.vue'
 import DonemPlaniView from '@/views/DonemPlaniView.vue'
 import AiOnerilerView from '@/views/AiOnerilerView.vue'
@@ -21,6 +22,7 @@ const ogrenci = { roller: ['OGRENCI' as const] }
 export const routes: RouteRecordRaw[] = [
   { path: '/giris', name: 'giris', component: GirisView, meta: { herkeseAcik: true } },
   { path: '/', name: 'pano', component: HomeView },
+  { path: '/profil', name: 'profil', component: ProfilView, meta: ogrenci },
   {
     path: '/akademik-gecmis',
     name: 'akademik-gecmis',

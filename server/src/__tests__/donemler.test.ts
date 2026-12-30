@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import request from 'supertest'
 
 const db = {
@@ -18,12 +18,23 @@ beforeEach(() => {
 })
 
 describe('GET /api/donemler', () => {
+  afterEach(() => vi.unstubAllEnvs())
+
   it('dönemleri kronolojik sırayla ister', async () => {
+    vi.stubEnv('PLANLAMA_DONEMI', '')
     db.donem.findMany.mockResolvedValueOnce([bahar])
     const res = await request(app).get('/api/donemler')
     expect(res.status).toBe(200)
-    expect(res.body).toEqual([bahar])
+    expect(res.body).toEqual([{ ...bahar, planlama: false }])
     expect(db.donem.findMany.mock.calls[0][0].orderBy).toEqual({ sira: 'asc' })
+  })
+
+  it('yalnızca PLANLAMA_DONEMI ile seçilen dönemi işaretler (K-02)', async () => {
+    vi.stubEnv('PLANLAMA_DONEMI', '2027-BAHAR')
+    const guz = { id: 10, kod: '2027-GUZ', yil: 2027, tip: 'GUZ', sira: 10 }
+    db.donem.findMany.mockResolvedValueOnce([bahar, guz])
+    const res = await request(app).get('/api/donemler')
+    expect(res.body.map((d: { planlama: boolean }) => d.planlama)).toEqual([true, false])
   })
 
   it('tek dönemi döner, yoksa 404', async () => {

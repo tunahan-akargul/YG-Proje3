@@ -11,6 +11,7 @@ interface NavItem {
 
 const tumSayfalar: NavItem[] = [
   { to: '/', label: 'Pano', shortDesc: 'Genel özet' },
+  { to: '/profil', label: 'Profil', shortDesc: 'Hedef ve ilgi alanları' },
   { to: '/akademik-gecmis', label: 'Akademik Geçmiş', shortDesc: 'Dersler ve AKTS' },
   { to: '/donem-plani', label: 'Dönem Planı', shortDesc: 'Ders seçimi ve kurallar' },
   { to: '/ai-oneriler', label: 'AI Öneriler', shortDesc: 'Tavsiye niteliğinde' },

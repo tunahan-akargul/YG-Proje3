@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { varsayilanDonemKodu } from '@/lib/donem'
 import { computed, onMounted, ref, watch } from 'vue'
 import {
   apiGet,
@@ -179,7 +180,7 @@ onMounted(async () => {
       seciliOgrenciId.value = ogrenciler.value[0]!.id
     }
     if (donemler.value.length > 0) {
-      seciliDonemKodu.value = donemler.value[donemler.value.length - 1]!.kod
+      seciliDonemKodu.value = varsayilanDonemKodu(donemler.value)
     } else {
       yukleniyor.value = false
     }
