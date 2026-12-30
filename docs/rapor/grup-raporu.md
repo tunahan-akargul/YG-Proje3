@@ -101,11 +101,11 @@ Bonus olarak uygulama kurulabilir hâle getirildi ve son plan çevrim dışı g�
 
 ## 7. Ekip Katkı Özeti
 
-| Üye | GitHub | Rol | Temel katkılar (birleşen veya açık PR) |
+| Üye | GitHub | Rol | Temel katkılar (aksi yazılmadıkça birleşen PR) |
 |---|---|---|---|
-| **Tunahan Akargül** | `tunahan-akargul` | Lider | Proje iskeleti (PR #1), CI (`#10`), MVP/risk ve AI sağlayıcı planı (`#6`, `#7`), CRUD API (`#12`, `#13`), kural vaka testleri (`#18`), AI servisi (`#31`), öneri geçmişi (`#34`), giriş ve yetki (`#38`), AI çelişki ve güvenlik testleri (`#35`, `#41`), AI değerlendirmesi (`#36`), kabul testleri (`#40`), profil ekranı (PR #61), PWA (`#46`), PR incelemeleri |
+| **Tunahan Akargül** | `tunahan-akargul` | Lider | Proje iskeleti (PR #1), CI (`#10`), MVP/risk ve AI sağlayıcı planı (`#6`, `#7`), CRUD API (`#12`, `#13`), kural vaka testleri (`#18`), AI servisi (`#31`), öneri geçmişi (`#34`), giriş ve yetki (`#38`), AI çelişki ve güvenlik testleri (`#35`, `#41`), AI değerlendirmesi (`#36`), kabul testleri (`#40`), profil ekranı (PR #61), arayüz iyileştirmesi (PR #62), PWA (`#46`), PR incelemeleri |
 | **Tarık Kılıç** | `TedT002` | Analist | Paydaş/senaryolar (`#2`), gereksinimler (`#3`), akademik kurallar ve sentetik veri (`#4`), ER diyagramı (`#5`), AI tasarımı (`#17`), Prisma şema/seed (`#11`), kural motoru (`#16`), AI çıktı doğrulaması (`#32`), danışman görünümü (`#39`), PR incelemeleri |
-| **Ayşe Yurtseven** | `ayseyurtseven` | Test / Kalite | Erken test kaydı (`#19`, PR #25), kural kapsam testleri (PR #26), ders ve kayıt API'si (PR #30, açık; aynı kapsam PR #28 ile birleşti) |
+| **Ayşe Yurtseven** | `ayseyurtseven` | Test / Kalite | Erken test kaydı (`#19`, PR #25), kural kapsam testleri (PR #26), ders ve kayıt API'si (PR #30, birleştirilmeden kapandı; aynı kapsam PR #28 ile birleşti) |
 | **Oğuzhan İnce** | `7Oguzhan7` | Dokümantasyon / Sunum | Wireframe'ler (`#8`), ana düzen ve menü (`#9`), Akademik Geçmiş (`#14`) ve Dönem Planı (`#15`) ekranları, AI Öneriler ekranı (`#33`), AI akış belgesi (`#37`), README ve kullanıcı kılavuzu (`#42`), rapor/sunum/demo taslakları (`#43`) |
 
-`#13`, `#18`, `#19`, `#34`, `#35`, `#36`, `#40` ve `#41` Ayşe Yurtseven'e atanmıştı; `#18` ve `#19`'da iki üyenin de katkısı var, diğerlerinde birleşen veya açık çözüm Tunahan Akargül'ündür. Tablo GitHub kayıtlarına dayanır; her üye teslimden önce kendi satırını kontrol eder.
+`#13`, `#18`, `#19`, `#34`, `#35`, `#36`, `#40` ve `#41` Ayşe Yurtseven'e atanmıştı; `#18` ve `#19`'da iki üyenin de katkısı var, diğerlerinde birleşen çözüm Tunahan Akargül'ündür. Tablo GitHub kayıtlarına dayanır; her üye teslimden önce kendi satırını kontrol eder.

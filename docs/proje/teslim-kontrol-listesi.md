@@ -6,8 +6,9 @@
 ## 1. Kod ve belgeler
 
 - [ ] Her açık PR'ı en az bir ekip üyesi GitHub'da onayladı.
-- [ ] #55, #56, #57, #58 ve #61 birleşti; ardından #59, #53 ve #60 birleşti.
-- [ ] PR #30 için karar verildi (aynı kapsam #28 ile birleşti, PR çakışmalı).
+- [x] #53 ve #55–#62 birleşti (30.12.2026; GitHub'da onay kaydı yok).
+- [x] PR #30 birleştirilmeden kapatıldı (aynı kapsam #28 ile birleşti).
+- [ ] Ayşe Yurtseven PR #30'un kapatıldığını biliyor ve eksik kalan bir şey olmadığını onayladı.
 - [ ] AI yanıtlarının ilgililik ve açıklanabilirlik puanları girildi (`docs/test/ai-degerlendirme.md` §5).
 - [ ] Puan ortalamaları rapora ve slaytlara işlendi; AC-04 sonucu güncellendi.
 - [ ] Her üye rapordaki ve katkı raporundaki kendi bölümünü kontrol etti.

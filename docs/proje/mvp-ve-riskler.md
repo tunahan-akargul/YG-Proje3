@@ -84,14 +84,14 @@ Canlı demo ve teslim henüz yapılmadığı için R-01, R-04, R-10 ve R-12 tesl
 
 | ID | Durum | Açıklama |
 |----|-------|----------|
-| R-01 | **Gerçekleşti, izleniyor** | Google yoğunluğu yüzünden isteklerin bir bölümü yanıtsız kaldı. Güvenli mesaj ve manuel plan çalıştı. Yeniden deneme PR #58'de; demoda yedek akış hazır tutulur. |
+| R-01 | **Gerçekleşti, izleniyor** | Google yoğunluğu yüzünden isteklerin bir bölümü yanıtsız kaldı. Güvenli mesaj ve manuel plan çalıştı. PR #62 ile 15 sn içinde en fazla 4 kez denenir; demoda yedek akış hazır tutulur. |
 | R-02 | Önlem çalışıyor | Gerçek modelin önerdiği 33 derste kural dışı veya katalog dışı ders yok (PR #57). Taklit çelişkilerin tümü engellendi (PR #54). |
 | R-03 | Gerçekleşmedi | Anahtar Git geçmişinde yok; GitHub gizli anahtar taraması açık ve uyarı yok. |
 | R-04 | **Gerçekleşti, izleniyor** | `gemini-helium` ücretsiz kotası denemelerde bir kez doldu. Otomatik testler gerçek API kullanmaz. |
 | R-05 | Önlem çalışıyor | Enjeksiyon denemesi yanıt alınan üç denemede de sonuç vermedi. Tek metinle sınandı. |
 | R-06 | Gerçekleşmedi | Yalnızca sentetik veri kullanılıyor; şemada ad, TC veya e-posta alanı yok. |
 | R-07 | **Gerçekleşti, giderildi** | Bazı görevler yeniden dağıtıldı; ayrıntı [katki-raporu.md](katki-raporu.md) §2. |
-| R-08 | **Gerçekleşti, kısmen açık** | #13 iki PR'da yazıldı (#28 birleşti, #30 çakışmalı ve açık). |
+| R-08 | **Gerçekleşti, giderildi** | #13 iki PR'da yazıldı. #28 birleşti; çakışan #30 birleştirilmeden kapatıldı (30.12.2026). |
 | R-09 | Gerçekleşti, giderildi | PWA'ya MVP issue'ları kapandıktan sonra başlandı, ancak FR-01 profil ekranının eksik olduğu sonradan görüldü. Ekran PR #61'de eklendi. |
 | R-10 | Açık | Temiz kurulum provası ve yedek ekran kaydı yapılmadı. |
 | R-11 | **Kısmen gerçekleşti** | JSON çıktısı çoğunlukla geçerli. `gemini-3.5-flash-lite` bazen Türkçe karakter kullanmıyor. |
